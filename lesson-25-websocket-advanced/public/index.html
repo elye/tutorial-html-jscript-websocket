@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 25: Advanced WebSocket Patterns</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Advanced WebSocket Patterns</h1>
+      <p class="subtitle">Production-Ready Reliability Patterns</p>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+      <!-- Left Panel: Connection Status & Controls -->
+      <aside class="panel left-panel">
+        <h2>Connection Status</h2>
+
+        <!-- Connection Indicator -->
+        <div class="status-box">
+          <div class="status-indicator" id="statusIndicator"></div>
+          <div class="status-text">
+            <span id="connectionStatus">Disconnected</span>
+            <span class="status-detail" id="statusDetail"></span>
+          </div>
+        </div>
+
+        <!-- Connection Info -->
+        <div class="info-box">
+          <h3>Connection Info</h3>
+          <div class="info-item">
+            <label>Client ID:</label>
+            <span id="clientId" class="monospace">—</span>
+          </div>
+          <div class="info-item">
+            <label>Connection Time:</label>
+            <span id="connectionTime" class="monospace">—</span>
+          </div>
+          <div class="info-item">
+            <label>Messages Sent:</label>
+            <span id="messagesSent">0</span>
+          </div>
+          <div class="info-item">
+            <label>Messages Received:</label>
+            <span id="messagesReceived">0</span>
+          </div>
+          <div class="info-item">
+            <label>Latency:</label>
+            <span id="latency">—</span>
+          </div>
+        </div>
+
+        <!-- Queue Status -->
+        <div class="info-box queue-status">
+          <h3>Message Queue Status</h3>
+          <div class="info-item">
+            <label>Queued Messages:</label>
+            <span id="queuedCount">0</span>
+          </div>
+          <div class="info-item">
+            <label>Queue Status:</label>
+            <span id="queueStatus" class="status-label empty">Empty</span>
+          </div>
+        </div>
+
+        <!-- Network Simulator -->
+        <div class="info-box">
+          <h3>Network Simulator</h3>
+          <button class="btn btn-primary" id="disconnectBtn">Simulate Disconnect</button>
+          <button class="btn btn-secondary" id="reconnectBtn" style="display: none;">Reconnect</button>
+          <div class="btn-note">Clicking disconnect will pause the WebSocket connection</div>
+        </div>
+
+        <!-- Heartbeat Status -->
+        <div class="info-box heartbeat-status">
+          <h3>Heartbeat Status</h3>
+          <div class="heartbeat-indicator" id="heartbeatIndicator">
+            <span class="pulse"></span>
+            <span id="heartbeatText">—</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="info-box">
+          <h3>Controls</h3>
+          <button class="btn btn-secondary" id="clearBtn">Clear Messages</button>
+          <button class="btn btn-secondary" id="refreshBtn">Refresh Stats</button>
+        </div>
+      </aside>
+
+      <!-- Right Panel: Messages -->
+      <main class="panel right-panel">
+        <!-- Sent Messages Section -->
+        <section class="message-section">
+          <h2>Send Message</h2>
+          <div class="input-group">
+            <input type="text" id="messageInput" placeholder="Type a message..." class="message-input">
+            <button class="btn btn-primary" id="sendBtn">Send</button>
+          </div>
+        </section>
+
+        <!-- Received Messages Section -->
+        <section class="message-section">
+          <h2>Messages</h2>
+          <div class="message-log" id="messageLog">
+            <div class="message-placeholder">Messages will appear here...</div>
+          </div>
+        </section>
+
+        <!-- Debug Console -->
+        <section class="message-section debug-section">
+          <h2>Debug Console</h2>
+          <div class="debug-log" id="debugLog">
+            <div class="debug-placeholder">Debug messages will appear here...</div>
+          </div>
+          <button class="btn btn-secondary" id="debugClearBtn">Clear Debug</button>
+        </section>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Learn real-world WebSocket patterns for production reliability</p>
+      <p class="footer-note">Check the console for detailed logging • Visit /stats endpoint for server statistics</p>
+    </footer>
+  </div>
+
+  <script src="advanced.js"></script>
+</body>
+</html>

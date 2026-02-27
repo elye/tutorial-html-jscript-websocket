@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Forms with Accessibility Best Practices</title>
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!--
+        LESSON 5: HTML FORMS WITH ACCESSIBILITY BEST PRACTICES
+
+        This file demonstrates how to create accessible HTML forms that:
+        1. Are usable by keyboard-only users (no mouse)
+        2. Work with screen readers (for blind/low-vision users)
+        3. Have proper focus management and visual indicators
+        4. Use semantic HTML for proper structure
+        5. Implement ARIA attributes correctly
+        6. Show proper error handling with aria-invalid and aria-describedby
+        7. Have good contrast ratios for readability
+
+        KEY ACCESSIBILITY PRINCIPLES USED IN THIS LESSON:
+        - Every <input> has a <label> with matching for/id attributes
+        - All form sections use <fieldset> and <legend> for logical grouping
+        - ARIA attributes used to enhance semantics where needed
+        - Clear, visible focus states for keyboard navigation
+        - Error messages linked to inputs via aria-describedby
+        - Color is NEVER the only indicator of status (also use text, borders, icons)
+        - Contrast ratios meet WCAG AA standards (4.5:1 for normal text, 3:1 for large text)
+    -->
+
+    <header class="page-header">
+        <h1>HTML Forms with Accessibility Best Practices</h1>
+        <p class="subtitle">Creating forms that everyone can use</p>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#contact-form">Contact Form</a></li>
+            <li><a href="#registration-form">Registration Form</a></li>
+            <li><a href="#survey-form">Survey Form</a></li>
+            <li><a href="#advanced-form">Advanced Form</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!--
+            INTRODUCTION SECTION
+            Explains why form accessibility matters
+        -->
+        <section class="introduction">
+            <h2>Why Accessibility Matters in Forms</h2>
+            <p>
+                Forms are critical parts of web applications. They're how users:
+                <ul>
+                    <li>Contact businesses and support teams</li>
+                    <li>Create accounts and log in</li>
+                    <li>Make purchases</li>
+                    <li>Submit feedback and surveys</li>
+                    <li>Apply for jobs or services</li>
+                </ul>
+            </p>
+            <p>
+                <strong>Without proper accessibility, you're excluding users who:</strong>
+                <ul>
+                    <li>Use keyboard navigation only (due to mobility issues)</li>
+                    <li>Use screen readers (due to blindness or low vision)</li>
+                    <li>Have cognitive disabilities (need clear labels and instructions)</li>
+                    <li>Have color blindness (can't distinguish red from green)</li>
+                    <li>Use mobile devices with limited screen space</li>
+                </ul>
+            </p>
+            <p>
+                This lesson shows you how to create forms that work for everyone.
+            </p>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- FORM 1: BASIC CONTACT FORM -->
+        <!-- ================================================================ -->
+        <article id="contact-form">
+            <h2>Form 1: Contact Form (Basic Accessibility)</h2>
+
+            <p class="form-description">
+                This is a simple contact form that demonstrates the FUNDAMENTAL accessibility
+                requirements: proper labels, fieldsets, and semantic HTML.
+            </p>
+
+            <form class="contact-form" action="#" method="POST">
+                <!--
+                    ACCESSIBILITY FEATURE: <fieldset> and <legend>
+
+                    WHY THIS MATTERS:
+                    - Screen reader users hear the legend, so they know what section they're in
+                    - It also groups related inputs together visually
+                    - Helpful for multi-part forms
+                    - The legend is associated with the fieldset, giving context
+                -->
+                <fieldset>
+                    <legend>Contact Information</legend>
+
+                    <!--
+                        ACCESSIBILITY FEATURE: Properly associated <label> and <input>
+
+                        The <label> must have a "for" attribute that matches the input's "id".
+                        This creates an association that:
+                        1. Makes the label clickable (clicking on it focuses the input)
+                        2. Announces the label when a screen reader reads the input
+                        3. Increases the click target for checkboxes/radio buttons
+                        4. Makes form semantic and understandable
+
+                        WHY NOT TO DO: <label>Name: <input type="text"></label>
+                        While this technically works, explicit association is more reliable
+                        and works better with complex layouts.
+                    -->
+                    <div class="form-group">
+                        <label for="contact-name">
+                            Name
+                            <!--
+                                ACCESSIBILITY: Required field indicator
+                                The asterisk below is just visual. We also use aria-required="true"
+                                on the input so screen readers announce it's required.
+                                Be aware: Some people dislike asterisks as an indicator.
+                                Always use text (like "required") or aria-required as backup.
+                            -->
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="contact-name"
+                            name="name"
+                            aria-required="true"
+                            required
+                            placeholder="Your full name">
+                        <!--
+                            ACCESSIBILITY: aria-required
+                            This announces to screen readers that this field is required.
+                            We also use the HTML "required" attribute for browser validation.
+                        -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-email">
+                            Email Address
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="contact-email"
+                            name="email"
+                            aria-required="true"
+                            required
+                            placeholder="example@domain.com">
+                        <!--
+                            ACCESSIBILITY: type="email"
+                            This tells the browser to validate email format.
+                            On mobile devices, it shows an email keyboard.
+                            Screen readers announce it as "email" field, adding context.
+                        -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-phone">
+                            Phone Number (Optional)
+                        </label>
+                        <input
+                            type="tel"
+                            id="contact-phone"
+                            name="phone"
+                            placeholder="(123) 456-7890">
+                        <!--
+                            ACCESSIBILITY: type="tel"
+                            On mobile, shows numeric keyboard appropriate for phone numbers.
+                            Browsers don't validate format, but it provides semantic meaning.
+                        -->
+                    </div>
+                </fieldset>
+
+                <!-- Second fieldset for message content -->
+                <fieldset>
+                    <legend>Your Message</legend>
+
+                    <div class="form-group">
+                        <label for="contact-subject">
+                            Subject
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="contact-subject"
+                            name="subject"
+                            aria-required="true"
+                            required
+                            placeholder="What is this about?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message">
+                            Message
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <!--
+                            ACCESSIBILITY: <textarea>
+                            For multi-line text, always use <textarea>, not a large text input.
+                            The label association works the same way.
+                            The "rows" attribute gives a visual height hint.
+                        -->
+                        <textarea
+                            id="contact-message"
+                            name="message"
+                            aria-required="true"
+                            required
+                            rows="6"
+                            placeholder="Tell us more..."></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- Form buttons -->
+                <div class="form-actions">
+                    <!--
+                        ACCESSIBILITY: Button types
+                        type="submit" - Submits the form
+                        type="reset" - Clears all form fields
+                        type="button" - No automatic action (needs JavaScript)
+
+                        Always specify the type. Buttons are keyboard accessible by default
+                        (Tab key navigates to them, Enter/Space activates them).
+                    -->
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+
+            <!-- Success message (hidden by default) -->
+            <div id="contact-success" class="success-message" style="display: none;">
+                <!--
+                    ACCESSIBILITY: Success message role
+                    role="status" tells screen readers this is a status update.
+                    They announce it to the user without moving focus.
+                    This prevents startling screen reader users with unexpected announcements.
+                -->
+                <strong>Success!</strong> Your message has been sent. We'll get back to you soon.
+            </div>
+        </article>
+
+        <!-- ================================================================ -->
+        <!-- FORM 2: REGISTRATION FORM WITH VALIDATION -->
+        <!-- ================================================================ -->
+        <article id="registration-form">
+            <h2>Form 2: Registration Form (Validation & Error Handling)</h2>
+
+            <p class="form-description">
+                This form demonstrates error handling, validation messages, and aria-invalid.
+                These features are CRITICAL for accessibility.
+            </p>
+
+            <form class="registration-form" action="#" method="POST" novalidate>
+                <!--
+                    ACCESSIBILITY: novalidate attribute
+                    We're handling validation ourselves with JavaScript in the exercise section.
+                    The novalidate prevents browser validation so we can show custom error messages.
+                -->
+
+                <fieldset>
+                    <legend>Account Details</legend>
+
+                    <!--
+                        ACCESSIBILITY: Error message with aria-describedby
+
+                        WHY THIS MATTERS:
+                        When a user makes an error, they need to:
+                        1. Know the field is invalid (aria-invalid="true")
+                        2. Know WHY it's invalid (error message)
+                        3. Know WHERE the error is in the page (focus management)
+
+                        aria-describedby links the input to an element (usually error message).
+                        When a screen reader reads the input, it announces:
+                        "Email address, required, invalid. Email must include an @ symbol."
+
+                        This is MUCH better than just showing a red border!
+                    -->
+
+                    <div class="form-group">
+                        <label for="register-email">
+                            Email Address
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="register-email"
+                            name="email"
+                            aria-required="true"
+                            required
+                            placeholder="your@email.com">
+                        <!--
+                            Empty error message div (shown only when there's an error)
+                            The aria-describedby attribute above links the input to this div's ID.
+                        -->
+                        <div id="email-error" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-password">
+                            Password
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="password"
+                            id="register-password"
+                            name="password"
+                            aria-required="true"
+                            aria-describedby="password-requirements"
+                            required
+                            placeholder="At least 8 characters">
+                        <!--
+                            ACCESSIBILITY: Helpful instructions with aria-describedby
+                            Password requirements shown below help users understand
+                            what's acceptable. We link this with aria-describedby
+                            so screen readers announce the requirements when focused.
+                        -->
+                        <div id="password-requirements" class="helper-text help-text">
+                            Must be at least 8 characters and include:
+                            <ul>
+                                <li>At least one uppercase letter (A-Z)</li>
+                                <li>At least one number (0-9)</li>
+                                <li>At least one special character (!@#$%)</li>
+                            </ul>
+                        </div>
+                        <div id="password-error" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-confirm-password">
+                            Confirm Password
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="password"
+                            id="register-confirm-password"
+                            name="confirm-password"
+                            aria-required="true"
+                            required
+                            placeholder="Repeat your password">
+                        <div id="confirm-password-error" class="error-message"></div>
+                    </div>
+                </fieldset>
+
+                <!--
+                    ACCESSIBILITY: Checkbox with proper label association
+                    Checkboxes are a common source of accessibility problems.
+                    Always use a proper <label> - don't rely on aria-label here.
+                -->
+                <fieldset>
+                    <legend>Agreements</legend>
+
+                    <div class="checkbox-group">
+                        <input
+                            type="checkbox"
+                            id="accept-terms"
+                            name="accept-terms"
+                            aria-required="true"
+                            required>
+                        <label for="accept-terms">
+                            I agree to the Terms of Service
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <!--
+                            ACCESSIBILITY: Link for legal document
+                            The text says "Terms of Service" with a link.
+                            This helps users understand what they're agreeing to.
+                            (In real forms, this would link to the actual terms.)
+                        -->
+                        <span class="helper-text">
+                            By checking this box, you agree to our
+                            <a href="#" class="underline">Terms of Service</a>
+                            and
+                            <a href="#" class="underline">Privacy Policy</a>.
+                        </span>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input
+                            type="checkbox"
+                            id="accept-newsletter"
+                            name="accept-newsletter">
+                        <label for="accept-newsletter">
+                            I'd like to receive newsletters and updates
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Form buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                    <button type="reset" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <!-- Error summary (shown when form has errors) -->
+                <div id="registration-error-summary" class="error-summary" style="display: none;">
+                    <!--
+                        ACCESSIBILITY: Error summary
+                        When a form submission fails, show all errors at the top.
+                        Include links to each field with an error.
+                        Set focus to this summary after submission.
+
+                        role="alert" tells screen readers to announce this immediately.
+                    -->
+                    <h3>Please fix the following errors:</h3>
+                    <ul id="registration-error-list"></ul>
+                </div>
+            </form>
+
+            <!-- Success message -->
+            <div id="registration-success" class="success-message" style="display: none;">
+                <strong>Welcome!</strong> Your account has been created. You can now log in.
+            </div>
+        </article>
+
+        <!-- ================================================================ -->
+        <!-- FORM 3: SURVEY FORM (RADIO BUTTONS, SELECTS, ALL INPUT TYPES) -->
+        <!-- ================================================================ -->
+        <article id="survey-form">
+            <h2>Form 3: Survey Form (All Input Types & ARIA Features)</h2>
+
+            <p class="form-description">
+                This form demonstrates radio buttons, checkboxes, select dropdowns,
+                date inputs, and other input types with proper accessibility.
+            </p>
+
+            <form class="survey-form" action="#" method="POST">
+                <fieldset>
+                    <legend>Your Experience</legend>
+
+                    <!--
+                        ACCESSIBILITY: Radio button group with fieldset
+
+                        WHY THIS MATTERS:
+                        Radio buttons that are related should be in a fieldset
+                        with a legend describing the group.
+                        Each radio button needs a label.
+
+                        This structure allows screen reader users to:
+                        1. Understand what the group is about (legend)
+                        2. Know which option is currently selected
+                        3. Navigate between options with arrow keys
+                    -->
+
+                    <div class="fieldset-nested">
+                        <legend class="legend-nested">How satisfied are you with our service?</legend>
+
+                        <div class="radio-group">
+                            <input
+                                type="radio"
+                                id="survey-satisfaction-5"
+                                name="satisfaction"
+                                value="very-satisfied"
+                                required>
+                            <label for="survey-satisfaction-5">Very Satisfied</label>
+                        </div>
+
+                        <div class="radio-group">
+                            <input
+                                type="radio"
+                                id="survey-satisfaction-4"
+                                name="satisfaction"
+                                value="satisfied">
+                            <label for="survey-satisfaction-4">Satisfied</label>
+                        </div>
+
+                        <div class="radio-group">
+                            <input
+                                type="radio"
+                                id="survey-satisfaction-3"
+                                name="satisfaction"
+                                value="neutral">
+                            <label for="survey-satisfaction-3">Neutral</label>
+                        </div>
+
+                        <div class="radio-group">
+                            <input
+                                type="radio"
+                                id="survey-satisfaction-2"
+                                name="satisfaction"
+                                value="dissatisfied">
+                            <label for="survey-satisfaction-2">Dissatisfied</label>
+                        </div>
+
+                        <div class="radio-group">
+                            <input
+                                type="radio"
+                                id="survey-satisfaction-1"
+                                name="satisfaction"
+                                value="very-dissatisfied">
+                            <label for="survey-satisfaction-1">Very Dissatisfied</label>
+                        </div>
+                    </div>
+
+                    <!--
+                        ACCESSIBILITY: Checkbox group (multiple selections allowed)
+                        Unlike radio buttons, checkboxes allow multiple selections.
+                        They still need proper labels and should be grouped with fieldset.
+                    -->
+
+                    <div class="fieldset-nested">
+                        <legend class="legend-nested">What features do you use? (Select all that apply)</legend>
+
+                        <div class="checkbox-group">
+                            <input
+                                type="checkbox"
+                                id="feature-search"
+                                name="features"
+                                value="search">
+                            <label for="feature-search">Search functionality</label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input
+                                type="checkbox"
+                                id="feature-filters"
+                                name="features"
+                                value="filters">
+                            <label for="feature-filters">Advanced filters</label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input
+                                type="checkbox"
+                                id="feature-sorting"
+                                name="features"
+                                value="sorting">
+                            <label for="feature-sorting">Sorting options</label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input
+                                type="checkbox"
+                                id="feature-export"
+                                name="features"
+                                value="export">
+                            <label for="feature-export">Export data</label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input
+                                type="checkbox"
+                                id="feature-sharing"
+                                name="features"
+                                value="sharing">
+                            <label for="feature-sharing">Share with team</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Additional Information</legend>
+
+                    <!--
+                        ACCESSIBILITY: Select dropdown
+                        The <select> element creates a dropdown list.
+                        It's keyboard accessible by default (Tab to focus, Space/Enter to open).
+                        Make sure the first option clearly indicates the requirement.
+                    -->
+
+                    <div class="form-group">
+                        <label for="survey-company-size">
+                            Company Size
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <select id="survey-company-size" name="company-size" required>
+                            <!--
+                                ACCESSIBILITY: Placeholder option
+                                The first option should be a placeholder that says
+                                "Select an option" or similar. Don't auto-select anything.
+                                This ensures users consciously choose, not accidentally use default.
+                            -->
+                            <option value="">-- Select your company size --</option>
+                            <option value="1-10">1-10 employees</option>
+                            <option value="11-50">11-50 employees</option>
+                            <option value="51-200">51-200 employees</option>
+                            <option value="201-500">201-500 employees</option>
+                            <option value="500+">500+ employees</option>
+                        </select>
+                    </div>
+
+                    <!--
+                        ACCESSIBILITY: Date input
+                        type="date" provides a date picker on supporting browsers.
+                        On older browsers, it falls back to text input.
+                        Users can type a date (YYYY-MM-DD) or use the picker.
+                    -->
+
+                    <div class="form-group">
+                        <label for="survey-visit-date">
+                            When did you last visit our site?
+                        </label>
+                        <input
+                            type="date"
+                            id="survey-visit-date"
+                            name="visit-date">
+                    </div>
+
+                    <!--
+                        ACCESSIBILITY: URL input
+                        type="url" validates URL format and shows URL keyboard on mobile.
+                    -->
+
+                    <div class="form-group">
+                        <label for="survey-website">
+                            Your website (if applicable)
+                        </label>
+                        <input
+                            type="url"
+                            id="survey-website"
+                            name="website"
+                            placeholder="https://example.com">
+                    </div>
+
+                    <!--
+                        ACCESSIBILITY: Number input
+                        type="number" restricts input to numbers only.
+                        Shows a numeric keyboard on mobile.
+                        Includes spinner controls (up/down arrows).
+                    -->
+
+                    <div class="form-group">
+                        <label for="survey-budget">
+                            Annual Budget (in thousands)
+                        </label>
+                        <input
+                            type="number"
+                            id="survey-budget"
+                            name="budget"
+                            min="0"
+                            step="10"
+                            placeholder="100">
+                    </div>
+
+                    <!--
+                        ACCESSIBILITY: Range input (slider)
+                        type="range" creates a slider control.
+                        It's keyboard accessible (arrow keys control it).
+                        Always provide feedback about the current value!
+                    -->
+
+                    <div class="form-group">
+                        <label for="survey-likelihood">
+                            How likely are you to recommend us?
+                        </label>
+                        <input
+                            type="range"
+                            id="survey-likelihood"
+                            name="likelihood"
+                            min="0"
+                            max="10"
+                            aria-valuenow="5"
+                            aria-valuemin="0"
+                            aria-valuemax="10"
+                            aria-valuetext="5 out of 10">
+                        <span class="range-feedback" id="likelihood-feedback">5 out of 10</span>
+                    </div>
+
+                    <!--
+                        ACCESSIBILITY: Color input
+                        type="color" opens a color picker.
+                        Should have a label so users know what color to choose.
+                    -->
+
+                    <div class="form-group">
+                        <label for="survey-color">
+                            What's your favorite color?
+                        </label>
+                        <input
+                            type="color"
+                            id="survey-color"
+                            name="color"
+                            value="#0066cc">
+                    </div>
+
+                    <!--
+                        ACCESSIBILITY: Textarea for long text
+                        Always use <textarea> for multi-line text input, not a large text box.
+                    -->
+
+                    <div class="form-group">
+                        <label for="survey-feedback">
+                            Additional Feedback
+                        </label>
+                        <textarea
+                            id="survey-feedback"
+                            name="feedback"
+                            rows="6"
+                            placeholder="Tell us what you think..."></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- Form buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Survey</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+
+            <!-- Success message -->
+            <div id="survey-success" class="success-message" style="display: none;">
+                <strong>Thank you!</strong> Your survey response has been recorded.
+            </div>
+        </article>
+
+        <!-- ================================================================ -->
+        <!-- FORM 4: ADVANCED FORM (DISABLED STATES, GROUPED INPUTS) -->
+        <!-- ================================================================ -->
+        <article id="advanced-form">
+            <h2>Form 4: Advanced Form (Disabled States & Complex Grouping)</h2>
+
+            <p class="form-description">
+                This form demonstrates disabled fields, fieldgroup patterns,
+                and other advanced accessibility features.
+            </p>
+
+            <form class="advanced-form" action="#" method="POST">
+                <fieldset>
+                    <legend>Address Information</legend>
+
+                    <!--
+                        ACCESSIBILITY: Address fields grouped together
+                        Address is a complex field with multiple sub-fields.
+                        Grouping them with a legend provides context.
+                    -->
+
+                    <div class="form-group">
+                        <label for="address-street">
+                            Street Address
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="address-street"
+                            name="street"
+                            required
+                            placeholder="123 Main Street">
+                    </div>
+
+                    <!-- Multi-column layout for city/state/zip -->
+                    <div class="form-row">
+                        <div class="form-group form-group-small">
+                            <label for="address-city">
+                                City
+                                <span class="required-indicator" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="address-city"
+                                name="city"
+                                required
+                                placeholder="New York">
+                        </div>
+
+                        <div class="form-group form-group-small">
+                            <label for="address-state">
+                                State
+                                <span class="required-indicator" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="address-state"
+                                name="state"
+                                required
+                                maxlength="2"
+                                placeholder="NY">
+                        </div>
+
+                        <div class="form-group form-group-small">
+                            <label for="address-zip">
+                                ZIP Code
+                                <span class="required-indicator" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="address-zip"
+                                name="zip"
+                                required
+                                placeholder="10001">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address-country">
+                            Country
+                            <span class="required-indicator" aria-hidden="true">*</span>
+                        </label>
+                        <select id="address-country" name="country" required>
+                            <option value="">-- Select country --</option>
+                            <option value="us">United States</option>
+                            <option value="ca">Canada</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="au">Australia</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Billing Information</legend>
+
+                    <!--
+                        ACCESSIBILITY: Checkbox to enable billingaddress
+                        When unchecked, the billing address fields are disabled.
+                        We'll use aria-disabled="true" to announce this to screen readers.
+                    -->
+
+                    <div class="checkbox-group">
+                        <input
+                            type="checkbox"
+                            id="different-billing"
+                            name="different-billing">
+                        <label for="different-billing">
+                            Billing address is different from shipping address
+                        </label>
+                    </div>
+
+                    <!-- Billing address fields (initially disabled) -->
+                    <div id="billing-address" class="fieldset-nested" aria-disabled="true">
+                        <legend class="legend-nested">Billing Address</legend>
+
+                        <div class="form-group">
+                            <label for="billing-street">
+                                Street Address
+                            </label>
+                            <!--
+                                ACCESSIBILITY: Disabled attribute
+                                The "disabled" attribute:
+                                1. Prevents keyboard/mouse interaction
+                                2. Grays out the field visually
+                                3. Excludes the field from form submission
+                                4. Announces "disabled" to screen readers
+
+                                We also use JavaScript to enable/disable with the checkbox.
+                            -->
+                            <input
+                                type="text"
+                                id="billing-street"
+                                name="billing-street"
+                                disabled
+                                placeholder="123 Main Street">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group form-group-small">
+                                <label for="billing-city">
+                                    City
+                                </label>
+                                <input
+                                    type="text"
+                                    id="billing-city"
+                                    name="billing-city"
+                                    disabled
+                                    placeholder="New York">
+                            </div>
+
+                            <div class="form-group form-group-small">
+                                <label for="billing-state">
+                                    State
+                                </label>
+                                <input
+                                    type="text"
+                                    id="billing-state"
+                                    name="billing-state"
+                                    disabled
+                                    maxlength="2"
+                                    placeholder="NY">
+                            </div>
+
+                            <div class="form-group form-group-small">
+                                <label for="billing-zip">
+                                    ZIP Code
+                                </label>
+                                <input
+                                    type="text"
+                                    id="billing-zip"
+                                    name="billing-zip"
+                                    disabled
+                                    placeholder="10001">
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Preferences</legend>
+
+                    <div class="checkbox-group">
+                        <input
+                            type="checkbox"
+                            id="receive-updates"
+                            name="receive-updates"
+                            checked>
+                        <label for="receive-updates">
+                            Receive updates about your order
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input
+                            type="checkbox"
+                            id="gift-wrap"
+                            name="gift-wrap">
+                        <label for="gift-wrap">
+                            Gift wrap this order
+                        </label>
+                    </div>
+
+                    <!--
+                        ACCESSIBILITY: Hidden input
+                        Some fields are needed for the form but shouldn't be visible.
+                        Use type="hidden" for these, never display:none on form inputs.
+                    -->
+                    <input
+                        type="hidden"
+                        name="form-source"
+                        value="web-form">
+                </fieldset>
+
+                <!-- Form buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Complete Order</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+
+            <!-- Success message -->
+            <div id="advanced-success" class="success-message" style="display: none;">
+                <strong>Success!</strong> Your order has been placed.
+            </div>
+        </article>
+
+        <!-- ================================================================ -->
+        <!-- ACCESSIBILITY TESTING CHECKLIST -->
+        <!-- ================================================================ -->
+        <article class="accessibility-checklist">
+            <h2>Accessibility Testing Checklist</h2>
+
+            <p>
+                For EACH form on this page, test the following to verify accessibility:
+            </p>
+
+            <section>
+                <h3>Keyboard Navigation Test</h3>
+                <ol>
+                    <li><strong>Press Tab</strong> to move forward through form fields</li>
+                    <li><strong>Press Shift+Tab</strong> to move backward through fields</li>
+                    <li><strong>Verify:</strong> Can you reach every input, button, and checkbox?</li>
+                    <li><strong>Verify:</strong> Is the focus indicator (blue outline) visible and clear?</li>
+                    <li><strong>Verify:</strong> Can you activate buttons and checkboxes with Space/Enter?</li>
+                    <li><strong>Verify:</strong> For radio buttons, arrow keys move between options</li>
+                </ol>
+            </section>
+
+            <section>
+                <h3>Label Association Test</h3>
+                <ol>
+                    <li><strong>Click on a label text</strong> - the input should receive focus</li>
+                    <li>For checkboxes/radio buttons, the entire label should be clickable</li>
+                    <li><strong>Inspect the HTML:</strong> label has "for" attribute matching input's "id"</li>
+                </ol>
+            </section>
+
+            <section>
+                <h3>Focus State Test</h3>
+                <ol>
+                    <li>Press Tab to navigate through the form</li>
+                    <li>The focused element should have a clear visual indicator</li>
+                    <li>The indicator should meet WCAG contrast requirements (3:1 minimum)</li>
+                    <li>Focus should not disappear or become invisible at any point</li>
+                </ol>
+            </section>
+
+            <section>
+                <h3>Color Contrast Test</h3>
+                <p>
+                    Use a contrast checker tool:
+                    <a href="https://webaim.org/resources/contrastchecker/" target="_blank">
+                        WebAIM Contrast Checker
+                    </a>
+                </p>
+                <ol>
+                    <li>Check label text against background (should be 4.5:1 or higher)</li>
+                    <li>Check input text against input background (should be 4.5:1 or higher)</li>
+                    <li>Check focus outline color (should be 3:1 or higher against background)</li>
+                    <li>Check error text color (should be 4.5:1 and not just color)</li>
+                </ol>
+            </section>
+
+            <section>
+                <h3>Screen Reader Test (Optional but Recommended)</h3>
+                <p>
+                    Download a free screen reader:
+                    <ul>
+                        <li><a href="https://www.nvaccess.org/" target="_blank">NVDA (Windows)</a></li>
+                        <li><a href="https://www.apple.com/accessibility/voiceover/" target="_blank">
+                            VoiceOver (Mac/iPhone)
+                        </a></li>
+                        <li><a href="https://www.freedomscientific.com/products/software/jaws/" target="_blank">
+                            JAWS (Windows, paid)
+                        </a></li>
+                    </ul>
+                </p>
+                <ol>
+                    <li>Start the screen reader</li>
+                    <li>Navigate to the form using arrow keys</li>
+                    <li>Screen reader should announce:
+                        <ul>
+                            <li>Input type ("text input", "email input", etc.)</li>
+                            <li>Label text</li>
+                            <li>Required status (from aria-required)</li>
+                            <li>Error messages (from aria-describedby and aria-invalid)</li>
+                            <li>Helper text and instructions</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section>
+                <h3>Semantic HTML Check</h3>
+                <p>
+                    Open your browser's Developer Tools (F12 or right-click → Inspect):
+                </p>
+                <ol>
+                    <li>Check that forms use &lt;form&gt; tags, not &lt;div&gt;</li>
+                    <li>Check that input fields have proper &lt;label&gt; elements</li>
+                    <li>Check that fieldsets use &lt;fieldset&gt; and &lt;legend&gt;</li>
+                    <li>Check that buttons are proper &lt;button&gt; elements, not &lt;div&gt; or &lt;span&gt;</li>
+                    <li>Check that textareas use &lt;textarea&gt;, not &lt;input type="text"&gt;</li>
+                </ol>
+            </section>
+
+            <section>
+                <h3>Mobile/Responsive Test</h3>
+                <ol>
+                    <li>Open the page on a mobile device or use browser's device emulation (F12)</li>
+                    <li>Inputs should be large enough to tap easily (44x44px minimum)</li>
+                    <li>Labels should be above inputs, with proper spacing</li>
+                    <li>Form should not require horizontal scrolling</li>
+                    <li>Keyboard should not hide important inputs on mobile</li>
+                </ol>
+            </section>
+        </article>
+
+        <!-- ================================================================ -->
+        <!-- WARNING: COMMON ACCESSIBILITY MISTAKES -->
+        <!-- ================================================================ -->
+        <article class="mistakes-section">
+            <h2>Common Accessibility Mistakes (Don't Do These!)</h2>
+
+            <section>
+                <h3>❌ Mistake 1: Missing Labels</h3>
+                <p class="mistake-label">Wrong:</p>
+                <pre><code>&lt;input type="email" placeholder="Enter your email"&gt;</code></pre>
+                <p>
+                    <strong>Why this is bad:</strong> Screen reader users don't know what this input is for.
+                    Keyboard users can't access the label by clicking it.
+                    Placeholder text disappears when you start typing!
+                </p>
+
+                <p class="mistake-label">Right:</p>
+                <pre><code>&lt;label for="email"&gt;Email Address&lt;/label&gt;
+&lt;input type="email" id="email" placeholder="example@domain.com"&gt;</code></pre>
+            </section>
+
+            <section>
+                <h3>❌ Mistake 2: Invisible Focus States</h3>
+                <p class="mistake-label">Wrong:</p>
+                <pre><code>input:focus {
+  outline: none;  /* DON'T DO THIS! */
+}
+/* Now keyboard users can't see which input they're in */</code></pre>
+                <p>
+                    <strong>Why this is bad:</strong> Keyboard users (and many sighted users) rely on focus
+                    to know where they are in the form. Removing the outline or focus state makes forms
+                    impossible to use without a mouse.
+                </p>
+
+                <p class="mistake-label">Right:</p>
+                <pre><code>input:focus {
+  outline: 3px solid #0066cc;
+  outline-offset: 2px;
+  /* Now the focus is VISIBLE and CLEAR */
+}
+
+/* Or use a border change: */
+input:focus {
+  border: 2px solid #0066cc;
+  box-shadow: 0 0 5px #0066cc;
+}</code></pre>
+            </section>
+
+            <section>
+                <h3>❌ Mistake 3: Color Alone for Error Messages</h3>
+                <p class="mistake-label">Wrong:</p>
+                <pre><code>&lt;!-- Only red color, nothing else to indicate error --&gt;
+&lt;input type="email" style="border-color: red;"&gt;</code></pre>
+                <p>
+                    <strong>Why this is bad:</strong> Color-blind users can't see the difference between
+                    a red border and a normal border. Screen reader users don't know there's an error.
+                </p>
+
+                <p class="mistake-label">Right:</p>
+                <pre><code>&lt;input
+  type="email"
+  aria-invalid="true"
+  aria-describedby="email-error"
+&gt;
+&lt;div id="email-error" class="error-message"&gt;
+  ❌ Email is invalid. Please check your format.
+&lt;/div&gt;
+
+&lt;!-- CSS: --&gt;
+input[aria-invalid="true"] {
+  border: 2px solid #d32f2f;
+  background-color: #ffebee;
+}</code></pre>
+            </section>
+
+            <section>
+                <h3>❌ Mistake 4: Missing Fieldsets for Related Inputs</h3>
+                <p class="mistake-label">Wrong:</p>
+                <pre><code>&lt;!-- Just a bunch of inputs with no grouping --&gt;
+&lt;label for="first-name"&gt;First Name&lt;/label&gt;
+&lt;input id="first-name" type="text"&gt;
+
+&lt;label for="last-name"&gt;Last Name&lt;/label&gt;
+&lt;input id="last-name" type="text"&gt;
+
+&lt;label for="address"&gt;Address&lt;/label&gt;
+&lt;input id="address" type="text"&gt;</code></pre>
+                <p>
+                    <strong>Why this is bad:</strong> Screen reader users don't understand that these
+                    inputs are related (they're all personal information). The page structure is unclear.
+                </p>
+
+                <p class="mistake-label">Right:</p>
+                <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Personal Information&lt;/legend&gt;
+
+  &lt;label for="first-name"&gt;First Name&lt;/label&gt;
+  &lt;input id="first-name" type="text"&gt;
+
+  &lt;label for="last-name"&gt;Last Name&lt;/label&gt;
+  &lt;input id="last-name" type="text"&gt;
+
+  &lt;label for="address"&gt;Address&lt;/label&gt;
+  &lt;input id="address" type="text"&gt;
+&lt;/fieldset&gt;</code></pre>
+            </section>
+
+            <section>
+                <h3>❌ Mistake 5: Using aria-label Instead of Proper Label</h3>
+                <p class="mistake-label">Wrong (too common):</p>
+                <pre><code>&lt;input type="email" aria-label="Email Address"&gt;</code></pre>
+                <p>
+                    <strong>Why this is bad:</strong> While aria-label works for screen readers,
+                    it doesn't create a clickable label. The visual label is still missing.
+                    Also, if you forget the aria-label, there's NO label at all.
+                </p>
+
+                <p class="mistake-label">Right:</p>
+                <pre><code>&lt;label for="email"&gt;Email Address&lt;/label&gt;
+&lt;input id="email" type="email"&gt;</code></pre>
+                <p>
+                    <strong>Note:</strong> Use aria-label ONLY when a visible label is impossible,
+                    like for icon-only buttons or buttons with only an icon.
+                </p>
+            </section>
+
+            <section>
+                <h3>❌ Mistake 6: Form Not Keyboard Navigable</h3>
+                <p class="mistake-label">Wrong:</p>
+                <pre><code>&lt;!-- Using a div with onclick instead of a button --&gt;
+&lt;div onclick="submitForm()" class="button"&gt;Submit&lt;/div&gt;</code></pre>
+                <p>
+                    <strong>Why this is bad:</strong> Keyboard users can't Tab to it or activate it
+                    with Enter/Space. Screen readers announce it as "button" but don't know what it does.
+                </p>
+
+                <p class="mistake-label">Right:</p>
+                <pre><code>&lt;button type="submit"&gt;Submit&lt;/button&gt;</code></pre>
+            </section>
+
+            <section>
+                <h3>❌ Mistake 7: Display:None on Disabled Inputs</h3>
+                <p class="mistake-label">Wrong:</p>
+                <pre><code>&lt;input type="text" style="display: none;"&gt;</code></pre>
+                <p>
+                    <strong>Why this is bad:</strong> Inputs that are not visible should use "disabled"
+                    attribute or be hidden properly. Using display:none is confusing and semantic.
+                </p>
+
+                <p class="mistake-label">Right:</p>
+                <pre><code>&lt;input type="text" disabled&gt;
+&lt;!-- Or for hidden inputs (not shown, not disabled): --&gt;
+&lt;input type="hidden" name="field" value="value"&gt;</code></pre>
+            </section>
+        </article>
+    </main>
+
+    <footer class="page-footer">
+        <p>
+            Lesson 5: HTML Forms with Accessibility Best Practices
+            <br>
+            This lesson emphasizes that <strong>accessibility is not optional</strong> -
+            it's a fundamental requirement of web development.
+        </p>
+    </footer>
+</body>
+</html>

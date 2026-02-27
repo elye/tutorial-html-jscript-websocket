@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Basics - Interactive Server Tester</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>🚀 Express Server Tester</h1>
+            <p class="subtitle">Learn Express.js by testing API endpoints</p>
+        </header>
+
+        <!-- Quick Info Section -->
+        <section class="info-section">
+            <div class="info-card">
+                <h3>📖 What is Express?</h3>
+                <p>Express is a lightweight web framework for Node.js that makes it easy to build web servers and APIs. It provides routing, middleware, and request/response handling.</p>
+            </div>
+            <div class="info-card">
+                <h3>🔗 Server Status</h3>
+                <p id="serverStatus" class="status-info">
+                    <span class="status-dot online"></span>
+                    Server is running at http://localhost:3000
+                </p>
+            </div>
+        </section>
+
+        <!-- Routes Section -->
+        <section class="routes-section">
+            <h2>Test the Routes</h2>
+            <p class="info-text">Click on any button below to test different API endpoints. The response will appear below each request.</p>
+
+            <!-- Route 1: GET / -->
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="method-badge get">GET</span>
+                    <span class="route-path">/</span>
+                    <span class="route-desc">Home Page</span>
+                </div>
+                <p class="route-explanation">Retrieves the main index.html page. This demonstrates serving static HTML files.</p>
+                <button class="btn-primary" onclick="testRoute('GET', '/')">Test Route</button>
+                <div id="response-/" class="response-area"></div>
+            </div>
+
+            <!-- Route 2: GET /about -->
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="method-badge get">GET</span>
+                    <span class="route-path">/about</span>
+                    <span class="route-desc">About Page</span>
+                </div>
+                <p class="route-explanation">Returns text information about the server. Demonstrates simple text response handling.</p>
+                <button class="btn-primary" onclick="testRoute('GET', '/about')">Test Route</button>
+                <div id="response-/about" class="response-area"></div>
+            </div>
+
+            <!-- Route 3: GET /api/data -->
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="method-badge get">GET</span>
+                    <span class="route-path">/api/data</span>
+                    <span class="route-desc">JSON Data</span>
+                </div>
+                <p class="route-explanation">Returns JSON data with sample items. This is how modern APIs send data to frontend applications.</p>
+                <button class="btn-primary" onclick="testRoute('GET', '/api/data')">Test Route</button>
+                <div id="response-/api/data" class="response-area"></div>
+            </div>
+
+            <!-- Route 4: GET /api/time -->
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="method-badge get">GET</span>
+                    <span class="route-path">/api/time</span>
+                    <span class="route-desc">Current Time</span>
+                </div>
+                <p class="route-explanation">Returns the current server time in multiple formats. Demonstrates real-time data from the server.</p>
+                <button class="btn-primary" onclick="testRoute('GET', '/api/time')">Test Route</button>
+                <div id="response-/api/time" class="response-area"></div>
+            </div>
+
+            <!-- Route 5: POST /api/echo -->
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="method-badge post">POST</span>
+                    <span class="route-path">/api/echo</span>
+                    <span class="route-desc">Echo Data</span>
+                </div>
+                <p class="route-explanation">Sends JSON data to the server and receives it back (echoed). Demonstrates POST requests and JSON parsing.</p>
+                <div class="echo-form">
+                    <input type="text" id="echoName" placeholder="Enter your name" class="form-input">
+                    <input type="text" id="echoMessage" placeholder="Enter a message" class="form-input">
+                    <button class="btn-primary" onclick="testEcho()">Send & Echo</button>
+                </div>
+                <div id="response-/api/echo" class="response-area"></div>
+            </div>
+
+            <!-- Route 6: GET /api/users/:id -->
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="method-badge get">GET</span>
+                    <span class="route-path">/api/users/:id</span>
+                    <span class="route-desc">User by ID (Route Parameters)</span>
+                </div>
+                <p class="route-explanation">Retrieves a specific user by ID. The :id is a route parameter that captures the ID from the URL. Try IDs 1, 2, 3, or 4.</p>
+                <div class="user-form">
+                    <select id="userId" class="form-input">
+                        <option value="">Select a user ID</option>
+                        <option value="1">User 1</option>
+                        <option value="2">User 2</option>
+                        <option value="3">User 3</option>
+                        <option value="4">User 4</option>
+                    </select>
+                    <button class="btn-primary" onclick="testUserRoute()">Test Route</button>
+                </div>
+                <div id="response-/api/users/:id" class="response-area"></div>
+            </div>
+
+            <!-- Route 7: GET /search?q= -->
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="method-badge get">GET</span>
+                    <span class="route-path">/search?q=query</span>
+                    <span class="route-desc">Search Results (Query Parameters)</span>
+                </div>
+                <p class="route-explanation">Searches for content using query parameters. The ?q= part is a query parameter that filters results. Try searching for "express" or "node".</p>
+                <div class="search-form">
+                    <input type="text" id="searchTerm" placeholder="Search term (e.g., 'express')" class="form-input">
+                    <select id="searchCategory" class="form-input">
+                        <option value="all">All Categories</option>
+                        <option value="tutorial">Tutorials</option>
+                        <option value="documentation">Documentation</option>
+                        <option value="best-practices">Best Practices</option>
+                    </select>
+                    <input type="number" id="searchLimit" placeholder="Limit (default: 10)" value="10" class="form-input">
+                    <button class="btn-primary" onclick="testSearch()">Search</button>
+                </div>
+                <div id="response-/search" class="response-area"></div>
+            </div>
+
+            <!-- Route 8: 404 Not Found -->
+            <div class="route-card">
+                <div class="route-header">
+                    <span class="method-badge error">ERROR</span>
+                    <span class="route-path">/* (any undefined route)</span>
+                    <span class="route-desc">404 - Not Found</span>
+                </div>
+                <p class="route-explanation">Any request to an undefined route returns a 404 error. This demonstrates error handling and catch-all routes.</p>
+                <button class="btn-primary" onclick="testRoute('GET', '/nonexistent')">Test 404 Error</button>
+                <div id="response-/nonexistent" class="response-area"></div>
+            </div>
+        </section>
+
+        <!-- Learning Concepts Section -->
+        <section class="concepts-section">
+            <h2>Key Express Concepts</h2>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <h3>🔀 Routing</h3>
+                    <p>Routes define how the server responds to different URLs. Each route has an HTTP method (GET, POST, etc.) and a path. Express matches incoming requests to the appropriate route.</p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>🔧 Middleware</h3>
+                    <p>Middleware functions process requests before they reach route handlers. Common uses: parsing JSON, logging, authentication. They use the pattern (req, res, next) and must call next() to continue.</p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>📤 Route Parameters</h3>
+                    <p>Dynamic parts of a URL path like /users/:id. The :id extracts values from the URL. Used to identify specific resources. Accessed via req.params.id</p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>❓ Query Parameters</h3>
+                    <p>Values appended to URLs like /search?q=term. Used for filtering, searching, pagination. Accessed via req.query.q. Multiple parameters: ?q=term&limit=10</p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>📨 HTTP Methods</h3>
+                    <p>Different ways to request data (GET, POST, PUT, DELETE). GET retrieves data. POST sends data (create). PUT updates data. DELETE removes data.</p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>📄 Static Files</h3>
+                    <p>Files like HTML, CSS, JavaScript, images served directly to clients. Express serves static files from a designated directory (public/) without needing specific routes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips-section">
+            <h2>💡 Tips for Testing</h2>
+            <ul class="tips-list">
+                <li>Open the browser Developer Tools (F12 or Right-click → Inspect) to view Network requests</li>
+                <li>Check the Console tab to see any errors from your JavaScript code</li>
+                <li>Check the server console to see the logging middleware output</li>
+                <li>Try different values in the form fields to see how routes react to different inputs</li>
+                <li>Use curl or Postman to test POST requests from the command line: <code>curl -X POST http://localhost:3000/api/echo -H "Content-Type: application/json" -d '{"message":"hello"}'</code></li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

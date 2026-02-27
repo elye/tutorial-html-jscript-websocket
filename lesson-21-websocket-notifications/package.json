@@ -1,0 +1,23 @@
+{
+  "name": "websocket-notifications-tutorial",
+  "version": "1.0.0",
+  "description": "Learn real-time notifications using WebSocket - Lesson 21",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "websocket",
+    "notifications",
+    "real-time",
+    "express",
+    "ws"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2"
+  }
+}

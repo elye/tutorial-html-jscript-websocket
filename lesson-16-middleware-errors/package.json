@@ -1,0 +1,24 @@
+{
+  "name": "lesson-16-middleware-errors",
+  "version": "1.0.0",
+  "description": "Express Middleware & Error Handling - Advanced Middleware and Error Patterns",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "middleware",
+    "error-handling",
+    "authentication",
+    "validation"
+  ],
+  "author": "Web Socket Tutorial",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {}
+}

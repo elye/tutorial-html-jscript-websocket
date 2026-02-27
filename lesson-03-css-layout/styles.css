@@ -1,0 +1,1413 @@
+/*
+ * CSS STYLESHEET FOR LESSON 3: CSS Layout & Positioning with Flexbox
+ *
+ * This stylesheet demonstrates:
+ * 1. CSS Reset and Box Model
+ * 2. Positioning: static, relative, absolute, fixed
+ * 3. Flexbox layout with all properties
+ * 4. Responsive design with media queries
+ * 5. Transitions and interactive effects
+ *
+ * This file is extensively commented to explain:
+ * - What each property does
+ * - Why we use it
+ * - How it affects the layout
+ * - Common use cases
+ */
+
+/* ================================================================
+   SECTION 1: RESET AND GENERAL STYLES
+   ================================================================
+   These styles reset default browser styling and set up the foundation
+   for our layout demonstrations.
+*/
+
+/*
+ * Universal selector (*) targets every element on the page
+ * We use box-sizing: border-box so that padding and border
+ * are included in the element's width and height
+ * This makes layout calculations much easier and more predictable
+ */
+* {
+    margin: 0;           /* Remove default margins */
+    padding: 0;          /* Remove default padding */
+    box-sizing: border-box; /* Include padding and border in size calculations */
+}
+
+/*
+ * Body element styling
+ * The body is the container for all visible page content
+ * We set font, color, background for the entire page
+ */
+body {
+    /* Font family with fallbacks - if Segoe UI isn't available, use alternatives */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Default text color for all content */
+    color: #333;
+
+    /* Background color - light gray for good contrast with content */
+    background-color: #f5f5f5;
+
+    /* Line height for readability - 1.6 means 1.6 times the font size */
+    line-height: 1.6;
+
+    /* Top padding to account for fixed header */
+    padding-top: 120px;
+}
+
+/* ================================================================
+   SECTION 2: POSITIONING DEMONSTRATIONS
+   ================================================================
+   These styles show the four positioning types: static, relative,
+   absolute, and fixed. Each demonstrates how positioning affects
+   element layout and flow.
+*/
+
+/*
+ * FIXED HEADER - Demonstrates position: fixed
+ * This header stays in place when you scroll because it's position: fixed
+ * It's positioned relative to the viewport, not the document
+ */
+#main-header {
+    /* Position: fixed removes element from document flow */
+    position: fixed;
+
+    /* Pin to top-left of viewport */
+    top: 0;
+    left: 0;
+    right: 0;
+
+    /* Background and styling */
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 20px;
+
+    /* z-index makes this appear above other content */
+    z-index: 10;  /* Higher z-index = appears on top */
+
+    /* Add subtle shadow to show it's floating */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#main-header h1 {
+    font-size: 1.8em;
+    margin-bottom: 5px;
+}
+
+.tagline {
+    font-size: 0.9em;
+    color: #ecf0f1;
+}
+
+/*
+ * NOTIFICATION BADGE - Demonstrates position: fixed with z-index
+ * This small badge fixes in the top-right corner
+ * It stays visible even as you scroll
+ */
+.notification-badge {
+    position: fixed;     /* Fixed to viewport */
+    top: 20px;           /* 20px from top */
+    right: 20px;         /* 20px from right edge */
+    z-index: 100;        /* High z-index to appear above everything */
+
+    width: 40px;
+    height: 40px;
+    background-color: #e74c3c;  /* Red background */
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+
+    /* Center the text inside */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Make it rounded for visual appeal */
+    border-radius: 50%;
+
+    /* Add shadow for depth */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/*
+ * MAIN NAVIGATION - Demonstrates Flexbox
+ * Uses flexbox for horizontal layout
+ * This section is positioned below the fixed header
+ */
+#main-nav {
+    background-color: #34495e;
+    padding: 0;
+    position: sticky;     /* Sticks to top when scrolling */
+    top: 75px;           /* Position below fixed header */
+    z-index: 9;          /* Below fixed header but above other content */
+    margin-bottom: 30px;
+}
+
+.nav-list {
+    list-style: none;    /* Remove bullet points */
+    display: flex;       /* Use flexbox for horizontal layout */
+    justify-content: center; /* Center items horizontally */
+    gap: 20px;           /* Space between items using gap property */
+    flex-wrap: wrap;     /* Allow wrapping on small screens */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+.nav-list li {
+    flex: 0 1 auto;      /* Don't grow, don't shrink, auto width */
+}
+
+.nav-list a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    display: block;      /* Make entire box clickable */
+    border-radius: 4px;
+    transition: background-color 0.3s ease; /* Smooth color transition */
+}
+
+.nav-list a:hover {
+    background-color: #2c3e50;
+    color: #f39c12;      /* Change color on hover */
+}
+
+/*
+ * MAIN CONTENT AREA
+ * Container for all the demonstrations
+ */
+#main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/*
+ * SECTION CONTAINER
+ * Groups each major demonstration section
+ */
+.section-container {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.section-container h2 {
+    color: #2c3e50;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #3498db;
+}
+
+.intro-article {
+    background-color: #ecf0f1;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.intro-article h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.concept-list {
+    list-style-position: inside;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.concept-list li {
+    margin: 8px 0;
+}
+
+/* ================================================================
+   POSITIONING DEMO STYLES
+   ================================================================
+   These styles demonstrate the four positioning types
+*/
+
+.positioning-demo {
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-left: 4px solid #3498db;
+    border-radius: 4px;
+}
+
+.positioning-demo h3 {
+    color: #2c3e50;
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+.explanation {
+    background-color: white;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+    color: #555;
+    line-height: 1.8;
+}
+
+.code-label {
+    font-style: italic;
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin-top: 15px;
+}
+
+/*
+ * POSITION CONTAINER - demonstrates document flow
+ * Contains boxes showing how different position values affect layout
+ */
+.position-container {
+    background-color: white;
+    border: 2px dashed #95a5a6;
+    padding: 20px;
+    margin: 15px 0;
+    min-height: 150px;
+    position: relative;  /* This makes it a positioning context for absolute children */
+}
+
+/*
+ * STATIC BOXES - Default positioning
+ * Static elements follow normal document flow
+ * Properties like top, left have no effect on them
+ */
+.static-box {
+    background-color: #3498db;
+    color: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+    width: 150px;
+
+    /* position: static is the default, but shown here for clarity */
+    position: static;
+
+    /* These properties have NO effect on static elements */
+    /* top: 0;
+       left: 0; */
+}
+
+/*
+ * RELATIVE BOXES - Positioned relative to normal position
+ * The element still takes up space in its original location
+ * But visually appears offset by top/left/right/bottom values
+ */
+.relative-box-1 {
+    background-color: #2ecc71;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    width: 150px;
+
+    /* Position relative to its normal position */
+    position: relative;
+
+    /* Offset 20px down and 20px right from its normal position */
+    top: 20px;
+    left: 20px;
+
+    /* Still takes up space in the original location */
+    /* This is why Box 2 doesn't move up to fill the gap */
+}
+
+.relative-box-2 {
+    background-color: #9b59b6;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    width: 150px;
+
+    position: relative;
+
+    /* Offset 10px up and 10px left from normal position */
+    top: -10px;
+    left: 10px;
+}
+
+/*
+ * ABSOLUTE POSITIONING DEMO
+ * Absolute positioning removes element from document flow
+ * Element is positioned relative to nearest POSITIONED ANCESTOR
+ */
+
+/* Make this container a positioning context */
+.absolute-demo-container {
+    position: relative;
+}
+
+/* The container for absolute demo */
+.absolute-container {
+    position: relative;  /* Creates positioning context */
+    min-height: 200px;
+    background-color: #ecf0f1;
+    border: 2px solid #95a5a6;
+    margin-bottom: 20px;
+}
+
+/*
+ * ABSOLUTE BOXES
+ * Removed from document flow
+ * Positioned relative to .absolute-container (parent with position: relative)
+ */
+.absolute-box-1 {
+    position: absolute;
+
+    /* Positioned relative to positioned parent */
+    top: 10px;
+    right: 10px;
+
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px;
+    border-radius: 4px;
+    width: 120px;
+    text-align: center;
+}
+
+.absolute-box-2 {
+    position: absolute;
+
+    /* Bottom-left positioning */
+    bottom: 10px;
+    left: 10px;
+
+    background-color: #f39c12;
+    color: white;
+    padding: 12px;
+    border-radius: 4px;
+    width: 120px;
+    text-align: center;
+}
+
+/*
+ * Z-INDEX STACKING CONTEXT
+ * Demonstrates layering with z-index
+ */
+.z-index-demo-container {
+    position: relative;
+    height: 200px;
+    background-color: #ecf0f1;
+    border: 2px solid #95a5a6;
+    margin: 20px 0;
+}
+
+.z-box {
+    position: absolute;
+    width: 150px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    border: 2px solid white;
+    border-radius: 4px;
+}
+
+/* Z-index: 1 (appears at back) */
+.z-box-1 {
+    background-color: #e74c3c;
+    z-index: 1;
+    top: 20px;
+    left: 20px;
+}
+
+/* Z-index: 2 (appears in middle) */
+.z-box-2 {
+    background-color: #f39c12;
+    z-index: 2;
+    top: 40px;
+    left: 80px;
+}
+
+/* Z-index: 3 (appears on top) */
+.z-box-3 {
+    background-color: #2ecc71;
+    z-index: 3;
+    top: 60px;
+    left: 140px;
+}
+
+/* ================================================================
+   SECTION 3: FLEXBOX DEMONSTRATIONS
+   ================================================================
+   These styles show flexbox properties and how they control layout
+*/
+
+.flexbox-demo {
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-left: 4px solid #2ecc71;
+    border-radius: 4px;
+}
+
+.flexbox-demo h3 {
+    color: #2c3e50;
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+.sub-demo {
+    margin-bottom: 20px;
+}
+
+.sub-demo h4 {
+    color: #34495e;
+    font-size: 1em;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+/*
+ * FLEX-ROW DEMO
+ * flex-direction: row makes items display horizontally
+ * This is the default flex direction
+ */
+.flex-row {
+    display: flex;          /* Enable flexbox */
+    flex-direction: row;    /* Items flow left to right (default) */
+    gap: 10px;             /* Space between items */
+
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+}
+
+.flex-item {
+    background-color: #3498db;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    flex: 1;                /* Each item grows equally to fill space */
+    text-align: center;
+}
+
+/*
+ * FLEX-COLUMN DEMO
+ * flex-direction: column makes items display vertically
+ */
+.flex-column {
+    display: flex;
+    flex-direction: column; /* Items flow top to bottom */
+    gap: 10px;
+
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+}
+
+/*
+ * JUSTIFY-CONTENT DEMONSTRATIONS
+ * justify-content controls spacing along the MAIN AXIS
+ * For flex-direction: row, main axis is horizontal (left-right)
+ * For flex-direction: column, main axis is vertical (top-bottom)
+ */
+
+.flex-justify-start {
+    display: flex;
+    justify-content: flex-start;  /* Items at the beginning (left) */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    min-height: 80px;
+}
+
+.flex-justify-center {
+    display: flex;
+    justify-content: center;  /* Items centered on the axis */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    min-height: 80px;
+}
+
+.flex-justify-between {
+    display: flex;
+    justify-content: space-between;  /* First item at start, last at end, space between others */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    min-height: 80px;
+}
+
+.flex-justify-around {
+    display: flex;
+    justify-content: space-around;  /* Space around items (space on both sides) */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    min-height: 80px;
+}
+
+.flex-item-small {
+    background-color: #2ecc71;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 4px;
+    flex: 0 0 auto;  /* Don't grow, don't shrink, auto width */
+    text-align: center;
+}
+
+/*
+ * ALIGN-ITEMS DEMONSTRATIONS
+ * align-items controls alignment along the CROSS AXIS
+ * For flex-direction: row, cross axis is vertical (top-bottom)
+ * For flex-direction: column, cross axis is horizontal (left-right)
+ */
+
+.flex-align-start {
+    display: flex;
+    align-items: flex-start;  /* Items aligned to the top */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    min-height: 150px;
+}
+
+.flex-align-center {
+    display: flex;
+    align-items: center;  /* Items centered vertically */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    min-height: 150px;
+}
+
+.flex-align-stretch {
+    display: flex;
+    align-items: stretch;  /* Items stretch to fill the container height */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    min-height: 150px;
+}
+
+.flex-item-variable-height {
+    background-color: #e74c3c;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    flex: 1;
+    text-align: center;
+    height: 50px;
+}
+
+/*
+ * FLEX-WRAP DEMONSTRATIONS
+ * flex-wrap controls whether items wrap to multiple lines
+ */
+
+.flex-nowrap {
+    display: flex;
+    flex-wrap: nowrap;  /* Items don't wrap (default), stay on one line */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    overflow-x: auto;   /* Allow horizontal scroll if items don't fit */
+}
+
+.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;    /* Items wrap to next line if they don't fit */
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+}
+
+.flex-item-wrap {
+    background-color: #9b59b6;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    flex: 1 1 calc(25% - 8px); /* Each item is ~25% width, accounting for gap */
+    text-align: center;
+    min-width: 100px;   /* Minimum width before wrapping */
+}
+
+/*
+ * GAP PROPERTY DEMONSTRATIONS
+ * gap adds space between flex items
+ * It's cleaner than using margins
+ */
+
+.flex-gap-small {
+    display: flex;
+    gap: 10px;  /* 10px space between items */
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+}
+
+.flex-gap-medium {
+    display: flex;
+    gap: 20px;  /* 20px space between items */
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+}
+
+/*
+ * FLEX-GROW DEMONSTRATION
+ * flex-grow makes items grow to fill available space
+ * Items with higher flex-grow values get more space
+ */
+
+.flex-grow-demo {
+    display: flex;
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+}
+
+.flex-grow-1 {
+    background-color: #3498db;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    flex-grow: 1;  /* This item gets 1 share of available space */
+    text-align: center;
+}
+
+.flex-grow-2 {
+    background-color: #2ecc71;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    flex-grow: 2;  /* This item gets 2 shares of available space */
+    text-align: center;
+}
+
+/*
+ * NESTED FLEXBOX DEMONSTRATION
+ * Flexbox containers can contain other flexbox containers
+ * This allows complex but simple layout structures
+ */
+
+.nested-flex-outer {
+    display: flex;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    flex-wrap: wrap;
+}
+
+.nested-flex-item {
+    flex: 1;
+    min-width: 200px;
+    background-color: #ecf0f1;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.nested-flex-item h4 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.nested-flex-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nested-box {
+    background-color: #3498db;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* ================================================================
+   SECTION 4: RESPONSIVE DESIGN
+   ================================================================
+   These styles demonstrate responsive layouts using media queries
+*/
+
+/*
+ * RESPONSIVE GRID
+ * This grid changes from 1 column (mobile) to 2 (tablet) to 3 (desktop)
+ */
+
+.responsive-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    /* Mobile: each card takes full width */
+    flex: 1 1 100%;
+
+    /* Responsive width will be controlled by media queries */
+}
+
+.card h4 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #7f8c8d;
+    font-size: 0.95em;
+}
+
+/*
+ * RESPONSIVE NAVIGATION
+ * This navigation changes layout based on screen size
+ */
+
+.responsive-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #34495e;
+    padding: 15px 20px;
+    border-radius: 4px;
+    flex-wrap: wrap;
+}
+
+.nav-brand {
+    color: white;
+    font-weight: bold;
+    font-size: 1.2em;
+    flex: 0 0 auto;
+}
+
+.nav-items {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.nav-items a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-items a:hover {
+    background-color: #2c3e50;
+}
+
+/* ================================================================
+   SECTION 5: LAYOUT PATTERNS
+   ================================================================
+   Common layout patterns used in real websites
+*/
+
+.pattern-container {
+    border-left-color: #e74c3c;
+}
+
+/*
+ * SIDEBAR LAYOUT PATTERN
+ * Uses flexbox for two-column layout
+ * Sidebar has fixed width, main content is flexible
+ */
+
+.sidebar-layout {
+    display: flex;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+}
+
+.main-content-area {
+    flex: 1;                /* Grows to fill available space */
+    background-color: #ecf0f1;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.sidebar {
+    flex: 0 0 200px;        /* Doesn't grow, doesn't shrink, 200px wide */
+    background-color: #ecf0f1;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+/*
+ * HERO SECTION PATTERN
+ * Large banner section with background and text overlay
+ */
+
+.hero-section {
+    position: relative;     /* Creates positioning context */
+    background-color: #2c3e50;
+    height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    opacity: 0.8;
+}
+
+.hero-content {
+    position: absolute;     /* Absolute to overlay on background */
+    top: 50%;
+    left: 50%;
+
+    /* Center the content */
+    transform: translate(-50%, -50%);
+
+    color: white;
+    text-align: center;
+    z-index: 2;             /* Above the background */
+}
+
+.hero-content h3 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+}
+
+.pattern-content {
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+/*
+ * THREE-COLUMN LAYOUT PATTERN
+ * Header and footer with three columns in the middle
+ */
+
+.three-column-layout {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.col-header {
+    background-color: #34495e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.three-col-content {
+    display: flex;
+    flex: 1;
+}
+
+.col {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid #ecf0f1;
+}
+
+.col:last-child {
+    border-right: none;     /* Remove border from last column */
+}
+
+.col h4 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.col p {
+    color: #7f8c8d;
+}
+
+.col-footer {
+    background-color: #ecf0f1;
+    color: #34495e;
+    padding: 20px;
+    text-align: center;
+}
+
+/*
+ * FEATURE SECTION PATTERN
+ * Image and text side by side, alternating position
+ */
+
+.feature-section {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+/*
+ * feature-reverse uses flex-direction: row-reverse to swap order
+ * This allows us to alternate image position without changing HTML
+ */
+.feature-reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-image {
+    flex: 0 0 40%;  /* Don't grow, don't shrink, 40% width */
+}
+
+.placeholder-image {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    border-radius: 8px;
+}
+
+.feature-text {
+    flex: 1;        /* Grows to fill remaining space */
+}
+
+.feature-text h4 {
+    color: #2c3e50;
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+.feature-text p {
+    color: #7f8c8d;
+    line-height: 1.8;
+}
+
+/* ================================================================
+   SECTION 5: TRANSITIONS AND EFFECTS
+   ================================================================
+   CSS transitions create smooth animations
+*/
+
+.transition-demo-container {
+    display: flex;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    flex-wrap: wrap;
+}
+
+.transition-box {
+    flex: 1;
+    min-width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/*
+ * TRANSITION: COLOR CHANGE
+ * Background color smoothly transitions on hover
+ */
+.transition-color {
+    background-color: #3498db;
+
+    /* transition property: property duration timing-function */
+    transition: background-color 0.3s ease;
+}
+
+.transition-color:hover {
+    background-color: #2ecc71;  /* Smoothly transitions to green */
+}
+
+/*
+ * TRANSITION: SCALE (SIZE CHANGE)
+ * Element grows smoothly on hover using transform: scale()
+ */
+.transition-scale {
+    background-color: #e74c3c;
+
+    /* Transition the transform property */
+    transition: transform 0.3s ease;
+}
+
+.transition-scale:hover {
+    transform: scale(1.1);  /* Grows to 110% of original size */
+}
+
+/*
+ * TRANSITION: POSITION CHANGE
+ * Element moves smoothly on hover
+ */
+.transition-position {
+    background-color: #f39c12;
+
+    /* Transition the transform property */
+    transition: transform 0.3s ease;
+}
+
+.transition-position:hover {
+    transform: translateX(20px);  /* Moves 20px to the right */
+}
+
+/* ================================================================
+   FOOTER STYLES
+   ================================================================
+*/
+
+#main-footer {
+    background-color: #2c3e50;
+    color: white;
+    margin-top: 50px;
+    padding: 40px 20px 20px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h4 {
+    margin-bottom: 15px;
+    color: #f39c12;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: #f39c12;
+}
+
+.footer-section li {
+    margin: 8px 0;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #34495e;
+    color: #95a5a6;
+}
+
+/* ================================================================
+   RESPONSIVE DESIGN: MEDIA QUERIES
+   ================================================================
+   These media queries make the layout responsive for different
+   screen sizes. We use a mobile-first approach: start with mobile
+   styles, then add tablet and desktop styles in larger screens.
+*/
+
+/*
+ * TABLET VIEW: max-width 768px
+ * Adjustments for tablets and smaller laptops
+ * Screens from 481px to 768px
+ */
+@media (min-width: 481px) and (max-width: 768px) {
+    body {
+        padding-top: 140px;  /* Slightly more space for header */
+    }
+
+    #main-nav {
+        top: 85px;
+    }
+
+    /* Cards display 2 per row on tablet */
+    .card {
+        flex: 1 1 calc(50% - 10px);  /* 2 items per row accounting for gap */
+    }
+
+    /* Adjust feature sections for tablet */
+    .feature-section {
+        flex-direction: column;
+    }
+
+    .feature-reverse {
+        flex-direction: column;
+    }
+
+    .feature-image {
+        flex: 1 1 100%;
+    }
+
+    /* Adjust responsive nav on tablet */
+    .nav-items {
+        justify-content: flex-start;
+    }
+}
+
+/*
+ * MOBILE VIEW: max-width 480px
+ * All mobile adjustments for small phones
+ * Screens 480px and below
+ */
+@media (max-width: 480px) {
+    body {
+        padding-top: 140px;
+    }
+
+    #main-header {
+        padding: 12px 15px;
+    }
+
+    #main-header h1 {
+        font-size: 1.3em;
+        margin-bottom: 3px;
+    }
+
+    .tagline {
+        font-size: 0.8em;
+    }
+
+    #main-nav {
+        top: 75px;
+    }
+
+    .nav-list {
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .nav-list a {
+        padding: 6px 10px;
+        font-size: 0.9em;
+    }
+
+    #main-content {
+        padding: 15px;
+    }
+
+    .section-container {
+        padding: 15px;
+    }
+
+    .section-container h2 {
+        font-size: 1.3em;
+        margin-bottom: 15px;
+    }
+
+    /* Cards stack in a single column on mobile */
+    .card {
+        flex: 1 1 100%;  /* Each card takes full width */
+    }
+
+    /* Flex items stack on mobile */
+    .flex-row {
+        flex-direction: column;  /* Stack items vertically */
+    }
+
+    .flex-item {
+        width: 100%;
+    }
+
+    /* Adjust flex-item-wrap for mobile */
+    .flex-item-wrap {
+        flex: 1 1 100%;  /* Full width on mobile */
+    }
+
+    /* Position containers adjust for mobile */
+    .position-container {
+        min-height: auto;
+    }
+
+    .static-box {
+        width: 100%;
+    }
+
+    .relative-box-1,
+    .relative-box-2 {
+        width: 100%;
+    }
+
+    /* Feature sections stack on mobile */
+    .feature-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .feature-reverse {
+        flex-direction: column;
+    }
+
+    .feature-image {
+        flex: 1 1 100%;
+    }
+
+    .feature-text {
+        flex: 1 1 100%;
+    }
+
+    /* Sidebar layout stacks on mobile */
+    .sidebar-layout {
+        flex-direction: column;
+    }
+
+    .main-content-area {
+        flex: 1;
+    }
+
+    .sidebar {
+        flex: 0 0 auto;  /* Sidebar becomes normal width */
+    }
+
+    /* Three column layout stacks on mobile */
+    .three-col-content {
+        flex-direction: column;
+    }
+
+    .col {
+        border-right: none;
+        border-bottom: 1px solid #ecf0f1;
+    }
+
+    .col:last-child {
+        border-bottom: none;
+    }
+
+    /* Navigation items stack */
+    .nav-items {
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+    }
+
+    .nav-items li {
+        width: 100%;
+    }
+
+    .nav-items a {
+        padding: 10px;
+    }
+
+    /* Responsive grid on mobile */
+    .responsive-grid {
+        gap: 15px;
+    }
+
+    /* Transitions scale down on mobile */
+    .transition-box {
+        min-width: 100px;
+        height: 100px;
+        font-size: 0.9em;
+    }
+
+    /* Footer stacks on mobile */
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-section {
+        min-width: 100%;
+    }
+}
+
+/*
+ * LARGE DESKTOP: 1024px and above
+ * Optimizations for large screens
+ */
+@media (min-width: 1024px) {
+    /* Cards display 3 per row on desktop */
+    .card {
+        flex: 1 1 calc(33.333% - 14px);  /* 3 items per row */
+    }
+
+    /* Responsive grid optimizations */
+    .responsive-grid {
+        gap: 25px;
+    }
+
+    /* More spacing on large screens */
+    #main-content {
+        padding: 40px;
+    }
+
+    .section-container {
+        padding: 40px;
+    }
+}

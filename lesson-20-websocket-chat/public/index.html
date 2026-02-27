@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Chat Application</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Header with title and status -->
+    <header class="chat-header">
+      <div class="header-content">
+        <h1>Real-Time Chat</h1>
+        <div class="status-indicator">
+          <span id="connection-status" class="status-dot disconnected"></span>
+          <span id="status-text">Connecting...</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="chat-body">
+      <!-- Main chat area -->
+      <main class="chat-main">
+        <!-- User authentication section (shown before joining) -->
+        <div id="auth-section" class="auth-section">
+          <div class="auth-box">
+            <h2>Join the Chat</h2>
+            <div class="auth-form">
+              <label for="nickname-input">Enter your nickname:</label>
+              <input
+                type="text"
+                id="nickname-input"
+                placeholder="Enter your name"
+                maxlength="30"
+                autocomplete="off"
+              >
+              <button id="join-button" class="btn btn-primary">Join Chat</button>
+            </div>
+            <p class="auth-hint">You can use letters, numbers, and underscores (1-30 characters)</p>
+          </div>
+        </div>
+
+        <!-- Chat messages section (shown after joining) -->
+        <div id="chat-section" class="chat-section" style="display: none;">
+          <!-- Messages area -->
+          <div id="messages-container" class="messages-container">
+            <!-- Messages will be inserted here -->
+          </div>
+
+          <!-- Message input area -->
+          <div class="message-input-area">
+            <div class="message-form">
+              <input
+                type="text"
+                id="message-input"
+                placeholder="Type your message..."
+                autocomplete="off"
+                disabled
+              >
+              <button id="send-button" class="btn btn-send" disabled>Send</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sidebar with user list -->
+      <aside class="chat-sidebar">
+        <!-- User list section -->
+        <div class="user-panel">
+          <h3 class="panel-title">Users Online</h3>
+          <div id="user-count" class="user-count">0 users</div>
+          <div id="user-list" class="user-list">
+            <!-- Users will be inserted here -->
+          </div>
+        </div>
+
+        <!-- Info section -->
+        <div class="info-panel">
+          <h3 class="panel-title">Info</h3>
+          <div class="info-content">
+            <p>
+              <strong>To start:</strong>
+            </p>
+            <ol>
+              <li>Enter your nickname</li>
+              <li>Click "Join Chat"</li>
+              <li>Start messaging!</li>
+            </ol>
+            <p style="margin-top: 15px; font-size: 12px; color: #999;">
+              Open this page in multiple browser windows or tabs to test the chat with multiple users.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Load the chat client script -->
+  <script src="chat.js"></script>
+</body>
+</html>

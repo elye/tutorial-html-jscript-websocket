@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Notifications - Lesson 21</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>Real-Time Notifications System</h1>
+            <p class="subtitle">Lesson 21: WebSocket Notifications Tutorial</p>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- USER INFO & NOTIFICATION BELL -->
+            <div class="top-bar">
+                <div class="user-info">
+                    <span class="user-label">Your User ID:</span>
+                    <span class="user-id" id="userId">Loading...</span>
+                    <button class="btn-copy" onclick="copyUserId()">Copy</button>
+                </div>
+
+                <!-- NOTIFICATION BELL WITH UNREAD BADGE -->
+                <div class="notification-bell-container">
+                    <button class="notification-bell" id="notificationBell" onclick="toggleNotificationDropdown()">
+                        <!-- Bell icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <!-- Unread badge -->
+                        <span class="unread-badge" id="unreadBadge">0</span>
+                    </button>
+
+                    <!-- NOTIFICATION DROPDOWN -->
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="dropdown-header">
+                            <h3>Notifications</h3>
+                            <button class="btn-clear" onclick="clearAllNotifications()">Clear All</button>
+                        </div>
+
+                        <!-- NOTIFICATION LIST -->
+                        <div class="notification-list" id="notificationList">
+                            <div class="empty-state">No notifications yet</div>
+                        </div>
+
+                        <!-- DROPDOWN FOOTER -->
+                        <div class="dropdown-footer">
+                            <a href="#" onclick="loadMoreNotifications(); return false;">Load More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATION HISTORY SECTION -->
+            <section class="section history-section">
+                <h2>Notification History</h2>
+                <div class="history-controls">
+                    <button class="btn btn-secondary" onclick="loadNotificationHistory()">Refresh</button>
+                    <select id="typeFilter" onchange="filterByType()">
+                        <option value="">All Types</option>
+                        <option value="info">Info</option>
+                        <option value="warning">Warning</option>
+                        <option value="error">Error</option>
+                        <option value="success">Success</option>
+                    </select>
+                </div>
+                <div class="notification-history" id="notificationHistory">
+                    <div class="empty-state">No notifications in history</div>
+                </div>
+            </section>
+
+            <!-- ADMIN PANEL SECTION -->
+            <section class="section admin-section">
+                <h2>Notification Control Panel</h2>
+                <p class="section-description">Create and send notifications to users</p>
+
+                <form class="admin-form" onsubmit="sendNotification(event)">
+                    <!-- Title Input -->
+                    <div class="form-group">
+                        <label for="notificationTitle">Notification Title *</label>
+                        <input
+                            type="text"
+                            id="notificationTitle"
+                            placeholder="e.g., System Update, Alert, Success!"
+                            required
+                            maxlength="100"
+                        >
+                        <small>Max 100 characters</small>
+                    </div>
+
+                    <!-- Message Textarea -->
+                    <div class="form-group">
+                        <label for="notificationMessage">Message *</label>
+                        <textarea
+                            id="notificationMessage"
+                            placeholder="Enter the notification message... You can provide details here."
+                            required
+                            maxlength="500"
+                            rows="4"
+                        ></textarea>
+                        <small><span id="charCount">0</span>/500 characters</small>
+                    </div>
+
+                    <!-- Type Select -->
+                    <div class="form-group">
+                        <label for="notificationType">Notification Type</label>
+                        <select id="notificationType">
+                            <option value="info">ℹ️ Info</option>
+                            <option value="success">✓ Success</option>
+                            <option value="warning">⚠️ Warning</option>
+                            <option value="error">✕ Error</option>
+                        </select>
+                        <small>Choose the notification severity</small>
+                    </div>
+
+                    <!-- Target User (Optional) -->
+                    <div class="form-group">
+                        <label for="targetUser">Target User (Optional)</label>
+                        <div class="input-group">
+                            <input
+                                type="text"
+                                id="targetUser"
+                                placeholder="Leave empty to broadcast to all users"
+                            >
+                            <button type="button" class="btn-inline" onclick="setCurrentUserAsTarget()">Use My ID</button>
+                        </div>
+                        <small>Leave empty to send to all connected users</small>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Send Notification
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            Clear Form
+                        </button>
+                    </div>
+
+                    <!-- Status Message -->
+                    <div class="form-status" id="formStatus"></div>
+                </form>
+            </section>
+
+            <!-- STATISTICS SECTION -->
+            <section class="section stats-section">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalNotifications">0</div>
+                        <div class="stat-label">Total Notifications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="infoCount">0</div>
+                        <div class="stat-label">Info Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="successCount">0</div>
+                        <div class="stat-label">Success Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="warningCount">0</div>
+                        <div class="stat-label">Warnings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="errorCount">0</div>
+                        <div class="stat-label">Errors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="unreadCount">0</div>
+                        <div class="stat-label">Unread Messages</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INSTRUCTIONS -->
+            <section class="section instructions-section">
+                <h2>How to Use This Tutorial</h2>
+                <div class="instructions">
+                    <div class="instruction-item">
+                        <h3>🚀 Step 1: Open Multiple Tabs</h3>
+                        <p>
+                            Open this application in multiple browser tabs or windows.
+                            Each tab will get a unique user ID. This simulates multiple users.
+                        </p>
+                    </div>
+
+                    <div class="instruction-item">
+                        <h3>📢 Step 2: Send Notifications</h3>
+                        <p>
+                            Use the "Notification Control Panel" above to create notifications.
+                            Leave "Target User" empty to send to all tabs (broadcast),
+                            or specify a user ID to send to a specific tab.
+                        </p>
+                    </div>
+
+                    <div class="instruction-item">
+                        <h3>🔔 Step 3: Watch the Bell</h3>
+                        <p>
+                            When a notification arrives, you'll see a red badge on the bell icon
+                            showing how many unread notifications you have. Click the bell to view them.
+                        </p>
+                    </div>
+
+                    <div class="instruction-item">
+                        <h3>📖 Step 4: Explore the Code</h3>
+                        <p>
+                            Check out the source code (public/notifications.js) to see how
+                            WebSocket connections are established and messages are handled.
+                        </p>
+                    </div>
+
+                    <div class="instruction-item">
+                        <h3>🔍 Key Concepts</h3>
+                        <ul>
+                            <li><strong>WebSocket:</strong> Persistent two-way connection between client and server</li>
+                            <li><strong>Targeted Messaging:</strong> Send notifications to specific users</li>
+                            <li><strong>Broadcasting:</strong> Send notifications to all connected users</li>
+                            <li><strong>Real-Time Updates:</strong> No page reload needed - updates appear instantly</li>
+                            <li><strong>Unread Count:</strong> Track how many unread notifications a user has</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>Lesson 21: Real-Time Notifications System | WebSocket Tutorial</p>
+            <p class="connection-status"><span id="connectionStatus">●</span> <span id="statusText">Connecting...</span></p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="notifications.js"></script>
+</body>
+</html>

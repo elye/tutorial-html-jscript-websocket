@@ -1,0 +1,19 @@
+{
+  "name": "lesson-13-nodejs-npm",
+  "version": "1.0.0",
+  "description": "Learning Node.js and NPM fundamentals - the gateway to backend development",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node src/index.js"
+  },
+  "keywords": [
+    "nodejs",
+    "npm",
+    "modules",
+    "backend",
+    "tutorial"
+  ],
+  "author": "Student",
+  "license": "MIT"
+}

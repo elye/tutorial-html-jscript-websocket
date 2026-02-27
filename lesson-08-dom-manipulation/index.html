@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8: DOM Manipulation Basics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>DOM Manipulation Basics Tutorial</h1>
+        <p class="subtitle">Learn how to select, modify, and create DOM elements with JavaScript</p>
+    </header>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="#selection">Selection Methods</a></li>
+            <li><a href="#modification">Modification</a></li>
+            <li><a href="#creation">Creation</a></li>
+            <li><a href="#traversal">Traversal</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- SECTION 1: SELECTION METHODS -->
+        <section id="selection" class="section">
+            <h2>1. Selection Methods</h2>
+            <p class="description">JavaScript provides multiple ways to select DOM elements. This section demonstrates each method.</p>
+
+            <!-- getElementById example: Will be selected and logged to console -->
+            <div id="uniqueElement" class="demo-box">
+                <h3>getElementById() Example</h3>
+                <p>This element has id="uniqueElement"</p>
+                <p>JavaScript will find this using: document.getElementById('uniqueElement')</p>
+                <button id="btnSelectById">Select by ID</button>
+            </div>
+
+            <!-- querySelector example: Will be selected using CSS selector -->
+            <div class="demo-box">
+                <h3>querySelector() Example</h3>
+                <p class="text-primary">This paragraph has class="text-primary"</p>
+                <p>querySelector('.text-primary') selects the first element matching the selector</p>
+                <button class="btn-action">Select by Class</button>
+            </div>
+
+            <!-- querySelectorAll example: Multiple elements selected -->
+            <div class="demo-box">
+                <h3>querySelectorAll() Example</h3>
+                <ul id="itemList">
+                    <li class="list-item">Item 1 - Will be selected</li>
+                    <li class="list-item">Item 2 - Will be selected</li>
+                    <li class="list-item">Item 3 - Will be selected</li>
+                    <li class="list-item">Item 4 - Will be selected</li>
+                </ul>
+                <p>All elements with class="list-item" will be found and logged</p>
+            </div>
+
+            <!-- getElementsByClassName example: HTMLCollection returned -->
+            <div class="demo-box">
+                <h3>getElementsByClassName() Example</h3>
+                <div class="highlighted-box">Box 1 - class="highlighted-box"</div>
+                <div class="highlighted-box">Box 2 - class="highlighted-box"</div>
+                <div class="highlighted-box">Box 3 - class="highlighted-box"</div>
+                <p>getElementsByClassName returns a live HTMLCollection</p>
+            </div>
+
+            <!-- getElementsByTagName example: All paragraphs selected -->
+            <div class="demo-box">
+                <h3>getElementsByTagName() Example</h3>
+                <p>This is paragraph 1</p>
+                <p>This is paragraph 2</p>
+                <p>This is paragraph 3</p>
+                <p>All &lt;p&gt; tags on the page can be selected this way</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: MODIFICATION METHODS -->
+        <section id="modification" class="section">
+            <h2>2. Element Modification</h2>
+            <p class="description">Modify element content, attributes, and styles using JavaScript.</p>
+
+            <!-- textContent example: Script will change only the text -->
+            <div id="textContentDemo" class="demo-box">
+                <h3>textContent Property</h3>
+                <p id="originalText">This is the original text content. It contains NO HTML tags.</p>
+                <p class="note">When modified with textContent, HTML tags are treated as plain text</p>
+                <button id="btnChangeText">Change Text Content</button>
+                <button id="btnResetText">Reset Text</button>
+            </div>
+
+            <!-- innerHTML example: Script will change HTML structure -->
+            <div id="innerHTMLDemo" class="demo-box">
+                <h3>innerHTML Property</h3>
+                <div id="htmlContent">
+                    <p>Original Content</p>
+                    <span>Original Span</span>
+                </div>
+                <p class="warning">⚠️ Security Warning: Only use innerHTML with trusted content!</p>
+                <button id="btnChangeHTML">Change with innerHTML</button>
+                <button id="btnResetHTML">Reset HTML</button>
+            </div>
+
+            <!-- innerText vs textContent example -->
+            <div id="innerTextDemo" class="demo-box">
+                <h3>innerText vs textContent</h3>
+                <p id="hiddenText" class="hidden-text">This text is hidden with CSS</p>
+                <p>innerText: Returns only VISIBLE text</p>
+                <p>textContent: Returns ALL text, even hidden</p>
+                <button id="btnCompareText">Compare innerText vs textContent</button>
+            </div>
+
+            <!-- getAttribute example -->
+            <div class="demo-box">
+                <h3>getAttribute() - Read Attributes</h3>
+                <input type="text" id="exampleInput" placeholder="Type something here" data-custom="custom-value">
+                <p id="attrDisplay">Attributes will be displayed here</p>
+                <button id="btnGetAttrs">Get All Attributes</button>
+            </div>
+
+            <!-- setAttribute example -->
+            <div class="demo-box">
+                <h3>setAttribute() - Set Attributes</h3>
+                <img id="demoImage" src="https://via.placeholder.com/150" alt="Placeholder Image" data-original="original">
+                <p>Script will modify: src, alt, title, and data- attributes</p>
+                <button id="btnSetAttrs">Set New Attributes</button>
+                <button id="btnResetAttrs">Reset Attributes</button>
+            </div>
+
+            <!-- removeAttribute example -->
+            <div class="demo-box">
+                <h3>removeAttribute() - Remove Attributes</h3>
+                <button id="btnWithAttrs" disabled title="This button is disabled" data-info="Remove me">
+                    Button with Attributes
+                </button>
+                <p>Script will remove: disabled, title, and data-info attributes</p>
+                <button id="btnRemoveAttrs">Remove Attributes</button>
+                <button id="btnRestoreAttrs">Restore Attributes</button>
+            </div>
+
+            <!-- classList: add() example -->
+            <div id="classListAdd" class="demo-box">
+                <h3>classList.add() - Add Classes</h3>
+                <div id="addClassBox" class="box basic">
+                    Box will get new classes added
+                </div>
+                <p>Starting classes: "box basic"</p>
+                <p>Will add: "highlight", "enlarged", "rounded"</p>
+                <button id="btnAddClass">Add Classes</button>
+                <button id="btnRemoveAddedClasses">Remove Classes</button>
+            </div>
+
+            <!-- classList: remove() example -->
+            <div id="classListRemove" class="demo-box">
+                <h3>classList.remove() - Remove Classes</h3>
+                <div id="removeClassBox" class="box highlight enlarged rounded">
+                    Box will have classes removed
+                </div>
+                <p>Starting classes: "box highlight enlarged rounded"</p>
+                <p>Will remove: "highlight", "enlarged"</p>
+                <button id="btnRemoveClass">Remove Classes</button>
+                <button id="btnRestoreRemovedClasses">Restore Classes</button>
+            </div>
+
+            <!-- classList: toggle() example -->
+            <div id="classListToggle" class="demo-box">
+                <h3>classList.toggle() - Toggle Classes</h3>
+                <div id="toggleBox" class="box">
+                    Click button to toggle "active" class
+                </div>
+                <p>Toggle means: add if not present, remove if present</p>
+                <p>Class toggle count: <span id="toggleCount">0</span></p>
+                <button id="btnToggleClass">Toggle Active Class</button>
+            </div>
+
+            <!-- Style property example: inline styles -->
+            <div class="demo-box">
+                <h3>Style Property - Inline Styles</h3>
+                <div id="styledBox" class="box">
+                    This box will have styles applied
+                </div>
+                <p>JavaScript will set: backgroundColor, color, padding, fontSize</p>
+                <button id="btnApplyStyles">Apply Styles</button>
+                <button id="btnResetStyles">Reset Styles</button>
+            </div>
+
+            <!-- Multiple style modifications -->
+            <div class="demo-box">
+                <h3>Multiple Style Modifications</h3>
+                <div id="multiStyleBox" class="box">
+                    Multiple styles will be applied here
+                </div>
+                <button id="btnStyleWidth">Set Width</button>
+                <button id="btnStyleHeight">Set Height</button>
+                <button id="btnStyleOpacity">Set Opacity</button>
+                <button id="btnResetMultiStyles">Reset All Styles</button>
+            </div>
+
+            <!-- Style with transform -->
+            <div class="demo-box">
+                <h3>Advanced Style: Transform</h3>
+                <div id="transformBox" class="box">
+                    Will be rotated and scaled
+                </div>
+                <button id="btnRotate">Rotate</button>
+                <button id="btnScale">Scale</button>
+                <button id="btnResetTransform">Reset Transform</button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CREATING ELEMENTS -->
+        <section id="creation" class="section">
+            <h2>3. Creating Elements</h2>
+            <p class="description">Dynamically create new DOM elements and insert them into the page.</p>
+
+            <!-- createElement example -->
+            <div class="demo-box">
+                <h3>createElement() - Create New Elements</h3>
+                <div id="elementContainer">
+                    <p>New elements will be created here:</p>
+                </div>
+                <button id="btnCreateDiv">Create New Div</button>
+                <button id="btnCreateParagraph">Create New Paragraph</button>
+                <button id="btnCreateList">Create List Item</button>
+            </div>
+
+            <!-- appendChild example -->
+            <div class="demo-box">
+                <h3>appendChild() - Add as Last Child</h3>
+                <ul id="listAppend">
+                    <li>Original Item 1</li>
+                    <li>Original Item 2</li>
+                </ul>
+                <p>New items will be appended to the list</p>
+                <button id="btnAppendItem">Append Item</button>
+                <button id="btnClearAppended">Clear List</button>
+            </div>
+
+            <!-- insertBefore example -->
+            <div class="demo-box">
+                <h3>insertBefore() - Insert at Specific Position</h3>
+                <ol id="listInsert">
+                    <li>First Item</li>
+                    <li id="insertTarget">Second Item (target)</li>
+                    <li>Third Item</li>
+                </ol>
+                <p>New items will be inserted before the target item</p>
+                <button id="btnInsertBefore">Insert New Item Before Target</button>
+                <button id="btnResetInsertList">Reset List</button>
+            </div>
+
+            <!-- removeChild example -->
+            <div class="demo-box">
+                <h3>removeChild() - Remove Specific Child</h3>
+                <ul id="listRemove">
+                    <li id="item1">Item 1</li>
+                    <li id="item2">Item 2</li>
+                    <li id="item3">Item 3</li>
+                    <li id="item4">Item 4</li>
+                </ul>
+                <p>Items can be removed with removeChild()</p>
+                <button id="btnRemoveFirst">Remove First Item</button>
+                <button id="btnRemoveLast">Remove Last Item</button>
+                <button id="btnResetRemoveList">Reset List</button>
+            </div>
+
+            <!-- remove() example -->
+            <div class="demo-box">
+                <h3>remove() - Remove Self from DOM</h3>
+                <div id="removableItem1" class="removable-item">
+                    <span>Item 1</span>
+                    <button class="btn-remove">Remove Me</button>
+                </div>
+                <div id="removableItem2" class="removable-item">
+                    <span>Item 2</span>
+                    <button class="btn-remove">Remove Me</button>
+                </div>
+                <div id="removableItem3" class="removable-item">
+                    <span>Item 3</span>
+                    <button class="btn-remove">Remove Me</button>
+                </div>
+                <button id="btnResetRemovable">Reset Removable Items</button>
+            </div>
+
+            <!-- replaceChild example -->
+            <div class="demo-box">
+                <h3>replaceChild() - Replace Element</h3>
+                <ul id="listReplace">
+                    <li id="replaceMe">Old Content</li>
+                    <li>Item 2</li>
+                    <li>Item 3</li>
+                </ul>
+                <p>The first item will be replaced with new content</p>
+                <button id="btnReplace">Replace First Item</button>
+                <button id="btnResetReplaceList">Reset to Original</button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DOM TRAVERSAL -->
+        <section id="traversal" class="section">
+            <h2>4. DOM Traversal</h2>
+            <p class="description">Navigate the DOM tree using parent, children, and sibling relationships.</p>
+
+            <!-- parentElement example -->
+            <div class="demo-box">
+                <h3>parentElement - Access Parent Node</h3>
+                <div id="parentContainer" class="container">
+                    <p id="childParagraph">This paragraph's parent is: <span id="parentName">unknown</span></p>
+                    <p>Click button to find and highlight the parent element</p>
+                </div>
+                <button id="btnFindParent">Find and Highlight Parent</button>
+                <button id="btnResetParent">Reset Highlight</button>
+            </div>
+
+            <!-- children and childNodes example -->
+            <div class="demo-box">
+                <h3>children vs childNodes</h3>
+                <div id="traversalContainer">
+                    <h4>Children:</h4>
+                    <p>Paragraph 1</p>
+                    <!-- This is a comment -->
+                    <p>Paragraph 2</p>
+                    <span>Span element</span>
+                    <p>Paragraph 3</p>
+                </div>
+                <p>children: Returns only element nodes (3 paragraphs + 1 span = 4)</p>
+                <p>childNodes: Returns all nodes including text and comments (much more)</p>
+                <button id="btnShowChildren">Show Children</button>
+                <button id="btnShowChildNodes">Show All Child Nodes</button>
+            </div>
+
+            <!-- querySelector within elements -->
+            <div class="demo-box">
+                <h3>querySelector() Within Elements</h3>
+                <div id="scopedContainer" class="scoped-section">
+                    <h4>Section 1</h4>
+                    <p class="special-text">Special text in section 1</p>
+                    <p>Regular text in section 1</p>
+                </div>
+                <div id="scopedContainer2" class="scoped-section">
+                    <h4>Section 2</h4>
+                    <p class="special-text">Special text in section 2</p>
+                    <p>Regular text in section 2</p>
+                </div>
+                <p>Using scopedContainer.querySelector() searches only within that element</p>
+                <button id="btnScopedSearch">Find Special Text in Section 1</button>
+                <button id="btnResetScoped">Reset</button>
+            </div>
+
+            <!-- Sibling navigation -->
+            <div class="demo-box">
+                <h3>Sibling Navigation</h3>
+                <ul id="siblingList">
+                    <li id="sib1">Sibling 1</li>
+                    <li id="sib2" class="target-sibling">Sibling 2 (target)</li>
+                    <li id="sib3">Sibling 3</li>
+                    <li id="sib4">Sibling 4</li>
+                </ul>
+                <p>nextElementSibling and previousElementSibling navigate between siblings</p>
+                <button id="btnNextSibling">Get Next Sibling</button>
+                <button id="btnPrevSibling">Get Previous Sibling</button>
+                <button id="btnResetSibling">Reset</button>
+            </div>
+
+            <!-- Complex traversal -->
+            <div class="demo-box">
+                <h3>Complex Traversal</h3>
+                <div id="complexStructure">
+                    <div class="level1">
+                        <div class="level2">
+                            <p id="deepChild">Deep nested element</p>
+                        </div>
+                    </div>
+                </div>
+                <p>Navigate from deep child to top level parent</p>
+                <button id="btnTraverseUp">Traverse Up to Root</button>
+                <button id="btnResetComplex">Reset</button>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE DEMO SECTION -->
+        <section class="section">
+            <h2>Live Demo - Interactive Examples</h2>
+            <p class="description">Try these interactive examples to see DOM manipulation in action.</p>
+
+            <div class="demo-box">
+                <h3>Dynamic Content Manager</h3>
+                <div id="contentManager">
+                    <p>No content yet</p>
+                </div>
+                <input type="text" id="contentInput" placeholder="Enter content...">
+                <button id="btnAddContent">Add Content</button>
+                <button id="btnClearContent">Clear All</button>
+            </div>
+
+            <div class="demo-box">
+                <h3>Class Toggle Demo</h3>
+                <div id="toggleDemo" class="box">
+                    Click the buttons to toggle different classes
+                </div>
+                <button id="btnToggleDark">Toggle Dark Mode</button>
+                <button id="btnToggleBorder">Toggle Border</button>
+                <button id="btnToggleShadow">Toggle Shadow</button>
+                <button id="btnResetToggleDemo">Reset</button>
+            </div>
+
+            <div class="demo-box">
+                <h3>Style Animation Demo</h3>
+                <div id="animationBox" class="box">
+                    Box with animated styles
+                </div>
+                <button id="btnAnimateWidth">Animate Width</button>
+                <button id="btnAnimateHeight">Animate Height</button>
+                <button id="btnAnimateOpacity">Animate Opacity</button>
+                <button id="btnResetAnimation">Reset Animation</button>
+            </div>
+        </section>
+
+        <!-- CONSOLE LOG SECTION -->
+        <section class="section">
+            <h2>Console Output</h2>
+            <p class="description">Open browser Developer Tools (F12) to see console.log() output</p>
+            <div class="demo-box">
+                <h3>What to Look For</h3>
+                <ul>
+                    <li>Element references logged to console</li>
+                    <li>Selection results with element details</li>
+                    <li>Before and after values for modifications</li>
+                    <li>Array-like collections and their contents</li>
+                    <li>DOM traversal paths</li>
+                </ul>
+                <p><strong>Pro Tip:</strong> Use console.table() to see structured data nicely formatted</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 DOM Manipulation Tutorial. Open the browser console to see detailed output.</p>
+        <p>Check the script.js file for extensive comments explaining each method.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

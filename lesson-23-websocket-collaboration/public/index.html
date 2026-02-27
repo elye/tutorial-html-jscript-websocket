@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Whiteboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Collaborative Whiteboard</h1>
+            <p class="subtitle">Draw together in real-time with WebSockets</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Sidebar: Tools -->
+            <aside class="toolbar">
+                <div class="tool-group">
+                    <h3>Drawing Tools</h3>
+
+                    <!-- Pen Tool -->
+                    <div class="tool-item">
+                        <label>Tool:</label>
+                        <select id="toolSelect" class="tool-select">
+                            <option value="pen">Pen</option>
+                            <option value="eraser">Eraser</option>
+                        </select>
+                    </div>
+
+                    <!-- Color Picker -->
+                    <div class="tool-item">
+                        <label for="colorPicker">Color:</label>
+                        <input
+                            type="color"
+                            id="colorPicker"
+                            class="color-picker"
+                            value="#000000"
+                            title="Choose a drawing color"
+                        >
+                        <div id="colorDisplay" class="color-display"></div>
+                    </div>
+
+                    <!-- Brush Size Control -->
+                    <div class="tool-item">
+                        <label for="brushSize">Size:</label>
+                        <input
+                            type="range"
+                            id="brushSize"
+                            class="size-slider"
+                            min="1"
+                            max="50"
+                            value="3"
+                            title="Adjust brush size"
+                        >
+                        <span id="sizeValue" class="size-value">3</span>px
+                    </div>
+                </div>
+
+                <!-- User Info -->
+                <div class="tool-group">
+                    <h3>Your Info</h3>
+                    <div class="user-info">
+                        <div>
+                            <label>User ID:</label>
+                            <p id="userId" class="user-id">Connecting...</p>
+                        </div>
+                        <div>
+                            <label>Your Color:</label>
+                            <div id="userColor" class="user-color" title="Your drawing color"></div>
+                        </div>
+                        <div>
+                            <label>Status:</label>
+                            <p id="status" class="status connecting">Connecting...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="tool-group">
+                    <h3>Actions</h3>
+                    <button id="clearBtn" class="btn btn-clear" title="Clear the entire canvas">
+                        Clear All
+                    </button>
+                    <button id="downloadBtn" class="btn btn-download" title="Download canvas as image">
+                        Download
+                    </button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="tool-group">
+                    <h3>Instructions</h3>
+                    <div class="instructions">
+                        <p><strong>How to use:</strong></p>
+                        <ul>
+                            <li>Select a tool (Pen or Eraser)</li>
+                            <li>Choose your color</li>
+                            <li>Adjust the brush size</li>
+                            <li>Click and drag on the canvas to draw</li>
+                            <li>Open multiple tabs to test collaboration!</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content: Canvas -->
+            <main class="canvas-container">
+                <canvas
+                    id="whiteboardCanvas"
+                    class="canvas"
+                    title="Draw here! Your drawings will appear for all users."
+                ></canvas>
+
+                <!-- Connection Status Indicator -->
+                <div id="connectionIndicator" class="connection-indicator">
+                    <span class="indicator-dot"></span>
+                    <span class="indicator-text">Connecting...</span>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p>Real-time collaborative drawing powered by WebSockets</p>
+        </footer>
+    </div>
+
+    <script src="whiteboard.js"></script>
+</body>
+</html>

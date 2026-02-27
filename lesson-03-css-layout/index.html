@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Head section for Lesson 3: CSS Layout & Positioning
+        This lesson covers CSS positioning (static, relative, absolute, fixed)
+        and Flexbox layout for creating modern responsive web designs.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3: CSS Layout & Positioning with Flexbox</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!--
+        BODY CONTENT
+        This page demonstrates:
+        1. Positioning types: static, relative, absolute, fixed
+        2. Flexbox properties: flex-direction, justify-content, align-items, wrap, gap
+        3. Responsive design: media queries for mobile, tablet, desktop
+        4. Magazine-style layout mixing positioning and flexbox
+    -->
+
+    <!-- FIXED HEADER DEMO -->
+    <!-- This header stays in place as you scroll (position: fixed) -->
+    <header id="main-header">
+        <div class="header-content">
+            <h1>CSS Layout Basics</h1>
+            <p class="tagline">Positioning, Flexbox & Responsive Design</p>
+        </div>
+        <!-- Fixed notification badge (position: fixed with z-index) -->
+        <div class="notification-badge">!</div>
+    </header>
+
+    <!-- MAIN NAVIGATION - FLEXBOX DEMO -->
+    <!-- This navigation uses Flexbox for horizontal layout -->
+    <nav id="main-nav">
+        <ul class="nav-list">
+            <!-- Each item is a flex item -->
+            <li><a href="#positioning">Positioning</a></li>
+            <li><a href="#flexbox-basics">Flexbox Basics</a></li>
+            <li><a href="#responsive">Responsive Design</a></li>
+            <li><a href="#patterns">Layout Patterns</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main id="main-content">
+
+        <!-- SECTION 1: POSITIONING TYPES DEMONSTRATION -->
+        <section id="positioning" class="section-container">
+            <h2>SECTION 1: Understanding CSS Positioning</h2>
+
+            <!-- Introduction to positioning -->
+            <article class="intro-article">
+                <h3>The Four Position Values</h3>
+                <p>
+                    CSS positioning is one of the most important layout tools. Understanding the differences between
+                    static, relative, absolute, and fixed positioning is crucial for building modern web layouts.
+                </p>
+                <p>
+                    Each positioning type affects where an element appears on the page and how it interacts with
+                    other elements. Below are visual demonstrations of each type.
+                </p>
+            </article>
+
+            <!-- POSITIONING DEMO: STATIC (DEFAULT) -->
+            <div class="positioning-demo">
+                <h3>1. Position: Static (Default)</h3>
+                <p class="explanation">
+                    Static is the default position value. Elements with position: static follow the normal document flow.
+                    The top, left, right, bottom, and z-index properties have no effect on static elements.
+                </p>
+
+                <!-- Visual container for static demo -->
+                <div class="position-container">
+                    <div class="static-box">
+                        Box 1: Static
+                    </div>
+                    <div class="static-box">
+                        Box 2: Static
+                    </div>
+                    <div class="static-box">
+                        Box 3: Static
+                    </div>
+                </div>
+                <p class="code-label">These boxes flow naturally - one after another, top to bottom.</p>
+            </div>
+
+            <!-- POSITIONING DEMO: RELATIVE -->
+            <div class="positioning-demo">
+                <h3>2. Position: Relative</h3>
+                <p class="explanation">
+                    Relative positioning moves an element relative to its NORMAL position in the document flow.
+                    The element still takes up space in its original location, but visually appears offset.
+                    Use top, left, right, bottom properties to move it.
+                </p>
+
+                <div class="position-container">
+                    <!-- First box is relative and shifted -->
+                    <div class="relative-box-1">
+                        Box 1: Relative<br><small>(shifted 20px down, 20px right)</small>
+                    </div>
+                    <div class="static-box">
+                        Box 2: Static<br><small>(normal position)</small>
+                    </div>
+                    <div class="relative-box-2">
+                        Box 3: Relative<br><small>(shifted -10px up, 10px left)</small>
+                    </div>
+                </div>
+                <p class="code-label">
+                    Notice: Box 1 is offset but still takes up space. Box 2 doesn't shift to fill the gap.
+                </p>
+            </div>
+
+            <!-- POSITIONING DEMO: ABSOLUTE -->
+            <div class="positioning-demo absolute-demo-container">
+                <h3>3. Position: Absolute</h3>
+                <p class="explanation">
+                    Absolute positioning removes an element from the document flow completely.
+                    The element is positioned relative to its nearest POSITIONED ANCESTOR
+                    (an ancestor with position: relative, absolute, fixed, or sticky).
+                    If no positioned ancestor exists, it's relative to the document body.
+                </p>
+
+                <!-- Container with position: relative (serves as reference point) -->
+                <div class="position-container absolute-container">
+                    <!-- Static box for reference -->
+                    <div class="static-box">
+                        Box 1: Static
+                    </div>
+
+                    <!-- Absolutely positioned box (removed from flow) -->
+                    <div class="absolute-box-1">
+                        Absolute<br><small>top: 10px, right: 10px</small>
+                    </div>
+
+                    <!-- Another absolutely positioned box -->
+                    <div class="absolute-box-2">
+                        Absolute<br><small>bottom: 10px, left: 10px</small>
+                    </div>
+
+                    <div class="static-box">
+                        Box 2: Static
+                    </div>
+                </div>
+                <p class="code-label">
+                    Notice: Absolute boxes are removed from flow. Static Box 2 appears right after Box 1.
+                </p>
+            </div>
+
+            <!-- POSITIONING DEMO: FIXED -->
+            <div class="positioning-demo">
+                <h3>4. Position: Fixed</h3>
+                <p class="explanation">
+                    Fixed positioning removes an element from the document flow and positions it
+                    relative to the VIEWPORT (browser window), not the document.
+                    A fixed element stays in place when you scroll.
+                </p>
+
+                <!-- Fixed element demo note -->
+                <p style="background-color: #fff3cd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                    <strong>Demo:</strong> Look at the top-right corner of your screen. There's a notification badge
+                    with position: fixed that stays visible as you scroll. That's a fixed element!
+                </p>
+
+                <div class="position-container">
+                    <div class="static-box">
+                        Box 1: Normal flow
+                    </div>
+                    <div class="static-box">
+                        Box 2: Normal flow
+                    </div>
+                </div>
+                <p class="code-label">
+                    The notification badge with "!" in the top-right corner is position: fixed
+                </p>
+            </div>
+
+            <!-- Z-INDEX AND STACKING CONTEXT -->
+            <div class="positioning-demo">
+                <h3>Z-Index and Stacking Context</h3>
+                <p class="explanation">
+                    When elements overlap (using absolute or fixed positioning), z-index controls which appears on top.
+                    Higher z-index values appear in front of lower values.
+                    Z-index only works on positioned elements (position: relative, absolute, fixed).
+                </p>
+
+                <div class="z-index-demo-container">
+                    <div class="z-box z-box-1">z-index: 1</div>
+                    <div class="z-box z-box-2">z-index: 2</div>
+                    <div class="z-box z-box-3">z-index: 3</div>
+                </div>
+                <p class="code-label">
+                    Box with z-index: 3 appears on top, z-index: 2 in the middle, z-index: 1 at the bottom.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- SECTION 2: FLEXBOX FUNDAMENTALS -->
+        <section id="flexbox-basics" class="section-container">
+            <h2>SECTION 2: Flexbox Layout Model</h2>
+
+            <article class="intro-article">
+                <h3>What is Flexbox?</h3>
+                <p>
+                    Flexbox (Flexible Box Layout) is a CSS layout model that makes it easy to arrange items
+                    in rows or columns. It automatically distributes space between items and handles alignment.
+                </p>
+                <p>
+                    Flexbox is perfect for creating responsive layouts, navigation bars, and component layouts.
+                </p>
+            </article>
+
+            <!-- FLEXBOX DEMO 1: FLEX-DIRECTION -->
+            <div class="flexbox-demo">
+                <h3>Flex-Direction: Row (Default)</h3>
+                <p class="explanation">
+                    flex-direction: row displays flex items horizontally (left to right).
+                    This is the default direction.
+                </p>
+
+                <div class="flex-row">
+                    <div class="flex-item">Item 1</div>
+                    <div class="flex-item">Item 2</div>
+                    <div class="flex-item">Item 3</div>
+                    <div class="flex-item">Item 4</div>
+                </div>
+                <p class="code-label">Items arrange horizontally in a row.</p>
+            </div>
+
+            <!-- FLEXBOX DEMO 2: FLEX-DIRECTION COLUMN -->
+            <div class="flexbox-demo">
+                <h3>Flex-Direction: Column</h3>
+                <p class="explanation">
+                    flex-direction: column displays flex items vertically (top to bottom).
+                    This is useful for stacking items.
+                </p>
+
+                <div class="flex-column">
+                    <div class="flex-item">Item 1</div>
+                    <div class="flex-item">Item 2</div>
+                    <div class="flex-item">Item 3</div>
+                </div>
+                <p class="code-label">Items arrange vertically in a column.</p>
+            </div>
+
+            <!-- FLEXBOX DEMO 3: JUSTIFY-CONTENT -->
+            <div class="flexbox-demo">
+                <h3>Justify-Content: Distributing Space Along Main Axis</h3>
+                <p class="explanation">
+                    justify-content controls how flex items are distributed along the main axis (horizontal for row).
+                    Common values: flex-start, center, flex-end, space-between, space-around, space-evenly.
+                </p>
+
+                <!-- flex-start (default) -->
+                <div class="sub-demo">
+                    <h4>justify-content: flex-start</h4>
+                    <div class="flex-justify-start">
+                        <div class="flex-item-small">A</div>
+                        <div class="flex-item-small">B</div>
+                        <div class="flex-item-small">C</div>
+                    </div>
+                </div>
+
+                <!-- center -->
+                <div class="sub-demo">
+                    <h4>justify-content: center</h4>
+                    <div class="flex-justify-center">
+                        <div class="flex-item-small">A</div>
+                        <div class="flex-item-small">B</div>
+                        <div class="flex-item-small">C</div>
+                    </div>
+                </div>
+
+                <!-- space-between -->
+                <div class="sub-demo">
+                    <h4>justify-content: space-between</h4>
+                    <div class="flex-justify-between">
+                        <div class="flex-item-small">A</div>
+                        <div class="flex-item-small">B</div>
+                        <div class="flex-item-small">C</div>
+                    </div>
+                </div>
+
+                <!-- space-around -->
+                <div class="sub-demo">
+                    <h4>justify-content: space-around</h4>
+                    <div class="flex-justify-around">
+                        <div class="flex-item-small">A</div>
+                        <div class="flex-item-small">B</div>
+                        <div class="flex-item-small">C</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLEXBOX DEMO 4: ALIGN-ITEMS -->
+            <div class="flexbox-demo">
+                <h3>Align-Items: Aligning Items Along Cross Axis</h3>
+                <p class="explanation">
+                    align-items controls how flex items are aligned along the cross axis (vertical for row).
+                    Common values: flex-start, center, flex-end, stretch.
+                </p>
+
+                <!-- flex-start -->
+                <div class="sub-demo">
+                    <h4>align-items: flex-start</h4>
+                    <div class="flex-align-start">
+                        <div class="flex-item-variable-height">A</div>
+                        <div class="flex-item-variable-height" style="height: 80px;">B<br>(taller)</div>
+                        <div class="flex-item-variable-height">C</div>
+                    </div>
+                </div>
+
+                <!-- center -->
+                <div class="sub-demo">
+                    <h4>align-items: center</h4>
+                    <div class="flex-align-center">
+                        <div class="flex-item-variable-height">A</div>
+                        <div class="flex-item-variable-height" style="height: 80px;">B<br>(taller)</div>
+                        <div class="flex-item-variable-height">C</div>
+                    </div>
+                </div>
+
+                <!-- stretch -->
+                <div class="sub-demo">
+                    <h4>align-items: stretch (default)</h4>
+                    <div class="flex-align-stretch">
+                        <div class="flex-item-variable-height">A</div>
+                        <div class="flex-item-variable-height">B</div>
+                        <div class="flex-item-variable-height">C</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLEXBOX DEMO 5: FLEX-WRAP -->
+            <div class="flexbox-demo">
+                <h3>Flex-Wrap: Wrapping Items</h3>
+                <p class="explanation">
+                    flex-wrap controls whether flex items wrap to multiple lines.
+                    nowrap (default) keeps items on one line. wrap allows items to wrap to next line.
+                </p>
+
+                <!-- nowrap -->
+                <div class="sub-demo">
+                    <h4>flex-wrap: nowrap (items shrink to fit)</h4>
+                    <div class="flex-nowrap">
+                        <div class="flex-item-wrap">Item 1</div>
+                        <div class="flex-item-wrap">Item 2</div>
+                        <div class="flex-item-wrap">Item 3</div>
+                        <div class="flex-item-wrap">Item 4</div>
+                    </div>
+                </div>
+
+                <!-- wrap -->
+                <div class="sub-demo">
+                    <h4>flex-wrap: wrap (items wrap to next line)</h4>
+                    <div class="flex-wrap">
+                        <div class="flex-item-wrap">Item 1</div>
+                        <div class="flex-item-wrap">Item 2</div>
+                        <div class="flex-item-wrap">Item 3</div>
+                        <div class="flex-item-wrap">Item 4</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLEXBOX DEMO 6: GAP -->
+            <div class="flexbox-demo">
+                <h3>Gap Property: Spacing Between Items</h3>
+                <p class="explanation">
+                    The gap property adds space between flex items without affecting margins.
+                    You can set gap, row-gap, and column-gap separately.
+                </p>
+
+                <div class="sub-demo">
+                    <h4>gap: 10px</h4>
+                    <div class="flex-gap-small">
+                        <div class="flex-item-small">A</div>
+                        <div class="flex-item-small">B</div>
+                        <div class="flex-item-small">C</div>
+                    </div>
+                </div>
+
+                <div class="sub-demo">
+                    <h4>gap: 20px</h4>
+                    <div class="flex-gap-medium">
+                        <div class="flex-item-small">A</div>
+                        <div class="flex-item-small">B</div>
+                        <div class="flex-item-small">C</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLEXBOX DEMO 7: FLEX GROW, SHRINK, BASIS -->
+            <div class="flexbox-demo">
+                <h3>Flex Grow & Shrink: Flexible Item Sizing</h3>
+                <p class="explanation">
+                    flex-grow makes items grow to fill available space.
+                    flex-shrink makes items shrink when space is limited.
+                    flex-basis sets the initial size before growing/shrinking.
+                </p>
+
+                <div class="sub-demo">
+                    <h4>flex-grow: Different values</h4>
+                    <div class="flex-grow-demo">
+                        <div class="flex-grow-1">flex-grow: 1<br>(1 share)</div>
+                        <div class="flex-grow-2">flex-grow: 2<br>(2 shares)</div>
+                        <div class="flex-grow-1">flex-grow: 1<br>(1 share)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NESTED FLEXBOX DEMO -->
+            <div class="flexbox-demo">
+                <h3>Nested Flexbox Layouts</h3>
+                <p class="explanation">
+                    Flexbox containers can be nested. A flex item can also be a flex container.
+                    This is powerful for creating complex layouts while keeping them simple and maintainable.
+                </p>
+
+                <div class="nested-flex-outer">
+                    <div class="nested-flex-item">
+                        <h4>Column 1</h4>
+                        <div class="nested-flex-inner">
+                            <div class="nested-box">Box A</div>
+                            <div class="nested-box">Box B</div>
+                        </div>
+                    </div>
+                    <div class="nested-flex-item">
+                        <h4>Column 2</h4>
+                        <div class="nested-flex-inner">
+                            <div class="nested-box">Box C</div>
+                            <div class="nested-box">Box D</div>
+                        </div>
+                    </div>
+                    <div class="nested-flex-item">
+                        <h4>Column 3</h4>
+                        <div class="nested-flex-inner">
+                            <div class="nested-box">Box E</div>
+                            <div class="nested-box">Box F</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 3: RESPONSIVE DESIGN -->
+        <section id="responsive" class="section-container">
+            <h2>SECTION 3: Responsive Design & Media Queries</h2>
+
+            <article class="intro-article">
+                <h3>Making Layouts Responsive</h3>
+                <p>
+                    Responsive design means the layout adapts to different screen sizes.
+                    We use media queries to apply different CSS rules for different screen widths.
+                </p>
+                <p>
+                    Common breakpoints are:
+                </p>
+                <ul class="concept-list">
+                    <li><strong>Mobile:</strong> max-width: 480px</li>
+                    <li><strong>Tablet:</strong> 481px to 768px</li>
+                    <li><strong>Desktop:</strong> 769px and above</li>
+                </ul>
+            </article>
+
+            <!-- RESPONSIVE GRID DEMO -->
+            <div class="flexbox-demo">
+                <h3>Responsive Card Grid</h3>
+                <p class="explanation">
+                    This grid changes based on screen size. On mobile (≤480px), items stack vertically.
+                    On tablet (481-768px), 2 items per row. On desktop (769px+), 3 items per row.
+                    Try resizing your browser window to see it change!
+                </p>
+
+                <div class="responsive-grid">
+                    <div class="card">
+                        <h4>Card 1</h4>
+                        <p>This is a responsive card. Notice how it adapts to your screen size.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Card 2</h4>
+                        <p>Resize the browser window to see the layout change at different breakpoints.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Card 3</h4>
+                        <p>Mobile: 1 column<br>Tablet: 2 columns<br>Desktop: 3 columns</p>
+                    </div>
+                    <div class="card">
+                        <h4>Card 4</h4>
+                        <p>This uses flexbox with flex-wrap and responsive widths.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Card 5</h4>
+                        <p>Each card maintains proper spacing with CSS gap.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Card 6</h4>
+                        <p>Responsive design is essential for modern web development.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESPONSIVE NAVIGATION DEMO -->
+            <div class="flexbox-demo">
+                <h3>Responsive Navigation Bar</h3>
+                <p class="explanation">
+                    This navigation changes layout based on screen size.
+                    On mobile, items might be stacked differently.
+                    On desktop, items are spaced horizontally.
+                </p>
+
+                <nav class="responsive-nav">
+                    <div class="nav-brand">Logo</div>
+                    <ul class="nav-items">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+        </section>
+
+        <!-- SECTION 4: PRACTICAL LAYOUT PATTERNS -->
+        <section id="patterns" class="section-container">
+            <h2>SECTION 4: Common Layout Patterns</h2>
+
+            <article class="intro-article">
+                <h3>Real-World Layout Examples</h3>
+                <p>
+                    Here are common layout patterns that combine positioning and flexbox.
+                    These patterns are used in real websites and applications.
+                </p>
+            </article>
+
+            <!-- PATTERN 1: SIDEBAR LAYOUT -->
+            <div class="flexbox-demo pattern-container">
+                <h3>Pattern 1: Sidebar Layout</h3>
+                <p class="explanation">
+                    A main content area with a sidebar. Uses flexbox for the two-column layout.
+                    The sidebar width is fixed while the main content area is flexible.
+                </p>
+
+                <div class="sidebar-layout">
+                    <main class="main-content-area">
+                        <h4>Main Content</h4>
+                        <p>This is the main content area. It expands to fill available space while the sidebar maintains a fixed width.</p>
+                    </main>
+                    <aside class="sidebar">
+                        <h4>Sidebar</h4>
+                        <p>Fixed width sidebar for navigation, ads, or additional information.</p>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- PATTERN 2: HERO + CONTENT -->
+            <div class="flexbox-demo pattern-container">
+                <h3>Pattern 2: Hero Section + Content</h3>
+                <p class="explanation">
+                    A large hero section at the top with content below.
+                    The hero section uses absolute positioning for text overlay on a background.
+                </p>
+
+                <div class="hero-section">
+                    <div class="hero-background"></div>
+                    <div class="hero-content">
+                        <h3>Hero Section</h3>
+                        <p>Large banner at the top, often with background image and text overlay.</p>
+                    </div>
+                </div>
+                <div class="pattern-content">
+                    <p>Content below the hero section flows normally with the document.</p>
+                </div>
+            </div>
+
+            <!-- PATTERN 3: THREE COLUMN WITH HEADER FOOTER -->
+            <div class="flexbox-demo pattern-container">
+                <h3>Pattern 3: Three-Column Layout with Header & Footer</h3>
+                <p class="explanation">
+                    Header at top, footer at bottom, three equal columns in between.
+                    Classic layout for content-heavy websites.
+                </p>
+
+                <div class="three-column-layout">
+                    <div class="col-header">Header</div>
+                    <div class="three-col-content">
+                        <div class="col">
+                            <h4>Column 1</h4>
+                            <p>Left column for navigation or primary content.</p>
+                        </div>
+                        <div class="col">
+                            <h4>Column 2</h4>
+                            <p>Middle column, often the main content area.</p>
+                        </div>
+                        <div class="col">
+                            <h4>Column 3</h4>
+                            <p>Right column for secondary content or widgets.</p>
+                        </div>
+                    </div>
+                    <div class="col-footer">Footer</div>
+                </div>
+            </div>
+
+            <!-- PATTERN 4: FEATURE SECTION -->
+            <div class="flexbox-demo pattern-container">
+                <h3>Pattern 4: Feature Cards with Image + Text</h3>
+                <p class="explanation">
+                    Feature sections alternating between image on left/right and text.
+                    Uses flexbox to create responsive layouts that work on all screen sizes.
+                </p>
+
+                <!-- Feature 1: Image on left -->
+                <div class="feature-section">
+                    <div class="feature-image">
+                        <div class="placeholder-image">Image</div>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Feature 1: Image Left</h4>
+                        <p>This layout has the image on the left and text on the right. The image and text are in separate flex items.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Image on right -->
+                <div class="feature-section feature-reverse">
+                    <div class="feature-image">
+                        <div class="placeholder-image">Image</div>
+                    </div>
+                    <div class="feature-text">
+                        <h4>Feature 2: Image Right</h4>
+                        <p>This layout has the image on the right and text on the left. By reversing the flex direction, we can create variety while using the same HTML structure.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 5: TRANSITIONS AND EFFECTS -->
+        <section id="effects" class="section-container">
+            <h2>SECTION 5: Transitions & Interactive Effects</h2>
+
+            <article class="intro-article">
+                <h3>Adding Movement and Interactivity</h3>
+                <p>
+                    CSS transitions create smooth animations when properties change.
+                    They're perfect for hover effects and interactive elements.
+                </p>
+            </article>
+
+            <!-- TRANSITION DEMO -->
+            <div class="flexbox-demo">
+                <h3>Hover Transitions</h3>
+                <p class="explanation">
+                    Move your mouse over the boxes below to see CSS transitions in action.
+                    The background color, size, and position smoothly animate.
+                </p>
+
+                <div class="transition-demo-container">
+                    <div class="transition-box transition-color">
+                        Hover: Color<br>Changes
+                    </div>
+                    <div class="transition-box transition-scale">
+                        Hover: Grows<br>Smoothly
+                    </div>
+                    <div class="transition-box transition-position">
+                        Hover: Moves<br>Right
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer id="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About This Lesson</h4>
+                <p>Lesson 3: CSS Layout & Positioning with Flexbox and Responsive Design</p>
+            </div>
+            <div class="footer-section">
+                <h4>Learn More</h4>
+                <ul>
+                    <li><a href="#positioning">Positioning Types</a></li>
+                    <li><a href="#flexbox-basics">Flexbox Basics</a></li>
+                    <li><a href="#responsive">Responsive Design</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li>MDN Web Docs</li>
+                    <li>CSS-Tricks</li>
+                    <li>Web.dev</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Web Development Curriculum - Lesson 3</p>
+        </div>
+    </footer>
+
+</body>
+</html>

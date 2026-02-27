@@ -1,0 +1,27 @@
+{
+  "name": "websocket-advanced-lesson-25",
+  "version": "1.0.0",
+  "description": "Lesson 25: Advanced WebSocket Patterns & Optimization - Production-ready patterns for reliability",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Add test scripts here\""
+  },
+  "keywords": [
+    "websocket",
+    "production",
+    "reliability",
+    "heartbeat",
+    "reconnection",
+    "message-queuing",
+    "advanced"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.14.2",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {}
+}

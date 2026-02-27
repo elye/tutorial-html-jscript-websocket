@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Fundamentals - Real-Time Chat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>WebSocket Real-Time Chat</h1>
+            <p class="subtitle">Lesson 19: WebSocket Fundamentals</p>
+        </header>
+
+        <!-- Connection Status Section -->
+        <div class="status-section">
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot disconnected"></span>
+                <span class="status-text">Disconnected</span>
+            </div>
+            <div class="connection-info">
+                <p id="clientId">Client ID: -</p>
+                <p id="connectedUsers">Connected Users: 0</p>
+            </div>
+        </div>
+
+        <!-- Main Chat Section -->
+        <main class="chat-container">
+            <!-- Messages Display Area -->
+            <div class="messages-section">
+                <h2>Messages</h2>
+                <div class="messages-display" id="messagesDisplay">
+                    <div class="message-placeholder">
+                        <p>Waiting for connection...</p>
+                        <p class="placeholder-hint">Open multiple tabs to see real-time messages</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Input Section -->
+            <div class="input-section">
+                <form class="message-form" id="messageForm">
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="messageInput"
+                            class="message-input"
+                            placeholder="Type a message and press Enter..."
+                            autocomplete="off"
+                            disabled>
+                        <button
+                            type="submit"
+                            class="send-button"
+                            id="sendButton"
+                            disabled>
+                            Send
+                        </button>
+                    </div>
+                    <div class="input-hint">
+                        <span id="charCount">0</span> / 500 characters
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Instructions Section -->
+        <section class="instructions">
+            <h2>How to Use</h2>
+            <div class="instructions-content">
+                <ol>
+                    <li><strong>Open Multiple Tabs:</strong> Open this page in 2-3 tabs or windows</li>
+                    <li><strong>Type a Message:</strong> Enter text in the message input field</li>
+                    <li><strong>Send Message:</strong> Click Send or press Enter</li>
+                    <li><strong>See Real-Time Updates:</strong> All tabs receive messages instantly</li>
+                    <li><strong>Connection Status:</strong> The green dot shows you're connected</li>
+                </ol>
+                <div class="info-box">
+                    <h3>What's Happening?</h3>
+                    <p>Each message is transmitted over a WebSocket connection - a persistent,
+                    bidirectional communication channel between your browser and the server.
+                    Unlike HTTP requests that require a new connection each time, WebSockets keep
+                    a single connection open and allow the server to "push" messages to clients
+                    whenever new data arrives.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Open DevTools (F12 or Right-Click → Inspect) to see WebSocket messages in the Console and Network tabs</p>
+        </footer>
+    </div>
+
+    <!-- Load the WebSocket client script -->
+    <script src="client.js"></script>
+</body>
+</html>

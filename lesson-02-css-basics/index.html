@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Styling Fundamentals</title>
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>CSS Styling Fundamentals</h1>
+        <p class="subtitle">Learning to make HTML beautiful</p>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#selectors">Selectors</a></li>
+            <li><a href="#box-model">Box Model</a></li>
+            <li><a href="#colors">Colors & Fonts</a></li>
+            <li><a href="#pseudo">Pseudo-Classes</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- SECTION 1: CSS Selectors -->
+        <article id="selectors">
+            <h2>Understanding CSS Selectors</h2>
+
+            <section>
+                <h3>Element Selectors</h3>
+                <p>
+                    The simplest selector type. This paragraph has element selector styling.
+                    All &lt;p&gt; elements get the same styles applied.
+                </p>
+            </section>
+
+            <section>
+                <h3>Class Selectors</h3>
+                <p class="highlight">
+                    This paragraph has class="highlight" and appears in yellow.
+                    Classes start with a dot: .highlight
+                </p>
+                <p class="highlight">
+                    You can apply the same class to multiple elements.
+                    They all get the same styling.
+                </p>
+            </section>
+
+            <section>
+                <h3>ID Selectors</h3>
+                <p id="unique-paragraph">
+                    This paragraph has id="unique-paragraph" and should only be used once per page.
+                    ID selectors use a hash: #unique-paragraph
+                </p>
+            </section>
+
+            <section>
+                <h3>Attribute Selectors</h3>
+                <!-- Different input types to demonstrate attribute selectors -->
+                <p>
+                    <input type="text" placeholder="Text input">
+                    <input type="email" placeholder="Email input">
+                    <input type="submit" value="Submit button">
+                </p>
+                <p class="explanation">
+                    You can style elements based on attributes!
+                    Example: input[type="text"] styles only text inputs
+                </p>
+            </section>
+
+            <section>
+                <h3>Multiple Selectors (Comma)</h3>
+                <h4>Same style for different elements</h4>
+                <p>
+                    h2, h3, and h4 elements all have the same blue color.
+                    We separated multiple selectors with commas.
+                </p>
+            </section>
+        </article>
+
+        <!-- SECTION 2: Box Model -->
+        <article id="box-model">
+            <h2>The Box Model</h2>
+
+            <p class="explanation">
+                Every element is a box with:
+                <strong>content</strong> → <strong>padding</strong> → <strong>border</strong> → <strong>margin</strong>
+            </p>
+
+            <section>
+                <h3>Margin: Outside Space</h3>
+                <div class="box margin-demo">
+                    This box has a 20px margin (space OUTSIDE the border)
+                </div>
+                <p class="explanation">
+                    Margins are the space outside an element's border.
+                    They create distance between this box and other elements.
+                </p>
+            </section>
+
+            <section>
+                <h3>Border: The Edge</h3>
+                <div class="box border-demo">
+                    This box has a 3px solid border (the visible edge)
+                </div>
+                <p class="explanation">
+                    The border goes around the padding and content.
+                    You can control: width, style (solid, dashed, dotted), and color.
+                </p>
+            </section>
+
+            <section>
+                <h3>Padding: Inside Space</h3>
+                <div class="box padding-demo">
+                    This box has 20px padding (space INSIDE between content and border)
+                </div>
+                <p class="explanation">
+                    Padding is the space inside an element's border.
+                    It separates content from the border edges.
+                </p>
+            </section>
+
+            <section>
+                <h3>Width & Height</h3>
+                <div class="box width-demo">
+                    This box is 200px wide and 100px tall
+                </div>
+                <p class="explanation">
+                    Notice: We set explicit width and height.
+                    The margin, border, and padding are ADDED to these dimensions
+                    (if box-sizing is not changed).
+                </p>
+            </section>
+        </article>
+
+        <!-- SECTION 3: Colors and Fonts -->
+        <article id="colors">
+            <h2>Colors and Fonts</h2>
+
+            <section>
+                <h3>Text Colors</h3>
+                <p class="text-navy">Navy blue text (color: navy)</p>
+                <p class="text-golden">Golden text (color: #DAA520)</p>
+                <p class="text-rgb">RGB color text (color: rgb(255, 100, 100))</p>
+            </section>
+
+            <section>
+                <h3>Background Colors</h3>
+                <p class="bg-light">Light background (background-color: #f0f0f0)</p>
+                <p class="bg-gradient">This box has a subtle background</p>
+            </section>
+
+            <section>
+                <h3>Font Families</h3>
+                <p class="serif">This text uses a serif font (Times New Roman)</p>
+                <p class="sans-serif">This text uses a sans-serif font (Arial)</p>
+                <p class="monospace">This text uses monospace (Courier New) - great for code</p>
+            </section>
+
+            <section>
+                <h3>Font Styling</h3>
+                <p>
+                    <span class="font-weight-bold">Bold text (font-weight: bold)</span>
+                </p>
+                <p>
+                    <span class="font-style-italic">Italic text (font-style: italic)</span>
+                </p>
+                <p>
+                    <span class="font-size-large">Large text (font-size: 24px)</span>
+                </p>
+                <p>
+                    <span class="font-size-small">Small text (font-size: 12px)</span>
+                </p>
+            </section>
+
+            <section>
+                <h3>Text Alignment</h3>
+                <p class="text-left">Left-aligned text (text-align: left) - this is default</p>
+                <p class="text-center">Center-aligned text (text-align: center)</p>
+                <p class="text-right">Right-aligned text (text-align: right)</p>
+            </section>
+        </article>
+
+        <!-- SECTION 4: Pseudo-Classes -->
+        <article id="pseudo">
+            <h2>Pseudo-Classes and Pseudo-Elements</h2>
+
+            <section>
+                <h3>Button Hover Effect</h3>
+                <button class="styled-button">Hover over me!</button>
+                <p class="explanation">
+                    Move your mouse over the button.
+                    The :hover pseudo-class styles the element when you hover.
+                </p>
+            </section>
+
+            <section>
+                <h3>Link Pseudo-Classes</h3>
+                <p>
+                    <a href="#" class="demo-link">Unvisited link</a> -
+                    <a href="https://google.com" class="demo-link">Visited link</a>
+                </p>
+                <p class="explanation">
+                    Try hovering over links and clicking them.
+                    :link, :visited, :hover, :active all work!
+                </p>
+            </section>
+
+            <section>
+                <h3>Input Focus</h3>
+                <p>
+                    <input type="text" placeholder="Click here to focus">
+                </p>
+                <p class="explanation">
+                    Click the input to focus it. Notice the blue outline.
+                    The :focus pseudo-class styles focused elements.
+                </p>
+            </section>
+
+            <section>
+                <h3>List Items</h3>
+                <ul class="styled-list">
+                    <li>First item</li>
+                    <li>Second item</li>
+                    <li>Third item</li>
+                </ul>
+                <p class="explanation">
+                    Notice the styling on list items.
+                    Uses pseudo-elements and pseudo-classes.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <aside class="sidebar">
+        <h3>CSS Tips</h3>
+        <ul>
+            <li>Always use external stylesheets</li>
+            <li>Keep CSS organized and commented</li>
+            <li>Use classes for styles (not IDs)</li>
+            <li>Avoid using HTML id for styling</li>
+            <li>Keep specificity low</li>
+        </ul>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 - CSS Learning</p>
+        <p>Part of the 25-Lesson Web Development Curriculum</p>
+    </footer>
+</body>
+</html>

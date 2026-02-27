@@ -1,0 +1,22 @@
+{
+  "name": "express-basics-lesson",
+  "version": "1.0.0",
+  "description": "Learn Express.js fundamentals - creating web servers, routing, middleware, and handling requests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "web-server",
+    "routing",
+    "middleware"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

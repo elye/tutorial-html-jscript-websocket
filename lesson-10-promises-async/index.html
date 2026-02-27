@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 10: Promises & Async/Await - Asynchronous JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="lesson-header">
+            <h1>Lesson 10: Promises & Async/Await</h1>
+            <p class="subtitle">Master Asynchronous JavaScript - Understanding Execution Order and Flow Control</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="lesson-nav">
+            <button class="nav-tab active" data-section="promises-intro">
+                📚 Promises Intro
+            </button>
+            <button class="nav-tab" data-section="promise-states">
+                🔄 Promise States
+            </button>
+            <button class="nav-tab" data-section="promise-chains">
+                ⛓️ Promise Chains
+            </button>
+            <button class="nav-tab" data-section="api-simulation">
+                🌐 API Simulation
+            </button>
+            <button class="nav-tab" data-section="async-await">
+                ⚡ Async/Await
+            </button>
+            <button class="nav-tab" data-section="execution-order">
+                📊 Execution Order
+            </button>
+            <button class="nav-tab" data-section="parallel-operations">
+                🚀 Parallel Operations
+            </button>
+            <button class="nav-tab" data-section="error-handling">
+                ❌ Error Handling
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="lesson-main">
+            <!-- Section 1: Promises Introduction -->
+            <section id="promises-intro" class="lesson-section active">
+                <h2>Understanding Promises in JavaScript</h2>
+                <p class="section-description">
+                    A Promise is a JavaScript object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value. Promises allow you to write cleaner, more maintainable asynchronous code.
+                </p>
+                <div class="demo-controls">
+                    <button id="btn-simple-promise" class="btn btn-primary">
+                        Create a Simple Promise
+                    </button>
+                    <button id="btn-promise-states" class="btn btn-secondary">
+                        Show Promise States
+                    </button>
+                    <button id="btn-clear-output" class="btn btn-outline">
+                        Clear Console
+                    </button>
+                </div>
+                <div class="demo-output">
+                    <div class="output-console" id="output-promises-intro"></div>
+                </div>
+            </section>
+
+            <!-- Section 2: Promise States -->
+            <section id="promise-states" class="lesson-section">
+                <h2>Promise States: Pending → Fulfilled/Rejected</h2>
+                <p class="section-description">
+                    Every promise goes through these states: <strong>Pending</strong> (initial state), <strong>Fulfilled</strong> (resolved), or <strong>Rejected</strong> (error occurred). A promise can only settle once.
+                </p>
+                <div class="demo-controls">
+                    <button id="btn-pending-promise" class="btn btn-primary">
+                        Demonstrate Pending State
+                    </button>
+                    <button id="btn-fulfilled-promise" class="btn btn-primary">
+                        Demonstrate Fulfilled State
+                    </button>
+                    <button id="btn-rejected-promise" class="btn btn-danger">
+                        Demonstrate Rejected State
+                    </button>
+                </div>
+                <div class="demo-output">
+                    <div class="output-console" id="output-promise-states"></div>
+                </div>
+            </section>
+
+            <!-- Section 3: Promise Chains -->
+            <section id="promise-chains" class="lesson-section">
+                <h2>Promise Chaining with .then(), .catch(), and .finally()</h2>
+                <p class="section-description">
+                    Use <code>.then()</code> to handle fulfilled promises, <code>.catch()</code> to handle rejected promises, and <code>.finally()</code> for cleanup operations.
+                </p>
+                <div class="demo-controls">
+                    <button id="btn-simple-chain" class="btn btn-primary">
+                        Simple .then() Chain
+                    </button>
+                    <button id="btn-error-chain" class="btn btn-primary">
+                        Chain with .catch()
+                    </button>
+                    <button id="btn-finally-demo" class="btn btn-primary">
+                        Using .finally() for Cleanup
+                    </button>
+                </div>
+                <div class="demo-output">
+                    <div class="output-console" id="output-promise-chains"></div>
+                </div>
+            </section>
+
+            <!-- Section 4: API Simulation -->
+            <section id="api-simulation" class="lesson-section">
+                <h2>Simulated API Calls with Promises</h2>
+                <p class="section-description">
+                    These are simulated API calls that return promises after a delay. In real applications, these would be actual HTTP requests using fetch() or axios.
+                </p>
+                <div class="demo-controls">
+                    <button id="btn-api-call" class="btn btn-primary">
+                        Simulate API Call
+                    </button>
+                    <button id="btn-api-with-error" class="btn btn-primary">
+                        API Call with Error
+                    </button>
+                    <button id="btn-fetch-user" class="btn btn-primary">
+                        Fetch User Data
+                    </button>
+                </div>
+                <div class="demo-output">
+                    <div class="output-console" id="output-api-simulation"></div>
+                    <div class="status-display" id="status-api"></div>
+                </div>
+            </section>
+
+            <!-- Section 5: Async/Await -->
+            <section id="async-await" class="lesson-section">
+                <h2>Async/Await - Cleaner Promise Syntax</h2>
+                <p class="section-description">
+                    <code>async/await</code> is syntactic sugar over promises. It makes asynchronous code look and behave more like synchronous code, making it easier to read and maintain.
+                </p>
+                <div class="demo-controls">
+                    <button id="btn-simple-async" class="btn btn-primary">
+                        Simple Async/Await
+                    </button>
+                    <button id="btn-async-error-handling" class="btn btn-primary">
+                        Async/Await with Try/Catch
+                    </button>
+                    <button id="btn-multiple-awaits" class="btn btn-primary">
+                        Multiple Awaits (Sequential)
+                    </button>
+                </div>
+                <div class="demo-output">
+                    <div class="output-console" id="output-async-await"></div>
+                    <div class="status-display" id="status-async"></div>
+                </div>
+            </section>
+
+            <!-- Section 6: Execution Order -->
+            <section id="execution-order" class="lesson-section">
+                <h2>Understanding Execution Order and the Event Loop</h2>
+                <p class="section-description">
+                    This is CRITICAL to understanding async JavaScript. Learn how the event loop, callback queue, and microtask queue work together to determine when your code runs.
+                </p>
+                <div class="demo-controls">
+                    <button id="btn-execution-order" class="btn btn-primary">
+                        Show Execution Order
+                    </button>
+                    <button id="btn-event-loop-demo" class="btn btn-primary">
+                        Event Loop Demonstration
+                    </button>
+                    <button id="btn-microtask-macrotask" class="btn btn-primary">
+                        Microtask vs Macrotask Queue
+                    </button>
+                </div>
+                <div class="demo-output">
+                    <div class="output-console" id="output-execution-order"></div>
+                </div>
+                <div class="info-box">
+                    <h4>🔑 Key Concept:</h4>
+                    <p>
+                        Promises use the <strong>microtask queue</strong> (executes before setTimeout/macrotasks).
+                        This is why promise callbacks run before setTimeout callbacks, even if the promise resolves after setTimeout is called.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 7: Parallel Operations -->
+            <section id="parallel-operations" class="lesson-section">
+                <h2>Promise.all(), Promise.race(), and Promise.allSettled()</h2>
+                <p class="section-description">
+                    Use <code>Promise.all()</code> to wait for multiple promises, <code>Promise.race()</code> for the first to settle, and <code>Promise.allSettled()</code> to wait for all with their results.
+                </p>
+                <div class="demo-controls">
+                    <button id="btn-promise-all" class="btn btn-primary">
+                        Promise.all() - Wait for All
+                    </button>
+                    <button id="btn-promise-all-error" class="btn btn-primary">
+                        Promise.all() with Error
+                    </button>
+                    <button id="btn-promise-race" class="btn btn-primary">
+                        Promise.race() - First to Finish
+                    </button>
+                    <button id="btn-promise-allsettled" class="btn btn-primary">
+                        Promise.allSettled() - Get All Results
+                    </button>
+                </div>
+                <div class="demo-output">
+                    <div class="output-console" id="output-parallel-operations"></div>
+                    <div class="progress-bars" id="progress-bars"></div>
+                </div>
+            </section>
+
+            <!-- Section 8: Error Handling -->
+            <section id="error-handling" class="lesson-section">
+                <h2>Error Handling: Promises vs Async/Await</h2>
+                <p class="section-description">
+                    Both promise chains and async/await can handle errors. Learn the differences and when to use each approach.
+                </p>
+                <div class="demo-controls">
+                    <button id="btn-promise-catch" class="btn btn-primary">
+                        Promise .catch() Handler
+                    </button>
+                    <button id="btn-async-try-catch" class="btn btn-primary">
+                        Async/Await Try/Catch
+                    </button>
+                    <button id="btn-error-chain-demo" class="btn btn-primary">
+                        Error Propagation in Chains
+                    </button>
+                </div>
+                <div class="demo-output">
+                    <div class="output-console" id="output-error-handling"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar with Information -->
+        <aside class="lesson-sidebar">
+            <div class="info-panel">
+                <h3>🎯 Learning Objectives</h3>
+                <ul class="objectives-list">
+                    <li>Understand promise creation and states</li>
+                    <li>Use .then(), .catch(), .finally()</li>
+                    <li>Master async/await syntax</li>
+                    <li>Understand execution order and the event loop</li>
+                    <li>Handle errors in both paradigms</li>
+                    <li>Use Promise.all(), race(), allSettled()</li>
+                    <li>Write maintainable async code</li>
+                </ul>
+            </div>
+
+            <div class="info-panel">
+                <h3>📌 Quick Tips</h3>
+                <ul class="tips-list">
+                    <li><strong>Promises are immutable</strong> - Once settled, they can't change</li>
+                    <li><strong>Always return</strong> in promise chains to maintain flow</li>
+                    <li><strong>Await pauses execution</strong> - It waits for the promise to settle</li>
+                    <li><strong>Microtasks first</strong> - Promises execute before setTimeout</li>
+                    <li><strong>Finally always runs</strong> - Regardless of resolution or rejection</li>
+                </ul>
+            </div>
+
+            <div class="info-panel">
+                <h3>🔗 Resources</h3>
+                <ul class="resources-list">
+                    <li><a href="#" onclick="alert('Open LEARNING_GUIDE.md'); return false;">📖 Learning Guide</a></li>
+                    <li><a href="#" onclick="alert('Open EXERCISE.md'); return false;">✏️ Practice Exercises</a></li>
+                    <li><a href="#" onclick="alert('Open README.md'); return false;">📄 Full Documentation</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Floating Status Panel -->
+    <div class="floating-panel" id="floating-status">
+        <h4>📊 Status</h4>
+        <div id="status-content">
+            <p>Ready to learn!</p>
+        </div>
+        <button id="btn-close-status" class="btn-close">×</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

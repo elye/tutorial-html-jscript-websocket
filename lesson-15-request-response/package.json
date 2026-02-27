@@ -1,0 +1,23 @@
+{
+  "name": "lesson-15-request-response-handling",
+  "version": "1.0.0",
+  "description": "Deep dive into HTTP requests and responses with Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "http",
+    "request",
+    "response",
+    "express",
+    "content-types",
+    "status-codes"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

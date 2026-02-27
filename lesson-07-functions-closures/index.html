@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7: Functions, Scope & Closures - JavaScript Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .code-example {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+        }
+
+        .code-example pre {
+            margin: 0;
+        }
+
+        .demo-section {
+            background: #f9f9f9;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .output {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            min-height: 50px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #333;
+        }
+
+        .output-line {
+            margin: 5px 0;
+        }
+
+        .output-label {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        .learning-path {
+            background: #e8f4f8;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .learning-path strong {
+            color: #17a2b8;
+        }
+
+        .key-concept {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .key-concept strong {
+            color: #856404;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #721c24;
+        }
+
+        .warning strong {
+            color: #721c24;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .icon {
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 30%;
+            border-radius: 4px;
+        }
+
+        .console-mimic {
+            background: #1e1e1e;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border: 1px solid #444;
+        }
+
+        .clear-btn {
+            background: #dc3545;
+            margin-top: 10px;
+        }
+
+        .clear-btn:hover {
+            background: #c82333;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Functions, Scope & Closures</h1>
+            <p>Master JavaScript's most powerful concept: Understanding how functions create their own scope and remember variables through closures</p>
+        </header>
+
+        <div class="content">
+            <!-- Introduction Section -->
+            <div class="section">
+                <h2>Welcome to Lesson 7</h2>
+                <p>This lesson covers one of the most important concepts in JavaScript: <strong>Functions, Scope, and Closures</strong>.</p>
+
+                <div class="learning-path">
+                    <strong>Learning Path:</strong> In this lesson, you'll learn how functions work, understand JavaScript's scope rules, and master closures - the feature that makes JavaScript truly powerful.
+                </div>
+
+                <p style="margin-top: 15px;">Functions are the building blocks of JavaScript applications. They allow you to:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Organize and reuse code</li>
+                    <li>Create scope for variables</li>
+                    <li>Remember values through closures</li>
+                    <li>Handle asynchronous operations</li>
+                    <li>Create private data with encapsulation</li>
+                </ul>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Function Syntax Section -->
+            <div class="section">
+                <h2>Function Syntax</h2>
+
+                <h3>1. Function Declaration</h3>
+                <div class="code-example">
+<pre>function greet(name) {
+    return `Hello, ${name}!`;
+}
+
+console.log(greet("Alice")); // "Hello, Alice!"</pre>
+                </div>
+
+                <h3>2. Function Expression</h3>
+                <div class="code-example">
+<pre>const greet = function(name) {
+    return `Hello, ${name}!`;
+};
+
+console.log(greet("Bob")); // "Hello, Bob!"</pre>
+                </div>
+
+                <h3>3. Arrow Function</h3>
+                <div class="code-example">
+<pre>const greet = (name) => {
+    return `Hello, ${name}!`;
+};
+
+// Or concise arrow function:
+const greet = (name) => `Hello, ${name}!`;
+
+console.log(greet("Charlie")); // "Hello, Charlie!"</pre>
+                </div>
+
+                <div class="key-concept">
+                    <strong>Key Concept:</strong> All three syntaxes create functions that work similarly. The main difference is arrow functions don't have their own <code>this</code> context.
+                </div>
+            </div>
+
+            <!-- Scope Section -->
+            <div class="section">
+                <h2>Understanding Scope</h2>
+
+                <p>Scope determines where variables are accessible in your code. JavaScript has function scope and block scope.</p>
+
+                <h3>Global vs Local Scope</h3>
+                <div class="code-example">
+<pre>let globalVar = "I'm global";
+
+function myFunction() {
+    let localVar = "I'm local";
+    console.log(globalVar);  // ✓ Can access global
+    console.log(localVar);   // ✓ Can access local
+}
+
+console.log(globalVar);      // ✓ Can access global
+console.log(localVar);       // ✗ ReferenceError!</pre>
+                </div>
+
+                <h3>Block Scope (let and const)</h3>
+                <div class="code-example">
+<pre>if (true) {
+    let blockScoped = "Only in block";
+    const alsoBlocked = "Also only in block";
+    var notBlocked = "Accessible outside";
+}
+
+console.log(blockScoped);  // ✗ ReferenceError!
+console.log(notBlocked);   // "Accessible outside"</pre>
+                </div>
+
+                <div class="learning-path">
+                    <strong>Best Practice:</strong> Always use <code>let</code> or <code>const</code> instead of <code>var</code> for better scoping.
+                </div>
+            </div>
+
+            <!-- Closures Section (Most Important) -->
+            <div class="section">
+                <h2>🔐 Closures (The Most Important Concept)</h2>
+
+                <p>A closure is a function that has access to variables from its outer scope, even after the outer function has finished executing. This is the most powerful feature of JavaScript.</p>
+
+                <h3>What is a Closure?</h3>
+                <p>Every function creates a closure. A closure is the combination of:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>A function</li>
+                    <li>The variables it has access to from where it was defined (its lexical environment)</li>
+                </ul>
+
+                <h3>Basic Closure Example: Counter</h3>
+                <div class="code-example">
+<pre>function createCounter() {
+    let count = 0;  // This variable is "remembered" by the closure
+
+    return function() {
+        count++;     // The returned function "remembers" count
+        return count;
+    };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3</pre>
+                </div>
+
+                <div class="key-concept">
+                    <strong>Why This Matters:</strong> The <code>count</code> variable is private! No other code can access it directly. This creates true data privacy in JavaScript.
+                </div>
+
+                <h3>Practical Example: Data Privacy</h3>
+                <div class="code-example">
+<pre>function createBankAccount(initialBalance) {
+    let balance = initialBalance;  // Private variable
+
+    return {
+        deposit: function(amount) {
+            balance += amount;
+            return balance;
+        },
+        withdraw: function(amount) {
+            balance -= amount;
+            return balance;
+        },
+        getBalance: function() {
+            return balance;
+        }
+    };
+}
+
+const myAccount = createBankAccount(1000);
+console.log(myAccount.deposit(500));   // 1500
+console.log(myAccount.withdraw(200));  // 1300
+console.log(myAccount.balance);        // undefined (private!)</pre>
+                </div>
+
+                <h3>Understanding the Scope Chain</h3>
+                <div class="code-example">
+<pre>let global = "Global";
+
+function outer() {
+    let outerVar = "Outer";
+
+    function inner() {
+        let innerVar = "Inner";
+
+        console.log(innerVar);  // "Inner" (own scope)
+        console.log(outerVar);  // "Outer" (outer scope)
+        console.log(global);    // "Global" (global scope)
+    }
+
+    inner();
+    console.log(innerVar);      // ReferenceError! (doesn't exist in this scope)
+}
+
+outer();</pre>
+                </div>
+
+                <div class="key-concept">
+                    <strong>Scope Chain:</strong> JavaScript looks for variables starting from the innermost scope and works outward. If not found, it raises a ReferenceError.
+                </div>
+            </div>
+
+            <!-- Advanced Closures -->
+            <div class="section">
+                <h2>Advanced Closure Patterns</h2>
+
+                <h3>1. Function Factory Pattern</h3>
+                <p>Use closures to create functions with preset behavior:</p>
+                <div class="code-example">
+<pre>function makeMultiplier(multiplier) {
+    return function(number) {
+        return number * multiplier;
+    };
+}
+
+const double = makeMultiplier(2);
+const triple = makeMultiplier(3);
+
+console.log(double(5));  // 10
+console.log(triple(5));  // 15</pre>
+                </div>
+
+                <h3>2. Function Currying with Closures</h3>
+                <div class="code-example">
+<pre>function add(a) {
+    return function(b) {
+        return function(c) {
+            return a + b + c;
+        };
+    };
+}
+
+console.log(add(1)(2)(3));  // 6
+
+// Or partially apply:
+const add5 = add(5);
+const add5and10 = add5(10);
+console.log(add5and10(3));  // 18</pre>
+                </div>
+
+                <h3>3. Memoization with Closures</h3>
+                <div class="code-example">
+<pre>function createMemoizer() {
+    const cache = {};  // Private cache
+
+    return function fibonacci(n) {
+        if (n in cache) return cache[n];
+
+        if (n <= 1) return n;
+
+        cache[n] = fibonacci(n - 1) + fibonacci(n - 2);
+        return cache[n];
+    };
+}
+
+const fib = createMemoizer();
+console.log(fib(10));  // 55 (cached!)</pre>
+                </div>
+            </div>
+
+            <!-- The This Keyword -->
+            <div class="section">
+                <h2>The <code>this</code> Keyword</h2>
+
+                <p>The <code>this</code> keyword refers to the object that the function is a method of:</p>
+
+                <h3>Method Context</h3>
+                <div class="code-example">
+<pre>const person = {
+    name: "Alice",
+    greet: function() {
+        console.log(`Hello, I'm ${this.name}`);
+    }
+};
+
+person.greet();  // "Hello, I'm Alice"</pre>
+                </div>
+
+                <h3>Arrow Functions Don't Have Their Own This</h3>
+                <div class="code-example">
+<pre>const person = {
+    name: "Bob",
+    greetArrow: () => {
+        console.log(`Hello, I'm ${this.name}`);
+    },
+    greetRegular: function() {
+        console.log(`Hello, I'm ${this.name}`);
+    }
+};
+
+person.greetArrow();   // "Hello, I'm undefined" (this is global)
+person.greetRegular(); // "Hello, I'm Bob" (this is person)</pre>
+                </div>
+
+                <div class="warning">
+                    <strong>Important:</strong> Use regular functions for methods, and arrow functions for callbacks.
+                </div>
+            </div>
+
+            <!-- Interactive Demos -->
+            <div class="section">
+                <h2>Interactive Demonstrations</h2>
+
+                <div class="demo-section">
+                    <div class="demo-title">Demo 1: Function Declaration vs Expression vs Arrow</div>
+                    <div class="button-group">
+                        <button onclick="runDemo1()">Run Function Declaration</button>
+                        <button onclick="runDemo2()">Run Function Expression</button>
+                        <button onclick="runDemo3()">Run Arrow Function</button>
+                    </div>
+                    <div class="output" id="demo1-output"></div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">Demo 2: Understanding Scope</div>
+                    <div class="button-group">
+                        <button onclick="runScopeDemo()">Run Scope Demo</button>
+                    </div>
+                    <div class="output" id="scope-output"></div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">Demo 3: Closure - Counter Pattern</div>
+                    <div class="button-group">
+                        <button onclick="initCounter()">Initialize Counter</button>
+                        <button onclick="incrementCounter()">Increment Counter</button>
+                        <button onclick="getCounterValue()">Get Counter Value</button>
+                    </div>
+                    <div class="output" id="counter-output"></div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">Demo 4: Closure - Data Privacy (Bank Account)</div>
+                    <div class="button-group">
+                        <button onclick="initBankAccount()">Create Account ($1000)</button>
+                        <button onclick="performDeposit()">Deposit $500</button>
+                        <button onclick="performWithdraw()">Withdraw $200</button>
+                        <button onclick="checkBalance()">Check Balance</button>
+                    </div>
+                    <div class="output" id="bank-output"></div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">Demo 5: Function Factory Pattern</div>
+                    <div class="button-group">
+                        <button onclick="createMultiplierFunctions()">Create Multiplier Functions</button>
+                        <button onclick="testMultipliers()">Use Created Functions</button>
+                    </div>
+                    <div class="output" id="factory-output"></div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">Demo 6: The This Keyword</div>
+                    <div class="button-group">
+                        <button onclick="demonstrateThis()">Show This Context</button>
+                    </div>
+                    <div class="output" id="this-output"></div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">Demo 7: IIFE (Immediately Invoked Function Expression)</div>
+                    <div class="button-group">
+                        <button onclick="demonstrateIIFE()">Run IIFE Demo</button>
+                    </div>
+                    <div class="output" id="iife-output"></div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">Demo 8: Callback Functions</div>
+                    <div class="button-group">
+                        <button onclick="demonstrateCallbacks()">Run Callback Demo</button>
+                    </div>
+                    <div class="output" id="callback-output"></div>
+                </div>
+
+                <div class="demo-section">
+                    <div class="demo-title">Complete Execution Flow Demo</div>
+                    <div class="button-group">
+                        <button onclick="runCompleteDemo()">Run Complete Demo</button>
+                        <button onclick="clearAllOutputs()" class="clear-btn">Clear All Output</button>
+                    </div>
+                    <div class="output" id="complete-output"></div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="section">
+                <h2>Key Takeaways</h2>
+
+                <div class="key-concept">
+                    <strong>1. Functions are first-class objects</strong> - They can be assigned to variables, passed as arguments, and returned from other functions.
+                </div>
+
+                <div class="key-concept">
+                    <strong>2. Scope determines accessibility</strong> - Variables defined in a scope are only accessible within that scope and nested scopes.
+                </div>
+
+                <div class="key-concept">
+                    <strong>3. Closures are functions that remember their lexical environment</strong> - This is the most powerful feature and enables data privacy and advanced patterns.
+                </div>
+
+                <div class="key-concept">
+                    <strong>4. Use lexical scope to your advantage</strong> - Create private variables, implement factories, and build encapsulated modules.
+                </div>
+
+                <div class="key-concept">
+                    <strong>5. This binding varies by context</strong> - Regular functions get this from their calling context, arrow functions don't have their own this.
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="section" style="background: #e8f4f8; padding: 20px; border-radius: 5px; border-left: 4px solid #17a2b8;">
+                <h2 style="color: #17a2b8; border-bottom: 3px solid #17a2b8;">Next Steps</h2>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Read the <strong>LEARNING_GUIDE.md</strong> for detailed explanations of each topic</li>
+                    <li>Complete the exercises in <strong>EXERCISE.md</strong> to test your understanding</li>
+                    <li>Practice writing closures until they feel natural</li>
+                    <li>Compare your solutions with the provided solutions</li>
+                    <li>Review the commented code in <strong>script.js</strong> to see it all in action</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>Lesson 7: Functions, Scope & Closures | JavaScript Tutorial Series</p>
+            <p>Open the browser console (F12 or Cmd+Option+J) to see all console.log() output</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

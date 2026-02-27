@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REST API - Student Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Student Management REST API</h1>
+            <p class="subtitle">Test CRUD operations with this interactive UI</p>
+        </header>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div id="status" class="status-indicator idle">Not Started</div>
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+
+        <main class="main-content">
+            <!-- Left Panel: Get All Students -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>GET All Students</h2>
+                    <p class="endpoint">GET /api/students</p>
+                </div>
+                <div class="card-body">
+                    <p>Retrieve a list of all students in the database.</p>
+                    <button id="btnGetAll" class="btn btn-primary">Fetch All Students</button>
+                </div>
+            </section>
+
+            <!-- Get Student by ID -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>GET Student by ID</h2>
+                    <p class="endpoint">GET /api/students/:id</p>
+                </div>
+                <div class="card-body">
+                    <p>Retrieve a specific student by their ID.</p>
+                    <div class="form-group">
+                        <label for="getStudentId">Student ID:</label>
+                        <input type="number" id="getStudentId" placeholder="e.g., 1" min="1">
+                    </div>
+                    <button id="btnGetOne" class="btn btn-primary">Get Student</button>
+                </div>
+            </section>
+
+            <!-- Create Student -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>Create New Student</h2>
+                    <p class="endpoint">POST /api/students</p>
+                </div>
+                <div class="card-body">
+                    <p>Add a new student to the database.</p>
+                    <form id="formCreate" class="form">
+                        <div class="form-group">
+                            <label for="studentName">Name: <span class="required">*</span></label>
+                            <input type="text" id="studentName" placeholder="e.g., John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentEmail">Email: <span class="required">*</span></label>
+                            <input type="email" id="studentEmail" placeholder="e.g., john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentAge">Age: <span class="required">*</span></label>
+                            <input type="number" id="studentAge" placeholder="e.g., 20" min="1" max="130" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentGrade">Grade: <span class="required">*</span></label>
+                            <input type="text" id="studentGrade" placeholder="e.g., A" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Create Student</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Update Student -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>Update Student</h2>
+                    <p class="endpoint">PUT /api/students/:id</p>
+                </div>
+                <div class="card-body">
+                    <p>Update an existing student's information. All fields are optional.</p>
+                    <form id="formUpdate" class="form">
+                        <div class="form-group">
+                            <label for="updateStudentId">Student ID: <span class="required">*</span></label>
+                            <input type="number" id="updateStudentId" placeholder="e.g., 1" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateStudentName">Name:</label>
+                            <input type="text" id="updateStudentName" placeholder="Leave blank to keep current value">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateStudentEmail">Email:</label>
+                            <input type="email" id="updateStudentEmail" placeholder="Leave blank to keep current value">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateStudentAge">Age:</label>
+                            <input type="number" id="updateStudentAge" placeholder="Leave blank to keep current value" min="1" max="130">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateStudentGrade">Grade:</label>
+                            <input type="text" id="updateStudentGrade" placeholder="Leave blank to keep current value">
+                        </div>
+                        <button type="submit" class="btn btn-info">Update Student</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Delete Student -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>Delete Student</h2>
+                    <p class="endpoint">DELETE /api/students/:id</p>
+                </div>
+                <div class="card-body">
+                    <p>Remove a student from the database. This action cannot be undone.</p>
+                    <div class="form-group">
+                        <label for="deleteStudentId">Student ID: <span class="required">*</span></label>
+                        <input type="number" id="deleteStudentId" placeholder="e.g., 1" min="1">
+                    </div>
+                    <button id="btnDelete" class="btn btn-danger">Delete Student</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Response Panel -->
+        <section class="card response-card">
+            <div class="card-header">
+                <h2>Response</h2>
+                <div class="response-info">
+                    <span id="responseStatus" class="response-status">Status: --</span>
+                    <span id="responseTime" class="response-time">Time: -- ms</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="response" class="response-display">
+                    <p class="text-muted">Response will appear here...</p>
+                </div>
+                <button id="btnClearResponse" class="btn btn-secondary">Clear Response</button>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="card info-card">
+            <div class="card-header">
+                <h2>API Information</h2>
+            </div>
+            <div class="card-body">
+                <h3>HTTP Status Codes Used</h3>
+                <ul class="status-codes-list">
+                    <li><strong>200 OK:</strong> Request successful (GET, PUT, DELETE)</li>
+                    <li><strong>201 Created:</strong> Resource created successfully (POST)</li>
+                    <li><strong>400 Bad Request:</strong> Invalid input or validation failed</li>
+                    <li><strong>404 Not Found:</strong> Resource doesn't exist</li>
+                    <li><strong>500 Server Error:</strong> Unexpected server error</li>
+                </ul>
+
+                <h3>Response Format</h3>
+                <pre><code>{
+  "success": true/false,
+  "message": "Descriptive message",
+  "data": { /* resource data */ }
+}</code></pre>
+
+                <h3>Sample Data</h3>
+                <p>The API comes preloaded with 4 sample students with IDs 1-4. Try fetching them!</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

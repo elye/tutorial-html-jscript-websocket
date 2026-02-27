@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSocket Rooms & Channels</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- SIDEBAR: Room List -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Rooms</h1>
+        <div class="connection-status" id="connectionStatus">
+          <span class="status-dot"></span>
+          <span class="status-text">Disconnected</span>
+        </div>
+      </div>
+
+      <!-- User Info -->
+      <div class="user-section">
+        <div class="form-group">
+          <label for="usernameInput">Username:</label>
+          <div class="input-group">
+            <input
+              type="text"
+              id="usernameInput"
+              placeholder="Enter your name"
+              maxlength="20"
+            />
+            <button id="setUserBtn" class="btn btn-primary">Join</button>
+          </div>
+          <small class="form-help">Max 20 characters</small>
+        </div>
+      </div>
+
+      <!-- Create Room Form -->
+      <div class="create-room-section" id="createRoomSection" style="display: none;">
+        <div class="form-group">
+          <label for="roomNameInput">Create Room:</label>
+          <div class="input-group">
+            <input
+              type="text"
+              id="roomNameInput"
+              placeholder="room-name (no spaces)"
+              maxlength="30"
+            />
+            <button id="createRoomBtn" class="btn btn-secondary">Create</button>
+          </div>
+          <small class="form-help">Letters, numbers, hyphens, underscores only</small>
+        </div>
+      </div>
+
+      <!-- Room List -->
+      <div class="rooms-list-wrapper" id="roomsListWrapper" style="display: none;">
+        <div class="rooms-header">
+          <h2>Available Rooms</h2>
+          <span class="room-count" id="roomCount">(0)</span>
+        </div>
+        <div class="rooms-list" id="roomsList">
+          <!-- Rooms will be inserted here -->
+        </div>
+      </div>
+
+      <!-- Your Rooms -->
+      <div class="your-rooms-wrapper" id="yourRoomsWrapper" style="display: none;">
+        <h3>Your Rooms</h3>
+        <div class="your-rooms-list" id="yourRoomsList">
+          <!-- Your rooms will be inserted here -->
+        </div>
+      </div>
+
+      <!-- Server Stats -->
+      <div class="stats-section" id="statsSection" style="display: none;">
+        <div class="stat">
+          <span class="stat-label">Total Rooms:</span>
+          <span class="stat-value" id="totalRooms">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Active Users:</span>
+          <span class="stat-value" id="activeUsers">0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT: Chat Area -->
+    <main class="main-content">
+      <!-- No Room Selected State -->
+      <div class="no-room-selected" id="noRoomSelected">
+        <div class="empty-state">
+          <h2>No Room Selected</h2>
+          <p>Select or join a room from the left panel to start chatting.</p>
+          <div class="suggestions">
+            <h3>How to get started:</h3>
+            <ol>
+              <li>Enter your username and click "Join"</li>
+              <li>Select a room from the list to join it</li>
+              <li>Start chatting with room members</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room Chat Area -->
+      <div class="room-chat" id="roomChat" style="display: none;">
+        <!-- Room Header -->
+        <div class="room-header">
+          <div class="room-info">
+            <h2 id="currentRoomName">#general</h2>
+            <span class="member-count" id="memberCount">0 members</span>
+          </div>
+          <div class="room-actions">
+            <button id="toggleMembersBtn" class="btn btn-tertiary">Members</button>
+            <button id="leaveRoomBtn" class="btn btn-danger">Leave Room</button>
+          </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+          <!-- Messages will be inserted here -->
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+          <div class="form-group">
+            <div class="input-group">
+              <input
+                type="text"
+                id="messageInput"
+                placeholder="Type a message... (max 500 characters)"
+                maxlength="500"
+              />
+              <button id="sendMessageBtn" class="btn btn-primary">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- MEMBERS PANEL (Collapsible) -->
+    <aside class="members-panel" id="membersPanel">
+      <div class="members-header">
+        <h3>Room Members</h3>
+        <button class="btn btn-small" id="closeMembersBtn">Close</button>
+      </div>
+      <div class="members-list" id="membersList">
+        <!-- Members will be inserted here -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- System Messages Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="rooms.js"></script>
+</body>
+</html>

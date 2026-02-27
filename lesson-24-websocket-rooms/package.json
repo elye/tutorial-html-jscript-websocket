@@ -1,0 +1,23 @@
+{
+  "name": "websocket-rooms-lesson",
+  "version": "1.0.0",
+  "description": "Lesson 24: WebSocket Rooms & Channels - Learn to broadcast to specific groups",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "websocket",
+    "rooms",
+    "channels",
+    "broadcast",
+    "group-messaging"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.17.0",
+    "express": "^4.21.0"
+  }
+}

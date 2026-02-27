@@ -1,0 +1,23 @@
+{
+  "name": "lesson-18-client-server-communication",
+  "version": "1.0.0",
+  "description": "Complete full-stack application demonstrating client-server communication with REST API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "full-stack",
+    "client-server",
+    "REST API",
+    "express",
+    "frontend",
+    "backend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

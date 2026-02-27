@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6: JavaScript Basics & Variables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .highlight strong {
+            color: #850000;
+        }
+
+        #output {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #333;
+        }
+
+        .console-header {
+            background: #333;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 5px 5px 0 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        .console-output {
+            background: #1e1e1e;
+            color: #0f0;
+            padding: 20px;
+            border-radius: 0 0 5px 5px;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .instruction-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .instruction-box h3 {
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+
+        .instruction-box p {
+            color: #0d47a1;
+            font-size: 1em;
+            margin-bottom: 8px;
+        }
+
+        .instruction-box code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .list-item {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .list-item:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #f5f5f5;
+            padding: 30px 40px;
+            text-align: center;
+            color: #777;
+            border-top: 1px solid #ddd;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        .key-concept {
+            background: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .key-concept strong {
+            color: #0066cc;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #e65100;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>Lesson 6: JavaScript Basics & Variables</h1>
+            <p>Master the foundation of JavaScript programming</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Welcome Section -->
+            <div class="section">
+                <h2>Welcome to JavaScript Fundamentals</h2>
+                <p>
+                    This lesson introduces you to the core concepts of JavaScript programming. You will learn about
+                    data types, variable declarations, scope, and type checking. These concepts form the foundation
+                    for all JavaScript programming that comes next.
+                </p>
+                <p>
+                    JavaScript is a versatile language that runs in web browsers, servers (Node.js), and many other
+                    environments. Understanding variables and data types is essential before writing any functional code.
+                </p>
+            </div>
+
+            <!-- How to Run Section -->
+            <div class="section">
+                <h2>How to Run This Lesson</h2>
+                <div class="instruction-box">
+                    <h3>Step 1: Open DevTools Console</h3>
+                    <p>
+                        To see all the JavaScript demonstrations, you need to open the browser's Developer Tools console.
+                    </p>
+                    <p>
+                        <strong>On Windows/Linux:</strong> Press <code>F12</code> or <code>Ctrl+Shift+I</code>
+                    </p>
+                    <p>
+                        <strong>On Mac:</strong> Press <code>Cmd+Option+I</code> or <code>Cmd+Shift+C</code>
+                    </p>
+                    <p>
+                        Then click on the <strong>"Console"</strong> tab to see all the output from this lesson.
+                    </p>
+                </div>
+
+                <div class="instruction-box">
+                    <h3>Step 2: Refresh the Page</h3>
+                    <p>
+                        After opening the console, refresh the page (press <code>F5</code> or <code>Cmd+R</code>) to see
+                        all the JavaScript demonstrations running.
+                    </p>
+                </div>
+
+                <div class="instruction-box">
+                    <h3>Step 3: Read the Output Carefully</h3>
+                    <p>
+                        Read through all the console output. Each section demonstrates a specific JavaScript concept with
+                        clear explanations and comments. Take your time to understand each part before moving on.
+                    </p>
+                </div>
+            </div>
+
+            <!-- What You Will Learn -->
+            <div class="section">
+                <h2>What You Will Learn</h2>
+                <p>This lesson covers:</p>
+                <div class="list-item">
+                    <strong>Primitive Data Types:</strong> string, number, boolean, null, undefined, Symbol, BigInt
+                </div>
+                <div class="list-item">
+                    <strong>Reference Types:</strong> objects and arrays
+                </div>
+                <div class="list-item">
+                    <strong>Variable Declarations:</strong> const, let, and var with their differences and best practices
+                </div>
+                <div class="list-item">
+                    <strong>Scope:</strong> global scope, function scope, and block scope
+                </div>
+                <div class="list-item">
+                    <strong>Hoisting:</strong> how JavaScript moves variable declarations to the top of scopes
+                </div>
+                <div class="list-item">
+                    <strong>Type Checking:</strong> using typeof and instanceof operators
+                </div>
+            </div>
+
+            <!-- Key Concepts Section -->
+            <div class="section">
+                <h2>Key Concepts</h2>
+
+                <div class="key-concept">
+                    <strong>Data Types:</strong> Every value in JavaScript has a type. This type determines what operations
+                    you can perform with that value. JavaScript has primitive types (like string and number) and reference
+                    types (like objects and arrays).
+                </div>
+
+                <div class="key-concept">
+                    <strong>Variables:</strong> Variables are containers for storing values. In JavaScript, you declare
+                    variables using const, let, or var. The choice between them affects how and where variables can be
+                    accessed.
+                </div>
+
+                <div class="key-concept">
+                    <strong>Scope:</strong> Scope determines where a variable is accessible in your code. Understanding
+                    scope is crucial for writing bug-free JavaScript and avoiding variable conflicts.
+                </div>
+
+                <div class="key-concept">
+                    <strong>Type Coercion:</strong> JavaScript automatically converts values between types in certain
+                    situations. Understanding when and how this happens prevents unexpected behavior.
+                </div>
+            </div>
+
+            <!-- Important Information -->
+            <div class="section">
+                <h2>Important Information</h2>
+
+                <div class="highlight">
+                    <strong>Why const is preferred:</strong> Use const by default for all your variables. It prevents
+                    accidental reassignment and makes your intentions clear. Only use let when you specifically need to
+                    reassign a variable. Avoid var entirely in modern JavaScript.
+                </div>
+
+                <div class="warning">
+                    <strong>Do not use var:</strong> The var keyword has problematic behavior with hoisting and scope.
+                    Modern JavaScript uses const and let instead. You'll see var demonstrated in this lesson so you can
+                    understand what to avoid.
+                </div>
+
+                <div class="highlight">
+                    <strong>Everything is an object in browser DevTools:</strong> When you log things to the console, the
+                    browser's DevTools shows them with special formatting. Numbers, strings, and arrays all appear with
+                    color-coding to help you understand them better.
+                </div>
+            </div>
+
+            <!-- Console Output Section -->
+            <div class="section">
+                <h2>Console Output</h2>
+                <p>
+                    All the demonstrations in this lesson use console.log() to output information. The output appears in
+                    the browser console, not on this web page. Make sure you have the DevTools console open (see "How to
+                    Run This Lesson" section above).
+                </p>
+                <p>
+                    The console output is organized by topic. As you read through it, you'll see:
+                </p>
+                <div class="list-item">Headings that explain what concept is being demonstrated</div>
+                <div class="list-item">Variable declarations showing the syntax</div>
+                <div class="list-item">console.log() outputs showing the values and their types</div>
+                <div class="list-item">Comments explaining why each part works the way it does</div>
+            </div>
+
+            <!-- Topics Covered Section -->
+            <div class="section">
+                <h2>Topics Covered in This Lesson</h2>
+
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px;">1. Primitive Data Types</h3>
+                <p>
+                    Primitive data types are the most basic types of data. There are 7 primitive types in JavaScript.
+                    When you create a primitive value, that value is stored directly in memory.
+                </p>
+
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px;">2. Reference Types</h3>
+                <p>
+                    Reference types include objects and arrays. When you create a reference type, JavaScript stores a
+                    reference to the data's location in memory, not the data itself.
+                </p>
+
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px;">3. Variable Declarations</h3>
+                <p>
+                    Learn the three ways to declare variables: const (constant), let (block-scoped), and var
+                    (function-scoped and hoisted). Each has different behaviors and best practices.
+                </p>
+
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px;">4. Scope</h3>
+                <p>
+                    Scope determines which parts of your code can access a variable. JavaScript has global scope, function
+                    scope, and block scope. Understanding scope prevents bugs related to variable access.
+                </p>
+
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px;">5. Hoisting</h3>
+                <p>
+                    JavaScript moves variable declarations to the top of their scope before execution. This behavior differs
+                    between var, let, and const, which is why var is problematic.
+                </p>
+
+                <h3 style="color: #667eea; margin-top: 25px; margin-bottom: 15px;">6. Type Checking</h3>
+                <p>
+                    Use the typeof operator to determine a value's type, and instanceof to check if an object is an instance
+                    of a constructor. These tools help you write defensive code that handles different types correctly.
+                </p>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="section">
+                <h2>Next Steps</h2>
+                <p>
+                    After completing this lesson:
+                </p>
+                <div class="list-item">
+                    Open the browser console and run this page to see all demonstrations
+                </div>
+                <div class="list-item">
+                    Read the README.md file for a summary of concepts
+                </div>
+                <div class="list-item">
+                    Study the LEARNING_GUIDE.md for detailed explanations of each topic
+                </div>
+                <div class="list-item">
+                    Complete the exercises in EXERCISE.md and verify your understanding
+                </div>
+                <div class="list-item">
+                    Move on to Lesson 7: Functions to learn how JavaScript functions work
+                </div>
+            </div>
+
+            <!-- Start Lesson Button -->
+            <div class="section" style="text-align: center;">
+                <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 20px;">
+                    Ready to learn? Open the DevTools console now!
+                </p>
+                <button onclick="scrollToTop()">Start Lesson</button>
+            </div>
+
+            <!-- Code Examples Section -->
+            <div class="section">
+                <h2>Quick Reference: Basic Syntax</h2>
+
+                <h3 style="color: #667eea; margin-top: 20px; margin-bottom: 15px;">Variable Declaration</h3>
+                <div class="code-block"><code>// Preferred: constant variable
+const myString = "Hello";
+
+// Use when reassignment needed
+let myNumber = 42;
+
+// Avoid: use const or let instead
+var oldWay = "don't use this";</code></div>
+
+                <h3 style="color: #667eea; margin-top: 20px; margin-bottom: 15px;">Primitive Types</h3>
+                <div class="code-block"><code>// String
+const text = "Hello, JavaScript!";
+
+// Number
+const count = 42;
+
+// Boolean
+const isActive = true;
+
+// Null
+const empty = null;
+
+// Undefined
+let notDefined;
+
+// Symbol (advanced)
+const id = Symbol('unique');
+
+// BigInt (for large numbers)
+const huge = 12345678901234567890n;</code></div>
+
+                <h3 style="color: #667eea; margin-top: 20px; margin-bottom: 15px;">Reference Types</h3>
+                <div class="code-block"><code>// Object
+const person = { name: "John", age: 30 };
+
+// Array
+const colors = ["red", "green", "blue"];
+
+// Nested structures
+const user = {
+    name: "Alice",
+    hobbies: ["reading", "coding"]
+};</code></div>
+
+                <h3 style="color: #667eea; margin-top: 20px; margin-bottom: 15px;">Type Checking</h3>
+                <div class="code-block"><code>// Using typeof
+typeof "hello"      // "string"
+typeof 42          // "number"
+typeof true        // "boolean"
+typeof []          // "object" (special case!)
+typeof {}          // "object"
+
+// Using instanceof
+[] instanceof Array     // true
+{} instanceof Object    // true</code></div>
+            </div>
+
+            <!-- Important Notes -->
+            <div class="section">
+                <h2>Important Notes for Beginners</h2>
+                <div class="list-item">
+                    <strong>Syntax matters:</strong> JavaScript is sensitive to spelling, spaces, and semicolons. A small
+                    typo can break your code.
+                </div>
+                <div class="list-item">
+                    <strong>console.log() is your friend:</strong> Use it constantly to check what your code is doing. It's
+                    the primary debugging tool for beginners.
+                </div>
+                <div class="list-item">
+                    <strong>Variables need declarations:</strong> Always declare variables with const, let, or var. Never
+                    just start using a variable without declaring it first.
+                </div>
+                <div class="list-item">
+                    <strong>Read error messages:</strong> When something breaks, the console shows an error message. Read it
+                    carefully—it usually tells you exactly what went wrong.
+                </div>
+                <div class="list-item">
+                    <strong>Practice makes perfect:</strong> Type out all the examples yourself. Don't just read them. The
+                    act of typing helps you learn faster.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Lesson 6: JavaScript Basics & Variables</p>
+            <p>A comprehensive introduction to JavaScript fundamentals for beginners</p>
+            <p>Open the DevTools console to see the demonstrations. Press F12 (Windows/Linux) or Cmd+Option+I (Mac)</p>
+        </footer>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+
+    <!-- Simple scroll functionality -->
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            alert('Open the DevTools console to see all demonstrations!\n\nWindows/Linux: Press F12\nMac: Press Cmd+Option+I');
+        }
+    </script>
+</body>
+</html>

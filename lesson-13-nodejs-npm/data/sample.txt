@@ -1,0 +1,20 @@
+Welcome to Lesson 13: Node.js & NPM Fundamentals
+==================================================
+
+This file demonstrates file I/O operations in Node.js.
+
+Key Learning Points:
+- Node.js is a runtime for JavaScript outside the browser
+- NPM (Node Package Manager) manages project dependencies
+- Modules allow us to organize code into reusable pieces
+- The fs module provides file system operations
+- The path module helps with cross-platform file paths
+
+Node.js Powers:
+- Web servers and APIs
+- Command-line tools
+- Real-time applications (like WebSockets!)
+- Data processing
+- Build tools (webpack, gulp, etc.)
+
+Next Steps: Explore the other files in this lesson!

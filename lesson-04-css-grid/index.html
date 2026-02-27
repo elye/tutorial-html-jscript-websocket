@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 4: CSS Grid for Complex Layouts</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ===================================
+         MAIN PAGE HEADER
+         =================================== -->
+    <header class="page-header">
+        <h1>CSS Grid Mastery</h1>
+        <p class="subtitle">Learn advanced 2D layouts with CSS Grid</p>
+    </header>
+
+    <main class="container">
+        <!-- ===================================
+             SECTION 1: BASIC GRID - 3 COLUMN LAYOUT
+             Demonstrates: display: grid, grid-template-columns, grid-gap
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 1: Basic 3-Column Grid</h2>
+            <p class="description">
+                The simplest grid uses equal-width columns. This is perfect for card layouts,
+                product listings, or dashboard widgets. We use <code>grid-template-columns: repeat(3, 1fr)</code>
+                to create 3 identical columns that share available space equally.
+            </p>
+
+            <div class="grid-basic-3col">
+                <!-- Grid item 1 -->
+                <div class="grid-item">
+                    <h3>Card 1</h3>
+                    <p>Basic grid uses equal-width columns. The <code>1fr</code> unit means "1 fraction of available space".</p>
+                </div>
+
+                <!-- Grid item 2 -->
+                <div class="grid-item">
+                    <h3>Card 2</h3>
+                    <p><code>repeat(3, 1fr)</code> creates 3 columns, each taking 1/3 of the width.</p>
+                </div>
+
+                <!-- Grid item 3 -->
+                <div class="grid-item">
+                    <h3>Card 3</h3>
+                    <p>The <code>gap: 20px</code> creates space between items. No more margin collapsing!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================
+             SECTION 2: MIXED SIZES WITH FR AND PX
+             Demonstrates: grid-template-columns with mixed units, different column widths
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 2: Grid with Mixed Column Sizes (Sidebar Layout)</h2>
+            <p class="description">
+                Combine different units: fixed pixels, fraction units, and percentages.
+                This creates a common layout pattern: narrow sidebar + wide main content.
+                <code>grid-template-columns: 200px 1fr 150px</code> means:
+                200px sidebar, flexible main area, 150px right panel.
+            </p>
+
+            <div class="grid-sidebar-layout">
+                <!-- Left sidebar -->
+                <aside class="sidebar sidebar-left">
+                    <h3>Left Sidebar</h3>
+                    <ul>
+                        <li>Navigation Item 1</li>
+                        <li>Navigation Item 2</li>
+                        <li>Navigation Item 3</li>
+                    </ul>
+                </aside>
+
+                <!-- Main content -->
+                <main class="main-content">
+                    <h3>Main Content Area</h3>
+                    <p>This area takes <code>1fr</code>, meaning it grows to fill available space.</p>
+                    <p>Perfect for articles, posts, or primary content.</p>
+                </main>
+
+                <!-- Right sidebar -->
+                <aside class="sidebar sidebar-right">
+                    <h3>Right Sidebar</h3>
+                    <p>150px fixed width. Good for ads, widgets, or secondary info.</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ===================================
+             SECTION 3: GRID ITEM SPANNING
+             Demonstrates: grid-column, grid-row, items spanning multiple cells
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 3: Grid Items Spanning Multiple Columns/Rows</h2>
+            <p class="description">
+                Items don't need to take just one cell. Use <code>grid-column: span 2</code>
+                to make an item span 2 columns. Use <code>grid-row: span 2</code> to span 2 rows.
+                This creates interesting, asymmetric layouts. Perfect for masonry-style designs.
+            </p>
+
+            <div class="grid-spanning">
+                <!-- Item 1: spans 2 columns -->
+                <div class="grid-item item-span-2col">
+                    <h3>Spans 2 Columns</h3>
+                    <p>This item uses <code>grid-column: span 2</code> to take up 2 columns of space.</p>
+                </div>
+
+                <!-- Item 2: normal size -->
+                <div class="grid-item">
+                    <h3>Item 2</h3>
+                    <p>Normal size: 1 column, 1 row.</p>
+                </div>
+
+                <!-- Item 3: spans 2 columns, 2 rows -->
+                <div class="grid-item item-span-2x2">
+                    <h3>Spans 2x2</h3>
+                    <p>This uses both <code>grid-column: span 2</code> AND <code>grid-row: span 2</code></p>
+                    <p>Perfect for featured content!</p>
+                </div>
+
+                <!-- Item 4: normal -->
+                <div class="grid-item">
+                    <h3>Item 4</h3>
+                    <p>Grid auto-places this in next available space.</p>
+                </div>
+
+                <!-- Item 5: spans 2 rows -->
+                <div class="grid-item item-span-2row">
+                    <h3>Spans 2 Rows</h3>
+                    <p>Only <code>grid-row: span 2</code>.</p>
+                </div>
+
+                <!-- Item 6: normal -->
+                <div class="grid-item">
+                    <h3>Item 6</h3>
+                    <p>Auto-placement fills remaining space.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================
+             SECTION 4: NAMED GRID AREAS
+             Demonstrates: grid-template-areas, grid-area, descriptive layouts
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 4: Named Grid Areas (Dashboard Layout)</h2>
+            <p class="description">
+                Named grid areas let you create layouts visually. Define area names in
+                <code>grid-template-areas</code>, then assign areas to items using <code>grid-area</code>.
+                This is like ASCII art for your layout - very intuitive!
+            </p>
+
+            <div class="grid-dashboard">
+                <!-- Header spanning full width -->
+                <header class="dashboard-header">
+                    <h3>Dashboard Header</h3>
+                    <p>grid-area: header (spans full width)</p>
+                </header>
+
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <h3>Sidebar</h3>
+                    <p>grid-area: sidebar</p>
+                    <ul>
+                        <li>Menu Item 1</li>
+                        <li>Menu Item 2</li>
+                    </ul>
+                </aside>
+
+                <!-- Main content widget 1 -->
+                <div class="dashboard-widget">
+                    <h3>Widget 1</h3>
+                    <p>grid-area: widget1</p>
+                    <p>Statistics, charts, or data</p>
+                </div>
+
+                <!-- Main content widget 2 -->
+                <div class="dashboard-widget">
+                    <h3>Widget 2</h3>
+                    <p>grid-area: widget2</p>
+                    <p>More data visualizations</p>
+                </div>
+
+                <!-- Footer spanning full width -->
+                <footer class="dashboard-footer">
+                    <p>grid-area: footer (spans full width)</p>
+                </footer>
+            </div>
+        </section>
+
+        <!-- ===================================
+             SECTION 5: AUTO-FIT AND AUTO-FILL (RESPONSIVE WITHOUT MEDIA QUERIES!)
+             Demonstrates: auto-fit, auto-fill, minmax() function
+             This is the power of CSS Grid - responsive without media queries!
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 5: Responsive Grid with auto-fit & minmax()</h2>
+            <p class="description">
+                The magic of CSS Grid! Use <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))</code>
+                to create a grid that automatically changes column count based on available space.
+                No media queries needed! Each item is minimum 250px, grows to fill space.
+                Resize your browser - watch it adapt!
+            </p>
+
+            <div class="grid-auto-fit">
+                <!-- Items automatically arrange based on available space -->
+                <div class="grid-item">
+                    <h3>Card 1</h3>
+                    <p>Resize the browser window. The columns adjust automatically!</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Card 2</h3>
+                    <p><code>repeat(auto-fit, minmax(250px, 1fr))</code> creates this magic.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Card 3</h3>
+                    <p>On small screens: 1 column. Medium: 2 columns. Large: 3+ columns.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Card 4</h3>
+                    <p>No media queries! Grid does the heavy lifting.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Card 5</h3>
+                    <p>This pattern is perfect for products, images, or content cards.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Card 6</h3>
+                    <p>Each item is at least 250px wide, fills available space.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================
+             SECTION 6: GRID WITH FIXED AND FLEXIBLE ROWS
+             Demonstrates: grid-template-rows, mixing fixed and auto heights
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 6: Grid with Fixed and Flexible Heights</h2>
+            <p class="description">
+                Control both columns AND rows with <code>grid-template-rows</code>.
+                Use <code>auto</code> for content-based sizing, fixed pixels for consistency,
+                or <code>1fr</code> for flexible sizing. This example has 150px header,
+                flexible content rows, and 60px footer.
+            </p>
+
+            <div class="grid-with-rows">
+                <!-- Header row (150px fixed) -->
+                <div class="grid-row-header">
+                    <h3>Header Row (150px fixed height)</h3>
+                    <p>Perfect for logos, main navigation, or banners</p>
+                </div>
+
+                <!-- Content rows (auto height based on content) -->
+                <div class="grid-row-content">
+                    <h3>Content Row 1</h3>
+                    <p>Height adjusts to fit content. Add more text and it grows.</p>
+                </div>
+
+                <div class="grid-row-content">
+                    <h3>Content Row 2</h3>
+                    <p>Another content area with auto height.</p>
+                    <p>Multiple paragraphs make it taller.</p>
+                </div>
+
+                <div class="grid-row-content">
+                    <h3>Content Row 3</h3>
+                    <p>Content-driven sizing is flexible and responsive.</p>
+                </div>
+
+                <!-- Footer row (60px fixed) -->
+                <div class="grid-row-footer">
+                    <p>Footer Row (60px fixed height) - Copyright, links, etc.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================
+             SECTION 7: COMBINING GRID AND FLEXBOX
+             Demonstrates: Using Grid for page layout, Flexbox for components
+             This is the modern approach - best of both worlds!
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 7: Combining Grid & Flexbox (Best Practice)</h2>
+            <p class="description">
+                Grid excels at 2D page layouts. Flexbox excels at 1D component layouts.
+                The modern approach: use Grid for page structure, Flexbox for internal components.
+                This example has a Grid layout with Flexbox-powered cards inside.
+            </p>
+
+            <!-- Outer grid (2 columns) -->
+            <div class="grid-with-flexbox">
+                <!-- Grid item 1: Card with flexbox inside -->
+                <div class="flex-card">
+                    <div class="card-header">
+                        <h3>Card with Flexbox</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Grid provides the 2-column layout.</p>
+                        <p>Flexbox aligns content inside cards.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn">Action 1</button>
+                        <button class="btn">Action 2</button>
+                    </div>
+                </div>
+
+                <!-- Grid item 2 -->
+                <div class="flex-card">
+                    <div class="card-header">
+                        <h3>Another Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>The buttons below use flexbox to distribute evenly.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn">Save</button>
+                        <button class="btn">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Grid item 3 -->
+                <div class="flex-card">
+                    <div class="card-header">
+                        <h3>Card 3</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This demonstrates best practice layout patterns.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn">Delete</button>
+                        <button class="btn">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Grid item 4 -->
+                <div class="flex-card">
+                    <div class="card-header">
+                        <h3>Card 4</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Grid + Flexbox = Perfect layouts!</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn">Submit</button>
+                        <button class="btn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================
+             SECTION 8: COMPLEX PAGE LAYOUT (ALL CONCEPTS COMBINED)
+             Demonstrates: All grid concepts in one realistic page layout
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 8: Complete Website Layout (All Concepts)</h2>
+            <p class="description">
+                A realistic website layout combining: named areas, spanning items, responsive columns,
+                and flexbox components. This shows how Grid handles real-world design.
+            </p>
+
+            <div class="grid-complete-layout">
+                <!-- Top navigation -->
+                <nav class="complete-nav">
+                    <a href="#" class="nav-brand">Logo</a>
+                    <div class="nav-links">
+                        <a href="#">Home</a>
+                        <a href="#">About</a>
+                        <a href="#">Products</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </nav>
+
+                <!-- Hero section (full width) -->
+                <section class="complete-hero">
+                    <h2>Welcome to Our Site</h2>
+                    <p>A showcase of CSS Grid capabilities in a realistic layout</p>
+                </section>
+
+                <!-- Main content area with featured + sidebar -->
+                <article class="complete-featured">
+                    <h3>Featured Article</h3>
+                    <p>This section is featured and spans 2 columns on larger screens. Grid makes complex layouts simple!</p>
+                </article>
+
+                <!-- Sidebar -->
+                <aside class="complete-side">
+                    <h3>Sidebar</h3>
+                    <ul>
+                        <li>Recent Post 1</li>
+                        <li>Recent Post 2</li>
+                        <li>Recent Post 3</li>
+                    </ul>
+                </aside>
+
+                <!-- Bottom cards grid (3-column auto-fit) -->
+                <section class="complete-cards">
+                    <div class="card-item">
+                        <h4>Feature 1</h4>
+                        <p>Great for responsive design</p>
+                    </div>
+                    <div class="card-item">
+                        <h4>Feature 2</h4>
+                        <p>No media queries needed</p>
+                    </div>
+                    <div class="card-item">
+                        <h4>Feature 3</h4>
+                        <p>Auto-fit handles responsiveness</p>
+                    </div>
+                </section>
+
+                <!-- Footer (full width) -->
+                <footer class="complete-footer">
+                    <p>&copy; 2024 CSS Grid Lesson. All rights reserved.</p>
+                </footer>
+            </div>
+        </section>
+
+        <!-- ===================================
+             SECTION 9: GRID NESTING EXAMPLE
+             Demonstrates: Grid inside Grid - nesting patterns
+             =================================== -->
+        <section class="grid-section">
+            <h2>Example 9: Nested Grids (Grid Inside Grid)</h2>
+            <p class="description">
+                A grid item can itself be a grid! The inner grid is independent -
+                it doesn't inherit the outer grid's column structure. Perfect for
+                creating complex nested layouts while maintaining control at each level.
+            </p>
+
+            <div class="grid-outer-nest">
+                <!-- Left outer item -->
+                <div class="grid-nest-left">
+                    <h3>Left Column (outer grid item)</h3>
+                    <p>This is a simple grid item.</p>
+                </div>
+
+                <!-- Right outer item with INNER GRID -->
+                <div class="grid-nest-right">
+                    <h3>Right Column (contains inner grid)</h3>
+
+                    <!-- Inner grid: 2 columns -->
+                    <div class="grid-inner-nest">
+                        <div class="inner-grid-item">
+                            <h4>Inner Item 1</h4>
+                            <p>This inner grid has its own structure.</p>
+                        </div>
+                        <div class="inner-grid-item">
+                            <h4>Inner Item 2</h4>
+                            <p>Independent from outer grid columns.</p>
+                        </div>
+                        <div class="inner-grid-item">
+                            <h4>Inner Item 3</h4>
+                            <p>Nesting allows modular layouts.</p>
+                        </div>
+                        <div class="inner-grid-item">
+                            <h4>Inner Item 4</h4>
+                            <p>Build complex layouts from simple pieces.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================
+             REFERENCE SECTION
+             Quick guide to grid properties
+             =================================== -->
+        <section class="reference-section">
+            <h2>Quick Reference: CSS Grid Properties</h2>
+
+            <div class="reference-grid">
+                <div class="reference-card">
+                    <h3>Parent (Grid Container)</h3>
+                    <code>display: grid;</code>
+                    <p>Makes element a grid container.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>Grid Template Columns</h3>
+                    <code>grid-template-columns: 200px 1fr 150px;</code>
+                    <p>Define column widths. Use px, %, fr, or auto.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>repeat() Function</h3>
+                    <code>repeat(3, 1fr)</code>
+                    <p>Create 3 equal columns. Or auto-fit/auto-fill.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>minmax() Function</h3>
+                    <code>minmax(250px, 1fr)</code>
+                    <p>Minimum 250px, grows to fill space. For responsive!</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>Grid Gap</h3>
+                    <code>gap: 20px;</code>
+                    <p>Space between grid items. Shorthand for row/column gaps.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>Grid Area Named Layout</h3>
+                    <code>grid-template-areas: "header header" "sidebar main";</code>
+                    <p>Assign named areas for intuitive layouts.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>Grid Column Span</h3>
+                    <code>grid-column: span 2;</code>
+                    <p>Item spans 2 columns. Or use grid-column-start/end.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>Grid Row Span</h3>
+                    <code>grid-row: span 2;</code>
+                    <p>Item spans 2 rows. Similar to grid-row-start/end.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Page footer -->
+    <footer class="page-footer">
+        <p>CSS Grid Lesson 4 - Learn, Experiment, Master 2D Layouts</p>
+    </footer>
+
+</body>
+</html>

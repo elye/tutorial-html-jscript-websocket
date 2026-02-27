@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        This is the HEAD section of the HTML document.
+        It contains metadata about the page (information the browser needs)
+        but nothing that appears in the visible page.
+    -->
+
+    <!-- The charset meta tag tells the browser how to interpret text characters -->
+    <meta charset="UTF-8">
+
+    <!-- The viewport meta tag makes the page responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- The title appears in the browser tab -->
+    <title>My Personal Profile - HTML Basics Lesson</title>
+</head>
+
+<body>
+    <!--
+        This is the BODY section of the HTML document.
+        Everything inside the body is visible on the page.
+        We'll use semantic HTML5 elements to structure our content properly.
+    -->
+
+    <!--
+        HEADER: This semantic element represents the header of the page.
+        It typically contains the site title and navigation.
+    -->
+    <header>
+        <h1>Welcome to My Web Development Journey</h1>
+        <p>Learning HTML basics - the foundation of web development</p>
+    </header>
+
+    <!--
+        NAV: This semantic element represents navigation links.
+        It helps users understand this is a navigation section
+        and helps screen readers know page navigation when they encounter it.
+    -->
+    <nav>
+        <ul>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">My Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!--
+        MAIN: This semantic element indicates the main content of the page.
+        Screen readers use this to quickly navigate to primary content.
+    -->
+    <main>
+
+        <!--
+            ARTICLE: This semantic element represents a self-contained piece of content.
+            Here we have an article about learning HTML.
+        -->
+        <article id="about">
+            <!-- h2 is a level 2 heading - main heading of the article -->
+            <h2>About Me</h2>
+
+            <!--
+                SECTION: Groups related content together.
+                We use sections to organize different aspects of the article.
+            -->
+            <section>
+                <!-- h3 is a level 3 heading - subheading within the article -->
+                <h3>My Background</h3>
+                <p>
+                    I'm a student learning web development from scratch.
+                    This page demonstrates semantic HTML5 elements and their proper usage.
+                    Understanding structure is crucial before adding styles or interactivity.
+                </p>
+            </section>
+
+            <section>
+                <h3>Learning Goals</h3>
+                <!-- UL = Unordered List (bullets) -->
+                <ul>
+                    <li>Understand proper HTML document structure</li>
+                    <li>Learn semantic HTML5 elements</li>
+                    <li>Create accessible web pages</li>
+                    <li>Build a foundation for CSS and JavaScript</li>
+                </ul>
+            </section>
+        </article>
+
+        <!--
+            Another ARTICLE about skills
+        -->
+        <article id="skills">
+            <h2>My Skills</h2>
+
+            <section>
+                <h3>Current Skills</h3>
+                <!-- OL = Ordered List (numbers) - listing in order of progress -->
+                <ol>
+                    <li>HTML - Basic understanding and structure</li>
+                    <li>CSS - Just starting to learn</li>
+                    <li>JavaScript - Will learn after CSS</li>
+                    <li>Problem solving - Always developing this skill</li>
+                </ol>
+            </section>
+
+            <section>
+                <h3>Skills Breakdown Table</h3>
+                <!--
+                    TABLE: For displaying tabular data
+                    - THEAD: Table head (headings)
+                    - TBODY: Table body (data rows)
+                    - TR: Table row
+                    - TH: Table heading cell
+                    - TD: Table data cell
+                -->
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Skill</th>
+                            <th>Level</th>
+                            <th>Years Experience</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HTML</td>
+                            <td>Beginner</td>
+                            <td>1 month</td>
+                        </tr>
+                        <tr>
+                            <td>Problem Solving</td>
+                            <td>Intermediate</td>
+                            <td>Lifelong</td>
+                        </tr>
+                        <tr>
+                            <td>Learning Ability</td>
+                            <td>Advanced</td>
+                            <td>Lifelong</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </article>
+
+        <!--
+            Another ARTICLE about experience
+        -->
+        <article id="experience">
+            <h2>My Experience</h2>
+
+            <section>
+                <h3>Projects & Experience</h3>
+                <p>I'm currently learning web development through a comprehensive curriculum.</p>
+
+                <!--
+                    DL = Definition List (for term-definition pairs)
+                    - DT: Definition term
+                    - DD: Definition or description
+                -->
+                <dl>
+                    <dt>Web Development Course</dt>
+                    <dd>Currently completing a 25-lesson curriculum covering HTML, CSS, JavaScript, and WebSockets</dd>
+
+                    <dt>HTML Lesson</dt>
+                    <dd>Learning semantic HTML5 elements and proper document structure</dd>
+
+                    <dt>Learning Method</dt>
+                    <dd>Hands-on practice with code, reading documentation, and completing exercises</dd>
+                </dl>
+            </section>
+        </article>
+
+    </main>
+
+    <!--
+        ASIDE: This semantic element represents secondary content.
+        In this case, it's a sidebar with additional information.
+    -->
+    <aside>
+        <h3>Quick Facts</h3>
+        <ul>
+            <li>Total lessons: 25</li>
+            <li>Current phase: Foundations (HTML/CSS)</li>
+            <li>Time spent: Just started!</li>
+            <li>Motivation: Building cool web apps</li>
+        </ul>
+    </aside>
+
+    <!--
+        SECTION for a contact form (inside main would be better, but showing it here)
+        This demonstrates form elements and their various types.
+    -->
+    <section id="contact">
+        <h2>Contact Form</h2>
+        <p>This form shows various HTML input types and form elements:</p>
+
+        <!--
+            FORM: Container for form elements
+            The action attribute would normally point to a server endpoint
+            We're just showing the form structure here.
+        -->
+        <form>
+            <!--
+                FIELDSET: Groups related form elements together
+                LEGEND: Provides a caption for the fieldset
+            -->
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <!--
+                    LABEL: Associates text with form input
+                    The 'for' attribute should match the input's 'id'
+                    This makes forms accessible to screen readers and easier to use
+                -->
+                <label for="name">Name:</label>
+                <!-- INPUT type="text": Single-line text input -->
+                <input type="text" id="name" name="name" required>
+                <br><br>
+
+                <label for="email">Email:</label>
+                <!-- INPUT type="email": Email with built-in validation -->
+                <input type="email" id="email" name="email" required>
+                <br><br>
+
+                <label for="age">Age:</label>
+                <!-- INPUT type="number": Numeric input only -->
+                <input type="number" id="age" name="age" min="0" max="120">
+                <br><br>
+
+                <label for="website">Website:</label>
+                <!-- INPUT type="url": URL input with validation -->
+                <input type="url" id="website" name="website">
+                <br><br>
+            </fieldset>
+
+            <fieldset>
+                <legend>Learning Experience</legend>
+
+                <label for="experience">Experience Level:</label>
+                <!-- SELECT: Dropdown menu -->
+                <select id="experience" name="experience">
+                    <option value="">-- Select an option --</option>
+                    <option value="absolute-beginner">Absolute Beginner</option>
+                    <option value="some-experience">Some Experience</option>
+                    <option value="experienced">Experienced</option>
+                </select>
+                <br><br>
+
+                <label for="learning-date">Start Date:</label>
+                <!-- INPUT type="date": Date picker -->
+                <input type="date" id="learning-date" name="learning-date">
+                <br><br>
+
+                <p>Which technologies are you interested in?</p>
+                <!--
+                    CHECKBOX: Multiple selections allowed
+                    Each checkbox has its own label and input
+                -->
+                <label><input type="checkbox" name="technologies" value="html"> HTML</label><br>
+                <label><input type="checkbox" name="technologies" value="css"> CSS</label><br>
+                <label><input type="checkbox" name="technologies" value="javascript"> JavaScript</label><br>
+                <label><input type="checkbox" name="technologies" value="node"> Node.js</label><br>
+                <br>
+
+                <p>What's your preferred learning style?</p>
+                <!--
+                    RADIO: Only one selection allowed
+                    Radio buttons with the same 'name' form a group
+                -->
+                <label><input type="radio" name="style" value="visual"> Visual Learning</label><br>
+                <label><input type="radio" name="style" value="hands-on"> Hands-On Practice</label><br>
+                <label><input type="radio" name="style" value="reading"> Reading Documentation</label><br>
+                <br>
+            </fieldset>
+
+            <fieldset>
+                <legend>Additional Information</legend>
+
+                <label for="message">Message:</label>
+                <!--
+                    TEXTAREA: Multi-line text input
+                    Good for longer text like messages or comments
+                -->
+                <textarea id="message" name="message" rows="5" cols="40" placeholder="Tell us about yourself..."></textarea>
+                <br><br>
+            </fieldset>
+
+            <!--
+                BUTTON elements: For submitting or resetting forms
+                type="submit" sends the form data
+                type="reset" clears all form fields
+                type="button" doesn't do anything by default (needs JavaScript)
+            -->
+            <button type="submit">Submit Form</button>
+            <button type="reset">Clear Form</button>
+        </form>
+    </section>
+
+    <!--
+        FOOTER: Semantic element for page footer
+        Usually contains copyright, contact info, sitemap, etc.
+    -->
+    <footer>
+        <h3>About This Page</h3>
+        <p>
+            This page demonstrates semantic HTML5 elements and proper document structure.
+            It's part of a comprehensive web development curriculum.
+        </p>
+
+        <address>
+            <!-- ADDRESS: For contact information -->
+            Email: <a href="mailto:student@example.com">student@example.com</a><br>
+            Location: Learning the Web
+        </address>
+
+        <p>&copy; 2026 - My Web Development Learning Journey. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 11: API Calls with Fetch - Interactive Examples</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Lesson 11: API Calls with Fetch</h1>
+            <p class="subtitle">Learn how to make HTTP requests from JavaScript using the Fetch API</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-section="get-basics">GET Basics</button>
+            <button class="nav-btn" data-section="get-advanced">GET Advanced</button>
+            <button class="nav-btn" data-section="post-requests">POST Requests</button>
+            <button class="nav-btn" data-section="error-handling">Error Handling</button>
+            <button class="nav-btn" data-section="interactive-app">Interactive App</button>
+            <button class="nav-btn" data-section="api-explorer">API Explorer</button>
+        </nav>
+
+        <!-- 1. GET BASICS SECTION -->
+        <section id="get-basics" class="content-section active">
+            <div class="section-header">
+                <h2>1. GET Requests - The Basics</h2>
+                <p>Learn how to fetch data from an API and display it in your application.</p>
+            </div>
+
+            <div class="example-group">
+                <div class="example-box">
+                    <h3>Example 1: Fetch a Single Post</h3>
+                    <p class="description">This example fetches a specific post from JSONPlaceholder API and displays its details.</p>
+
+                    <div class="controls">
+                        <input type="number" id="post-id-input" min="1" max="100" value="1" placeholder="Post ID">
+                        <button id="fetch-post-btn" class="btn btn-primary">Fetch Post</button>
+                        <button id="clear-post-btn" class="btn btn-secondary">Clear</button>
+                    </div>
+
+                    <div class="loading-spinner" id="post-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Fetching post data...</p>
+                    </div>
+
+                    <div class="result-box" id="post-result"></div>
+
+                    <div class="code-block">
+                        <details>
+                            <summary>View Code</summary>
+                            <pre><code>// Simple GET request
+fetch('https://jsonplaceholder.typicode.com/posts/1')
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error('Error:', error));</code></pre>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Example 2: Fetch and Display Multiple Posts</h3>
+                    <p class="description">Fetch a list of posts and display them in a formatted table.</p>
+
+                    <div class="controls">
+                        <button id="fetch-posts-btn" class="btn btn-primary">Fetch All Posts (10)</button>
+                        <button id="clear-posts-btn" class="btn btn-secondary">Clear</button>
+                    </div>
+
+                    <div class="loading-spinner" id="posts-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Loading posts...</p>
+                    </div>
+
+                    <div class="result-box" id="posts-result"></div>
+
+                    <div class="code-block">
+                        <details>
+                            <summary>View Code</summary>
+                            <pre><code>// Fetch multiple items
+fetch('https://jsonplaceholder.typicode.com/posts?_limit=10')
+    .then(response => response.json())
+    .then(posts => {
+        // Display posts
+        posts.forEach(post => {
+            console.log(post.title);
+        });
+    })
+    .catch(error => console.error('Error:', error));</code></pre>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. GET ADVANCED SECTION -->
+        <section id="get-advanced" class="content-section">
+            <div class="section-header">
+                <h2>2. GET Requests - Advanced Techniques</h2>
+                <p>Explore query parameters, filtering, and response handling patterns.</p>
+            </div>
+
+            <div class="example-group">
+                <div class="example-box">
+                    <h3>Example 3: Fetch User Details</h3>
+                    <p class="description">Fetch information about a specific user including their details.</p>
+
+                    <div class="controls">
+                        <select id="user-id-select">
+                            <option value="">Select a User...</option>
+                            <option value="1">User 1</option>
+                            <option value="2">User 2</option>
+                            <option value="3">User 3</option>
+                            <option value="4">User 4</option>
+                            <option value="5">User 5</option>
+                        </select>
+                        <button id="fetch-user-btn" class="btn btn-primary">Fetch User</button>
+                    </div>
+
+                    <div class="loading-spinner" id="user-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Loading user...</p>
+                    </div>
+
+                    <div class="result-box" id="user-result"></div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Example 4: Fetch User's Comments</h3>
+                    <p class="description">Fetch all comments posted by a specific user.</p>
+
+                    <div class="controls">
+                        <input type="number" id="comment-user-id" min="1" max="9" placeholder="User ID (1-9)">
+                        <button id="fetch-comments-btn" class="btn btn-primary">Fetch Comments</button>
+                    </div>
+
+                    <div class="loading-spinner" id="comments-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Loading comments...</p>
+                    </div>
+
+                    <div class="result-box" id="comments-result"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. POST REQUESTS SECTION -->
+        <section id="post-requests" class="content-section">
+            <div class="section-header">
+                <h2>3. POST Requests - Sending Data</h2>
+                <p>Learn how to send data to an API using POST requests.</p>
+            </div>
+
+            <div class="example-group">
+                <div class="example-box">
+                    <h3>Example 5: Create a New Post</h3>
+                    <p class="description">Send data to create a new post on the server.</p>
+
+                    <div class="form-group">
+                        <label for="post-title">Post Title:</label>
+                        <input type="text" id="post-title" placeholder="Enter post title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-body">Post Body:</label>
+                        <textarea id="post-body" placeholder="Enter post content"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-user-id">User ID:</label>
+                        <input type="number" id="post-user-id" value="1" min="1" max="10">
+                    </div>
+
+                    <button id="create-post-btn" class="btn btn-primary">Create Post</button>
+
+                    <div class="loading-spinner" id="create-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Creating post...</p>
+                    </div>
+
+                    <div class="result-box" id="create-result"></div>
+
+                    <div class="code-block">
+                        <details>
+                            <summary>View Code</summary>
+                            <pre><code>// POST request with data
+const newPost = {
+    title: 'My Post',
+    body: 'This is the content',
+    userId: 1
+};
+
+fetch('https://jsonplaceholder.typicode.com/posts', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(newPost)
+})
+.then(response => response.json())
+.then(data => console.log('Created:', data))
+.catch(error => console.error('Error:', error));</code></pre>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Example 6: Create a Comment</h3>
+                    <p class="description">Create a new comment on a specific post.</p>
+
+                    <div class="form-group">
+                        <label for="comment-post-id">Post ID:</label>
+                        <input type="number" id="comment-post-id" value="1" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comment-name">Name:</label>
+                        <input type="text" id="comment-name" placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comment-email">Email:</label>
+                        <input type="email" id="comment-email" placeholder="Your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comment-body">Comment:</label>
+                        <textarea id="comment-body" placeholder="Your comment"></textarea>
+                    </div>
+
+                    <button id="create-comment-btn" class="btn btn-primary">Post Comment</button>
+
+                    <div class="loading-spinner" id="comment-create-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Posting comment...</p>
+                    </div>
+
+                    <div class="result-box" id="comment-create-result"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ERROR HANDLING SECTION -->
+        <section id="error-handling" class="content-section">
+            <div class="section-header">
+                <h2>4. Error Handling Patterns</h2>
+                <p>Learn how to handle network errors and API errors properly.</p>
+            </div>
+
+            <div class="example-group">
+                <div class="example-box">
+                    <h3>Example 7: Network Error Handling</h3>
+                    <p class="description">Demonstrates how to catch network errors and other issues.</p>
+
+                    <div class="controls">
+                        <button id="invalid-url-btn" class="btn btn-danger">Fetch from Invalid URL</button>
+                        <button id="timeout-btn" class="btn btn-danger">Test Timeout (abort after 2s)</button>
+                    </div>
+
+                    <div class="result-box" id="error-result"></div>
+
+                    <div class="code-block">
+                        <details>
+                            <summary>View Code</summary>
+                            <pre><code>// Error handling
+fetch('invalid-url')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+        return response.json();
+    })
+    .catch(error => {
+        console.error('Error:', error.message);
+        // Handle different error types
+        if (error instanceof TypeError) {
+            console.log('Network error');
+        }
+    });</code></pre>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Example 8: Response Status Checking</h3>
+                    <p class="description">Check response status codes and handle different HTTP errors.</p>
+
+                    <div class="controls">
+                        <button id="not-found-btn" class="btn btn-warning">Fetch Non-existent Post (404)</button>
+                        <button id="valid-post-btn" class="btn btn-success">Fetch Valid Post (200)</button>
+                    </div>
+
+                    <div class="result-box" id="status-result"></div>
+
+                    <div class="code-block">
+                        <details>
+                            <summary>View Code</summary>
+                            <pre><code>// Check response.ok or response.status
+fetch('url')
+    .then(response => {
+        // response.ok is true for 200-299 status codes
+        if (response.ok) {
+            return response.json();
+        } else {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+    })
+    .then(data => console.log(data))
+    .catch(error => console.error(error));</code></pre>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Example 9: Async/Await with Try/Catch</h3>
+                    <p class="description">Modern error handling using async/await syntax.</p>
+
+                    <div class="controls">
+                        <button id="async-valid-btn" class="btn btn-success">Async/Await - Valid Request</button>
+                        <button id="async-invalid-btn" class="btn btn-danger">Async/Await - Error Handling</button>
+                    </div>
+
+                    <div class="result-box" id="async-result"></div>
+
+                    <div class="code-block">
+                        <details>
+                            <summary>View Code</summary>
+                            <pre><code>// Modern async/await approach
+async function fetchData(url) {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Fetch error:', error);
+        throw error;
+    }
+}</code></pre>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE APP SECTION -->
+        <section id="interactive-app" class="content-section">
+            <div class="section-header">
+                <h2>5. Interactive Blog App</h2>
+                <p>A complete application that fetches posts and displays them interactively.</p>
+            </div>
+
+            <div class="blog-container">
+                <div class="blog-sidebar">
+                    <h3>Posts</h3>
+                    <div class="controls">
+                        <button id="load-more-posts-btn" class="btn btn-primary">Load More Posts</button>
+                        <button id="reset-posts-btn" class="btn btn-secondary">Reset</button>
+                    </div>
+                    <div id="posts-list" class="posts-list"></div>
+                </div>
+
+                <div class="blog-main">
+                    <div id="post-detail-area" class="post-detail-area">
+                        <p class="placeholder">Select a post to view details</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. API EXPLORER SECTION -->
+        <section id="api-explorer" class="content-section">
+            <div class="section-header">
+                <h2>6. API Explorer</h2>
+                <p>Explore different endpoints from JSONPlaceholder API.</p>
+            </div>
+
+            <div class="explorer-container">
+                <div class="explorer-controls">
+                    <div class="form-group">
+                        <label for="api-endpoint">Select Endpoint:</label>
+                        <select id="api-endpoint">
+                            <option value="/posts">Posts</option>
+                            <option value="/users">Users</option>
+                            <option value="/comments">Comments</option>
+                            <option value="/albums">Albums</option>
+                            <option value="/photos">Photos</option>
+                            <option value="/todos">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-method">HTTP Method:</label>
+                        <select id="api-method">
+                            <option value="GET">GET</option>
+                            <option value="POST">POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-params">Query Parameters (optional):</label>
+                        <input type="text" id="api-params" placeholder="e.g., _limit=5&_start=0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-body">Request Body (for POST/PUT):</label>
+                        <textarea id="api-body" placeholder='{"title": "Example"}'></textarea>
+                    </div>
+
+                    <button id="api-request-btn" class="btn btn-primary">Send Request</button>
+                </div>
+
+                <div class="explorer-response">
+                    <div class="response-header">
+                        <h3>Response</h3>
+                        <button id="copy-response-btn" class="btn btn-small">Copy</button>
+                    </div>
+
+                    <div class="loading-spinner" id="explorer-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Sending request...</p>
+                    </div>
+
+                    <div class="code-block">
+                        <pre id="api-response">// Response will appear here</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Console Output Panel -->
+        <section class="console-section">
+            <div class="console-header">
+                <h3>Console Output</h3>
+                <button id="clear-console-btn" class="btn btn-small">Clear</button>
+            </div>
+            <div id="console-output" class="console-output"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

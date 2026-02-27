@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 15: Request & Response Handling</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>HTTP Request & Response Handling</h1>
+            <p class="subtitle">Deep Dive into Request/Response Patterns with Express.js</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Quick Navigation -->
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="demo">Interactive Demo</button>
+                <button class="tab-btn" data-tab="json">JSON Test</button>
+                <button class="tab-btn" data-tab="form">Form Data Test</button>
+                <button class="tab-btn" data-tab="query">Query Parameters</button>
+                <button class="tab-btn" data-tab="endpoints">All Endpoints</button>
+                <button class="tab-btn" data-tab="docs">Documentation</button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div id="demo" class="tab-content active">
+                <section class="card">
+                    <h2>Quick Test: Echo Headers</h2>
+                    <p>This endpoint reads your request headers and echoes them back.</p>
+                    <button class="btn btn-primary" onclick="testEchoHeaders()">
+                        Send GET Request
+                    </button>
+                    <div class="response-area">
+                        <p class="label">Response:</p>
+                        <pre id="echo-response">Click button to test...</pre>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Quick Test: HTML Response</h2>
+                    <p>This endpoint returns an HTML response instead of JSON.</p>
+                    <button class="btn btn-primary" onclick="testHtmlResponse()">
+                        Get HTML Response
+                    </button>
+                    <div class="response-area">
+                        <p class="label">Response:</p>
+                        <pre id="html-response">Click button to test...</pre>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Quick Test: Text Response</h2>
+                    <p>This endpoint returns a plain text response.</p>
+                    <button class="btn btn-primary" onclick="testTextResponse()">
+                        Get Text Response
+                    </button>
+                    <div class="response-area">
+                        <p class="label">Response:</p>
+                        <pre id="text-response">Click button to test...</pre>
+                    </div>
+                </section>
+            </div>
+
+            <div id="json" class="tab-content">
+                <section class="card">
+                    <h2>JSON Request/Response</h2>
+                    <p>Send JSON data to the server and receive JSON response.</p>
+
+                    <form id="json-form">
+                        <div class="form-group">
+                            <label for="json-name">Name:</label>
+                            <input type="text" id="json-name" placeholder="Enter your name" value="Alice" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="json-age">Age:</label>
+                            <input type="number" id="json-age" placeholder="Enter your age" value="28" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="json-email">Email:</label>
+                            <input type="email" id="json-email" placeholder="Enter your email" value="alice@example.com" required>
+                        </div>
+
+                        <button type="button" class="btn btn-success" onclick="sendJsonRequest()">
+                            Send JSON Data
+                        </button>
+                    </form>
+
+                    <div class="response-area">
+                        <p class="label">Server Response:</p>
+                        <pre id="json-response">Response will appear here...</pre>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>How it works:</h4>
+                        <ul>
+                            <li>JavaScript converts form data to JSON object</li>
+                            <li>Sends Content-Type: application/json header</li>
+                            <li>Server parses JSON using express.json() middleware</li>
+                            <li>Server validates and responds with 200 or 400 status</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <div id="form" class="tab-content">
+                <section class="card">
+                    <h2>Form Data (application/x-www-form-urlencoded)</h2>
+                    <p>Send form data as application/x-www-form-urlencoded (HTML form default).</p>
+
+                    <form id="form-data" onsubmit="sendFormData(event)">
+                        <div class="form-group">
+                            <label for="form-username">Username:</label>
+                            <input type="text" id="form-username" name="username" placeholder="Enter username" value="john_doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-email">Email:</label>
+                            <input type="email" id="form-email" name="email" placeholder="Enter email" value="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-country">Country:</label>
+                            <select id="form-country" name="country">
+                                <option value="">Select a country</option>
+                                <option value="USA" selected>United States</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="Canada">Canada</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            Submit Form Data
+                        </button>
+                    </form>
+
+                    <div class="response-area">
+                        <p class="label">Server Response:</p>
+                        <pre id="form-response">Response will appear here...</pre>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>How it works:</h4>
+                        <ul>
+                            <li>HTML form sends data as application/x-www-form-urlencoded</li>
+                            <li>Data is URL-encoded format: key1=value1&key2=value2</li>
+                            <li>Server parses using express.urlencoded() middleware</li>
+                            <li>Data available as req.body object</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <div id="query" class="tab-content">
+                <section class="card">
+                    <h2>Query Parameters</h2>
+                    <p>Send data via URL query string (?key=value).</p>
+
+                    <div class="form-group">
+                        <label for="query-name">Name:</label>
+                        <input type="text" id="query-name" placeholder="Enter name" value="Bob">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="query-age">Age:</label>
+                        <input type="number" id="query-age" placeholder="Enter age" value="35">
+                    </div>
+
+                    <button class="btn btn-info" onclick="testQueryParams()">
+                        Send Query Parameters
+                    </button>
+
+                    <div class="response-area">
+                        <p class="label">Server Response:</p>
+                        <pre id="query-response">Response will appear here...</pre>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>How it works:</h4>
+                        <ul>
+                            <li>Data sent in URL path: /api/query-params?name=Bob&age=35</li>
+                            <li>No request body needed</li>
+                            <li>Server accesses via req.query object</li>
+                            <li>Query values are always strings</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Route Parameters</h2>
+                    <p>Extract data from URL path pattern (/api/user/:id/:action).</p>
+
+                    <div class="form-group">
+                        <label for="user-id">User ID:</label>
+                        <input type="text" id="user-id" placeholder="Enter user ID" value="123">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-action">Action:</label>
+                        <select id="user-action">
+                            <option value="details">details</option>
+                            <option value="posts">posts</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-info" onclick="testRouteParams()">
+                        Get User Data
+                    </button>
+
+                    <div class="response-area">
+                        <p class="label">Server Response:</p>
+                        <pre id="route-response">Response will appear here...</pre>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>How it works:</h4>
+                        <ul>
+                            <li>URL pattern: /api/user/:id/:action</li>
+                            <li>Request: /api/user/123/details</li>
+                            <li>Server accesses via req.params object</li>
+                            <li>Params: { id: '123', action: 'details' }</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <div id="endpoints" class="tab-content">
+                <section class="card">
+                    <h2>All Available Endpoints</h2>
+                    <table class="endpoints-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Endpoint</th>
+                                <th>Purpose</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/echo-headers</td>
+                                <td>Echo request headers</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/echo-headers', 'get')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>POST</td>
+                                <td>/api/parse-json</td>
+                                <td>Parse JSON request body</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/parse-json', 'post-json')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>POST</td>
+                                <td>/api/parse-form</td>
+                                <td>Parse form-urlencoded data</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/parse-form', 'post-form')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>POST</td>
+                                <td>/api/parse-text</td>
+                                <td>Parse plain text</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/parse-text', 'post-text')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/query-params?name=&age=</td>
+                                <td>Extract query parameters</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/query-params?name=Test&age=25', 'get')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/user/:id/:action</td>
+                                <td>Extract route parameters</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/user/123/details', 'get')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>POST</td>
+                                <td>/api/create-resource</td>
+                                <td>Create resource (201 Created)</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/create-resource', 'post-create')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/resource/:id</td>
+                                <td>Get resource (404 if not found)</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/resource/999', 'get')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>POST</td>
+                                <td>/api/validate-data</td>
+                                <td>Validate request data</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/validate-data', 'post-validate')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/download-sample</td>
+                                <td>Download file</td>
+                                <td><button class="btn btn-sm" onclick="downloadFile()">Download</button></td>
+                            </tr>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/redirect-example</td>
+                                <td>Redirect to another endpoint</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/redirect-example', 'get')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/set-headers-example</td>
+                                <td>Set custom response headers</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/set-headers-example', 'get')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/html-response</td>
+                                <td>Return HTML response</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/html-response', 'get')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>GET</td>
+                                <td>/api/text-response</td>
+                                <td>Return plain text response</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/text-response', 'get')">Test</button></td>
+                            </tr>
+                            <tr>
+                                <td>POST</td>
+                                <td>/api/complete-flow</td>
+                                <td>Complete request/response flow</td>
+                                <td><button class="btn btn-sm" onclick="testEndpoint('/api/complete-flow', 'post-complete')">Test</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="response-area">
+                        <p class="label">Response:</p>
+                        <pre id="endpoint-response">Click a test button to see response...</pre>
+                    </div>
+                </section>
+            </div>
+
+            <div id="docs" class="tab-content">
+                <section class="card">
+                    <h2>Key Concepts</h2>
+
+                    <h3>HTTP Methods</h3>
+                    <ul>
+                        <li><strong>GET:</strong> Retrieve data from server. No request body. Idempotent.</li>
+                        <li><strong>POST:</strong> Send data to server. Includes request body. Creates new resources.</li>
+                        <li><strong>PUT:</strong> Replace entire resource. Should be idempotent.</li>
+                        <li><strong>DELETE:</strong> Remove resource from server.</li>
+                        <li><strong>PATCH:</strong> Update part of a resource.</li>
+                    </ul>
+
+                    <h3>HTTP Status Codes</h3>
+                    <ul>
+                        <li><strong>2xx (Success):</strong>
+                            <ul>
+                                <li>200 OK - Request successful</li>
+                                <li>201 Created - Resource created successfully</li>
+                                <li>204 No Content - Success, no response body</li>
+                            </ul>
+                        </li>
+                        <li><strong>3xx (Redirect):</strong>
+                            <ul>
+                                <li>301 Moved Permanently</li>
+                                <li>302 Found (temporary redirect)</li>
+                                <li>304 Not Modified</li>
+                            </ul>
+                        </li>
+                        <li><strong>4xx (Client Error):</strong>
+                            <ul>
+                                <li>400 Bad Request - Invalid data</li>
+                                <li>401 Unauthorized - Not authenticated</li>
+                                <li>403 Forbidden - No permission</li>
+                                <li>404 Not Found - Resource doesn't exist</li>
+                            </ul>
+                        </li>
+                        <li><strong>5xx (Server Error):</strong>
+                            <ul>
+                                <li>500 Internal Server Error</li>
+                                <li>503 Service Unavailable</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h3>Content Types</h3>
+                    <ul>
+                        <li><strong>application/json:</strong> JSON data format</li>
+                        <li><strong>application/x-www-form-urlencoded:</strong> HTML form data</li>
+                        <li><strong>text/plain:</strong> Plain text data</li>
+                        <li><strong>text/html:</strong> HTML content</li>
+                        <li><strong>application/octet-stream:</strong> Binary file data</li>
+                    </ul>
+
+                    <h3>Request Components</h3>
+                    <ul>
+                        <li><strong>req.method:</strong> HTTP method (GET, POST, etc.)</li>
+                        <li><strong>req.url / req.path:</strong> Request URL or path</li>
+                        <li><strong>req.headers:</strong> Request headers object</li>
+                        <li><strong>req.query:</strong> Query parameters from URL</li>
+                        <li><strong>req.params:</strong> Route parameters from URL pattern</li>
+                        <li><strong>req.body:</strong> Request body (parsed by middleware)</li>
+                        <li><strong>req.get(header):</strong> Get specific header value</li>
+                    </ul>
+
+                    <h3>Response Methods</h3>
+                    <ul>
+                        <li><strong>res.send(data):</strong> Send response (text, HTML, or JSON)</li>
+                        <li><strong>res.json(object):</strong> Send JSON response</li>
+                        <li><strong>res.sendFile(path):</strong> Send file for download</li>
+                        <li><strong>res.redirect(url):</strong> Redirect to another URL</li>
+                        <li><strong>res.status(code):</strong> Set HTTP status code</li>
+                        <li><strong>res.set(header, value):</strong> Set response header</li>
+                        <li><strong>res.type(type):</strong> Set Content-Type header</li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>

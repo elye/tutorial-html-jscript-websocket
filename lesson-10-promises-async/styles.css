@@ -1,0 +1,587 @@
+/* =====================================================
+   Lesson 10: Promises & Async/Await - Styles
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+}
+
+/* =====================================================
+   Header Styles
+   ===================================================== */
+
+.lesson-header {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.lesson-header h1 {
+    color: #667eea;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1.1em;
+    font-weight: 300;
+}
+
+/* =====================================================
+   Navigation Styles
+   ===================================================== */
+
+.lesson-nav {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.nav-tab {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-tab:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.nav-tab.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* =====================================================
+   Main Content Layout
+   ===================================================== */
+
+.lesson-main {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.lesson-section {
+    display: none;
+    padding: 40px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.lesson-section.active {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lesson-section h2 {
+    color: #667eea;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #666;
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.section-description code {
+    background: #f5f5f5;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: #e74c3c;
+}
+
+/* =====================================================
+   Button Styles
+   ===================================================== */
+
+.demo-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #764ba2;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #633890;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+.btn-outline:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* =====================================================
+   Output Console Styles
+   ===================================================== */
+
+.demo-output {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.output-console {
+    background: #1e1e1e;
+    color: #00ff00;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    max-height: 500px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.console-line {
+    margin-bottom: 6px;
+}
+
+.console-info {
+    color: #4fc3f7;
+}
+
+.console-success {
+    color: #81c784;
+}
+
+.console-error {
+    color: #ef5350;
+}
+
+.console-warning {
+    color: #ffb74d;
+}
+
+.console-log {
+    color: #bdbdbd;
+}
+
+/* =====================================================
+   Status Display Styles
+   ===================================================== */
+
+.status-display {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f0f7ff;
+    border-left: 4px solid #667eea;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.status-item {
+    margin-bottom: 10px;
+    padding: 8px;
+    background: white;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.status-value {
+    color: #667eea;
+    font-family: 'Courier New', monospace;
+}
+
+/* =====================================================
+   Progress Bars
+   ===================================================== */
+
+.progress-bars {
+    margin-top: 20px;
+}
+
+.progress-item {
+    margin-bottom: 15px;
+}
+
+.progress-label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #333;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 24px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: white;
+    font-weight: 600;
+}
+
+/* =====================================================
+   Sidebar Styles
+   ===================================================== */
+
+.lesson-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.info-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-panel h3 {
+    color: #667eea;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+}
+
+.objectives-list,
+.tips-list,
+.resources-list {
+    list-style: none;
+}
+
+.objectives-list li,
+.tips-list li,
+.resources-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.objectives-list li:last-child,
+.tips-list li:last-child,
+.resources-list li:last-child {
+    border-bottom: none;
+}
+
+.resources-list a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.resources-list a:hover {
+    color: #764ba2;
+}
+
+/* =====================================================
+   Info Box
+   ===================================================== */
+
+.info-box {
+    background: #e8f4f8;
+    border-left: 4px solid #667eea;
+    padding: 20px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.info-box h4 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.info-box p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* =====================================================
+   Floating Panel
+   ===================================================== */
+
+.floating-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    max-width: 300px;
+    z-index: 1000;
+}
+
+.floating-panel h4 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+#status-content {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.btn-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+/* =====================================================
+   Responsive Design
+   ===================================================== */
+
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-sidebar {
+        order: 2;
+    }
+
+    .lesson-nav {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .lesson-header {
+        padding: 20px;
+    }
+
+    .lesson-header h1 {
+        font-size: 1.8em;
+    }
+
+    .subtitle {
+        font-size: 0.95em;
+    }
+
+    .lesson-section {
+        padding: 20px;
+    }
+
+    .lesson-section h2 {
+        font-size: 1.4em;
+    }
+
+    .demo-controls {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .floating-panel {
+        bottom: 10px;
+        right: 10px;
+        max-width: 250px;
+    }
+}
+
+/* =====================================================
+   Animation Classes
+   ===================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.fadeIn {
+    animation: fadeIn 0.3s ease;
+}
+
+.pulse {
+    animation: pulse 1s ease infinite;
+}
+
+/* =====================================================
+   Scrollbar Styling
+   ===================================================== */
+
+.output-console::-webkit-scrollbar {
+    width: 6px;
+}
+
+.output-console::-webkit-scrollbar-track {
+    background: #2d2d2d;
+    border-radius: 3px;
+}
+
+.output-console::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+}
+
+.output-console::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* =====================================================
+   Utility Classes
+   ===================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.mt {
+    margin-top: 20px;
+}
+
+.mb {
+    margin-bottom: 20px;
+}

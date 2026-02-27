@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 12: Working with Arrays & Objects</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lesson 12: Working with Arrays & Objects</h1>
+            <p class="subtitle">Master data structures and manipulation techniques</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-section="array-methods">Array Methods</button>
+            <button class="nav-btn" data-section="object-operations">Object Operations</button>
+            <button class="nav-btn" data-section="destructuring">Destructuring</button>
+            <button class="nav-btn" data-section="spread-operator">Spread Operator</button>
+            <button class="nav-btn" data-section="complex-operations">Complex Operations</button>
+            <button class="nav-btn" data-section="real-data">Real Data Examples</button>
+        </nav>
+
+        <!-- ARRAY METHODS SECTION -->
+        <section id="array-methods" class="content-section active">
+            <h2>Array Methods</h2>
+
+            <div class="demo-block">
+                <h3>map() - Transform Elements</h3>
+                <button class="run-btn" onclick="runArrayMap()">Run Demo</button>
+                <div class="output" id="output-map"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>filter() - Select Matching Elements</h3>
+                <button class="run-btn" onclick="runArrayFilter()">Run Demo</button>
+                <div class="output" id="output-filter"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>reduce() - Accumulate Value</h3>
+                <button class="run-btn" onclick="runArrayReduce()">Run Demo</button>
+                <div class="output" id="output-reduce"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>find() - First Match</h3>
+                <button class="run-btn" onclick="runArrayFind()">Run Demo</button>
+                <div class="output" id="output-find"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>findIndex() - Index of First Match</h3>
+                <button class="run-btn" onclick="runArrayFindIndex()">Run Demo</button>
+                <div class="output" id="output-findindex"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>some() and every() - Condition Checkers</h3>
+                <button class="run-btn" onclick="runArraySomeEvery()">Run Demo</button>
+                <div class="output" id="output-someevery"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>includes() - Membership Check</h3>
+                <button class="run-btn" onclick="runArrayIncludes()">Run Demo</button>
+                <div class="output" id="output-includes"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>sort() - Custom Sorting</h3>
+                <button class="run-btn" onclick="runArraySort()">Run Demo</button>
+                <div class="output" id="output-sort"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>slice() vs splice() - Non-mutating vs Mutating</h3>
+                <button class="run-btn" onclick="runSliceVsSplice()">Run Demo</button>
+                <div class="output" id="output-slice-splice"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>concat() and Spread Operator with Arrays</h3>
+                <button class="run-btn" onclick="runConcatSpread()">Run Demo</button>
+                <div class="output" id="output-concat-spread"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>reverse() - Reversing Arrays</h3>
+                <button class="run-btn" onclick="runReverse()">Run Demo</button>
+                <div class="output" id="output-reverse"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>forEach() vs for...of Loops</h3>
+                <button class="run-btn" onclick="runForEachVsForOf()">Run Demo</button>
+                <div class="output" id="output-foreach-forof"></div>
+            </div>
+        </section>
+
+        <!-- OBJECT OPERATIONS SECTION -->
+        <section id="object-operations" class="content-section">
+            <h2>Object Operations</h2>
+
+            <div class="demo-block">
+                <h3>Object.keys() - Get All Keys</h3>
+                <button class="run-btn" onclick="runObjectKeys()">Run Demo</button>
+                <div class="output" id="output-keys"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Object.values() - Get All Values</h3>
+                <button class="run-btn" onclick="runObjectValues()">Run Demo</button>
+                <div class="output" id="output-values"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Object.entries() - Get Key-Value Pairs</h3>
+                <button class="run-btn" onclick="runObjectEntries()">Run Demo</button>
+                <div class="output" id="output-entries"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Object.assign() - Object Copying</h3>
+                <button class="run-btn" onclick="runObjectAssign()">Run Demo</button>
+                <div class="output" id="output-assign"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>for...in Loop - Object Iteration</h3>
+                <button class="run-btn" onclick="runForInLoop()">Run Demo</button>
+                <div class="output" id="output-forin"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Property Access and Modification</h3>
+                <button class="run-btn" onclick="runPropertyAccess()">Run Demo</button>
+                <div class="output" id="output-property"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Spread Operator with Objects</h3>
+                <button class="run-btn" onclick="runObjectSpread()">Run Demo</button>
+                <div class="output" id="output-object-spread"></div>
+            </div>
+        </section>
+
+        <!-- DESTRUCTURING SECTION -->
+        <section id="destructuring" class="content-section">
+            <h2>Destructuring</h2>
+
+            <div class="demo-block">
+                <h3>Array Destructuring</h3>
+                <button class="run-btn" onclick="runArrayDestructuring()">Run Demo</button>
+                <div class="output" id="output-array-destruct"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Object Destructuring</h3>
+                <button class="run-btn" onclick="runObjectDestructuring()">Run Demo</button>
+                <div class="output" id="output-object-destruct"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Nested Destructuring</h3>
+                <button class="run-btn" onclick="runNestedDestructuring()">Run Demo</button>
+                <div class="output" id="output-nested-destruct"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Default Values in Destructuring</h3>
+                <button class="run-btn" onclick="runDefaultValues()">Run Demo</button>
+                <div class="output" id="output-defaults"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Skipping Elements in Destructuring</h3>
+                <button class="run-btn" onclick="runSkippingElements()">Run Demo</button>
+                <div class="output" id="output-skipping"></div>
+            </div>
+        </section>
+
+        <!-- SPREAD OPERATOR SECTION -->
+        <section id="spread-operator" class="content-section">
+            <h2>Spread Operator</h2>
+
+            <div class="demo-block">
+                <h3>Spread with Arrays</h3>
+                <button class="run-btn" onclick="runSpreadArrays()">Run Demo</button>
+                <div class="output" id="output-spread-arrays"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Spread with Objects</h3>
+                <button class="run-btn" onclick="runSpreadObjects()">Run Demo</button>
+                <div class="output" id="output-spread-objects"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Spread in Function Arguments</h3>
+                <button class="run-btn" onclick="runSpreadFunctionArgs()">Run Demo</button>
+                <div class="output" id="output-spread-args"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Immutability Patterns</h3>
+                <button class="run-btn" onclick="runImmutabilityPatterns()">Run Demo</button>
+                <div class="output" id="output-immutability"></div>
+            </div>
+        </section>
+
+        <!-- COMPLEX OPERATIONS SECTION -->
+        <section id="complex-operations" class="content-section">
+            <h2>Complex Operations</h2>
+
+            <div class="demo-block">
+                <h3>Method Chaining: filter().map().reduce()</h3>
+                <button class="run-btn" onclick="runMethodChaining()">Run Demo</button>
+                <div class="output" id="output-chaining"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Find and Transform</h3>
+                <button class="run-btn" onclick="runFindAndTransform()">Run Demo</button>
+                <div class="output" id="output-find-transform"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Group By Patterns</h3>
+                <button class="run-btn" onclick="runGroupByPatterns()">Run Demo</button>
+                <div class="output" id="output-groupby"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Flattening and Nested Operations</h3>
+                <button class="run-btn" onclick="runFlatteningOperations()">Run Demo</button>
+                <div class="output" id="output-flattening"></div>
+            </div>
+        </section>
+
+        <!-- REAL DATA EXAMPLES SECTION -->
+        <section id="real-data" class="content-section">
+            <h2>Real Data Examples</h2>
+
+            <div class="demo-block">
+                <h3>Users Database - Multiple Operations</h3>
+                <button class="run-btn" onclick="runUsersDatabase()">Run Demo</button>
+                <div class="output" id="output-users"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>E-commerce Products - Filter and Price Calculations</h3>
+                <button class="run-btn" onclick="runEcommerceProducts()">Run Demo</button>
+                <div class="output" id="output-products"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Blog Posts - Complex Aggregations</h3>
+                <button class="run-btn" onclick="runBlogPosts()">Run Demo</button>
+                <div class="output" id="output-posts"></div>
+            </div>
+
+            <div class="demo-block">
+                <h3>Data Pipeline - Chained Transformations</h3>
+                <button class="run-btn" onclick="runDataPipeline()">Run Demo</button>
+                <div class="output" id="output-pipeline"></div>
+            </div>
+        </section>
+
+        <!-- CONSOLE OUTPUT SECTION -->
+        <section class="console-section">
+            <h2>Console Output</h2>
+            <button onclick="clearConsole()" class="clear-btn">Clear Console</button>
+            <div class="console" id="console-output"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

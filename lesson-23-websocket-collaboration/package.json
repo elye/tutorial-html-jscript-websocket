@@ -1,0 +1,23 @@
+{
+  "name": "lesson-23-collaborative-whiteboard",
+  "version": "1.0.0",
+  "description": "Real-time collaborative drawing with WebSockets",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "websockets",
+    "collaborative",
+    "whiteboard",
+    "drawing",
+    "real-time"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.14.0",
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 9: Event Handling & User Interaction</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1>Event Handling & User Interaction</h1>
+            <p class="subtitle">Master JavaScript Events with Delegation and Best Practices</p>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar-nav">
+            <h3>Lesson Sections</h3>
+            <ul class="nav-list">
+                <li><a href="#counter-demo" class="nav-link">Counter Demo</a></li>
+                <li><a href="#todo-app" class="nav-link">Todo App</a></li>
+                <li><a href="#form-validator" class="nav-link">Form Validator</a></li>
+                <li><a href="#event-logger" class="nav-link">Event Logger</a></li>
+                <li><a href="#event-delegation-demo" class="nav-link">Event Delegation</a></li>
+                <li><a href="#event-info" class="nav-link">Event Properties</a></li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Section 1: Counter Demo -->
+            <section id="counter-demo" class="lesson-section">
+                <h2>1. Simple Counter Demo</h2>
+                <p class="section-description">
+                    Demonstrates basic click event handling with addEventListener(), event object usage,
+                    and updating DOM elements.
+                </p>
+
+                <div class="demo-card">
+                    <div class="counter-display">
+                        <h3>Counter Value</h3>
+                        <div class="counter-value" id="counterValue">0</div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="incrementBtn" class="btn btn-primary">Increment</button>
+                        <button id="decrementBtn" class="btn btn-secondary">Decrement</button>
+                        <button id="resetBtn" class="btn btn-warning">Reset</button>
+                    </div>
+
+                    <div class="info-box">
+                        <p id="counterInfo" class="info-text">Click a button to start</p>
+                        <button id="removeCounterListener" class="btn btn-small">Remove Last Listener</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Todo App with Event Delegation -->
+            <section id="todo-app" class="lesson-section">
+                <h2>2. Todo List App (Event Delegation)</h2>
+                <p class="section-description">
+                    Advanced example using event delegation. A single parent listener handles all
+                    child element events using event.target checking. This pattern works with dynamically
+                    added and removed elements.
+                </p>
+
+                <div class="demo-card">
+                    <div class="todo-input-group">
+                        <input
+                            type="text"
+                            id="todoInput"
+                            class="input-field"
+                            placeholder="Enter a new todo..."
+                            aria-label="Todo input"
+                        >
+                        <button id="addTodoBtn" class="btn btn-primary">Add Todo</button>
+                    </div>
+
+                    <div class="todo-filters">
+                        <button id="filterAll" class="btn btn-filter active" data-filter="all">All</button>
+                        <button id="filterActive" class="btn btn-filter" data-filter="active">Active</button>
+                        <button id="filterCompleted" class="btn btn-filter" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div class="todo-stats">
+                        <span class="stat">Total: <strong id="totalCount">0</strong></span>
+                        <span class="stat">Active: <strong id="activeCount">0</strong></span>
+                        <span class="stat">Completed: <strong id="completedCount">0</strong></span>
+                    </div>
+
+                    <ul id="todoList" class="todo-list" role="list">
+                        <!-- Todos will be dynamically added here -->
+                    </ul>
+
+                    <div class="todo-actions">
+                        <button id="clearCompletedBtn" class="btn btn-danger">Clear Completed</button>
+                        <button id="removeAllTodosBtn" class="btn btn-danger">Remove All</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Form Validator -->
+            <section id="form-validator" class="lesson-section">
+                <h2>3. Form Validator with Events</h2>
+                <p class="section-description">
+                    Demonstrates input, change, blur, focus, and submit events. Shows real-time
+                    validation feedback and event.preventDefault() for form submission.
+                </p>
+
+                <div class="demo-card">
+                    <form id="validationForm" class="form-group" novalidate>
+                        <div class="form-field">
+                            <label for="username">Username (3-20 chars)</label>
+                            <input
+                                type="text"
+                                id="username"
+                                class="form-input"
+                                placeholder="Enter username"
+                                minlength="3"
+                                maxlength="20"
+                            >
+                            <span class="error-message" id="usernameError"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                class="form-input"
+                                placeholder="Enter email"
+                            >
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="password">Password (8+ chars, mix of upper, lower, number)</label>
+                            <input
+                                type="password"
+                                id="password"
+                                class="form-input"
+                                placeholder="Enter password"
+                            >
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                class="form-input"
+                                placeholder="Confirm password"
+                            >
+                            <span class="error-message" id="confirmPasswordError"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="age">Age</label>
+                            <input
+                                type="number"
+                                id="age"
+                                class="form-input"
+                                placeholder="Enter age"
+                                min="18"
+                                max="120"
+                            >
+                            <span class="error-message" id="ageError"></span>
+                        </div>
+
+                        <div class="form-field checkbox-group">
+                            <label>
+                                <input type="checkbox" id="agreeTerms" name="terms">
+                                I agree to the terms and conditions
+                            </label>
+                            <span class="error-message" id="termsError"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">Submit Form</button>
+                            <button type="reset" class="btn btn-secondary" id="formResetBtn">Reset</button>
+                        </div>
+
+                        <div class="form-status" id="formStatus"></div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Section 4: Event Logging -->
+            <section id="event-logger" class="lesson-section">
+                <h2>4. Event Logging & Monitoring</h2>
+                <p class="section-description">
+                    Real-time event logging demonstrating event.type, event.target, keyboard events
+                    (keydown, keyup, keypress), and mouse events (mouseover, mouseout).
+                </p>
+
+                <div class="demo-card">
+                    <div class="logger-controls">
+                        <button id="startLogging" class="btn btn-primary">Start Logging</button>
+                        <button id="stopLogging" class="btn btn-secondary">Stop Logging</button>
+                        <button id="clearLog" class="btn btn-warning">Clear Log</button>
+                    </div>
+
+                    <div class="logger-area">
+                        <input
+                            type="text"
+                            id="loggerInput"
+                            class="input-field"
+                            placeholder="Type here to log events..."
+                        >
+
+                        <div class="monitor-box">
+                            <p>Hover over and interact with this box:</p>
+                            <div id="interactiveBox" class="interactive-box">
+                                <p>Mouse over me!</p>
+                                <p>Click me!</p>
+                                <p>Double-click me!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-log">
+                        <h4>Event Log:</h4>
+                        <div id="eventLog" class="log-output">
+                            <p class="log-entry">Waiting for events...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Event Delegation Demo -->
+            <section id="event-delegation-demo" class="lesson-section">
+                <h2>5. Event Delegation Pattern</h2>
+                <p class="section-description">
+                    Comprehensive demonstration of event delegation. Instead of attaching listeners to
+                    each item, we attach one listener to the parent and use event.target to identify
+                    which child was clicked. This is efficient for dynamic content!
+                </p>
+
+                <div class="demo-card">
+                    <div class="delegation-controls">
+                        <button id="addItemBtn" class="btn btn-primary">Add Item</button>
+                        <button id="removeLastItemBtn" class="btn btn-secondary">Remove Last Item</button>
+                        <p class="info-text">
+                            (Double-click items to edit, click delete to remove)
+                        </p>
+                    </div>
+
+                    <div id="delegationContainer" class="delegation-list">
+                        <div class="delegation-item" data-id="1">
+                            <span class="item-text">Sample Item 1</span>
+                            <button class="btn-delete" title="Delete this item">Delete</button>
+                            <button class="btn-edit" title="Edit this item">Edit</button>
+                        </div>
+                        <div class="delegation-item" data-id="2">
+                            <span class="item-text">Sample Item 2</span>
+                            <button class="btn-delete" title="Delete this item">Delete</button>
+                            <button class="btn-edit" title="Edit this item">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="delegation-info">
+                        <p>Items created: <strong id="itemCount">2</strong></p>
+                        <p>Last action: <strong id="lastAction">None yet</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Event Information -->
+            <section id="event-info" class="lesson-section">
+                <h2>6. Event Object Properties</h2>
+                <p class="section-description">
+                    Detailed view of event object properties and methods. Interact with the elements
+                    below and view the event properties that are logged.
+                </p>
+
+                <div class="demo-card">
+                    <div class="event-info-area">
+                        <div class="info-section">
+                            <h4>Click Events</h4>
+                            <button id="eventTestBtn" class="btn btn-primary">Click Me</button>
+                            <div class="event-details" id="clickDetails">
+                                <p>Click the button to see event properties</p>
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <h4>Keyboard Events</h4>
+                            <input
+                                type="text"
+                                id="keyboardInput"
+                                class="input-field"
+                                placeholder="Type here..."
+                            >
+                            <div class="event-details" id="keyDetails">
+                                <p>Type to see keyboard event properties</p>
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <h4>Mouse Events</h4>
+                            <div id="mouseArea" class="mouse-area">
+                                <p>Move mouse here and click</p>
+                            </div>
+                            <div class="event-details" id="mouseDetails">
+                                <p>Move/click mouse to see properties</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stoppage/Propagation Demo -->
+            <section class="lesson-section">
+                <h2>7. Event Stoppage & Propagation</h2>
+                <p class="section-description">
+                    Demonstrates event.preventDefault() and event.stopPropagation().
+                    preventDefault() stops default behavior, stopPropagation() stops event bubbling.
+                </p>
+
+                <div class="demo-card">
+                    <div class="propagation-demo">
+                        <form id="propagationForm" class="form-container">
+                            <h4>Form with Default Behavior</h4>
+                            <input
+                                type="text"
+                                id="formInput"
+                                class="input-field"
+                                placeholder="Type something..."
+                            >
+                            <label>
+                                <input type="checkbox" id="preventDefault"> Prevent form submission
+                            </label>
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </form>
+
+                        <div class="event-bubbling">
+                            <h4>Event Bubbling Example</h4>
+                            <div id="outer" class="bubble-level" style="background: #e8f4f8;">
+                                Outer Div
+                                <div id="middle" class="bubble-level" style="background: #b3e5fc;">
+                                    Middle Div
+                                    <div id="inner" class="bubble-level" style="background: #81d4fa;">
+                                        Inner Div
+                                    </div>
+                                </div>
+                            </div>
+                            <label>
+                                <input type="checkbox" id="stopPropagationCheck"> Stop Propagation on Inner Div
+                            </label>
+                            <div id="bubbleLog" class="event-log" style="margin-top: 20px;">
+                                <p class="log-entry">Click nested divs to see bubbling...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Multiple Listeners Demo -->
+            <section class="lesson-section">
+                <h2>8. Multiple Listeners & Removal</h2>
+                <p class="section-description">
+                    Demonstrates adding multiple listeners to the same element and removing them
+                    with removeEventListener(). Key: you need the exact function reference to remove.
+                </p>
+
+                <div class="demo-card">
+                    <div class="listeners-demo">
+                        <button id="multiListenerBtn" class="btn btn-primary">Test Button</button>
+
+                        <div class="listeners-controls">
+                            <button id="addListener1" class="btn btn-small">Add Listener 1</button>
+                            <button id="addListener2" class="btn btn-small">Add Listener 2</button>
+                            <button id="addListener3" class="btn btn-small">Add Listener 3</button>
+                            <button id="removeListener1" class="btn btn-small">Remove Listener 1</button>
+                            <button id="removeListener2" class="btn btn-small">Remove Listener 2</button>
+                            <button id="removeListener3" class="btn btn-small">Remove Listener 3</button>
+                            <button id="removeAllListeners" class="btn btn-small">Remove All</button>
+                        </div>
+
+                        <div class="listeners-log event-log">
+                            <h4>Listener Activity Log:</h4>
+                            <div id="listenersOutput">
+                                <p class="log-entry">Listeners: 0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Common Event Patterns -->
+            <section class="lesson-section">
+                <h2>9. Common Event Patterns</h2>
+                <p class="section-description">
+                    Practical patterns often used in real applications: debouncing, throttling,
+                    event delegation with filtering, and conditional event handling.
+                </p>
+
+                <div class="demo-card">
+                    <div class="patterns-demo">
+                        <div class="pattern-section">
+                            <h4>Auto-save on Input (Debounced)</h4>
+                            <textarea
+                                id="autoSaveArea"
+                                class="input-field"
+                                placeholder="Type here - auto-saves after 1 second of inactivity..."
+                                rows="5"
+                            ></textarea>
+                            <p class="status-text" id="autoSaveStatus">Not saved</p>
+                        </div>
+
+                        <div class="pattern-section">
+                            <h4>Search Filter (Real-time)</h4>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                class="input-field"
+                                placeholder="Search items..."
+                            >
+                            <ul id="filterList" class="filter-list">
+                                <li class="filter-item" data-text="apple">Apple</li>
+                                <li class="filter-item" data-text="apricot">Apricot</li>
+                                <li class="filter-item" data-text="banana">Banana</li>
+                                <li class="filter-item" data-text="blueberry">Blueberry</li>
+                                <li class="filter-item" data-text="cherry">Cherry</li>
+                                <li class="filter-item" data-text="date">Date</li>
+                                <li class="filter-item" data-text="dragonfruit">Dragon Fruit</li>
+                            </ul>
+                        </div>
+
+                        <div class="pattern-section">
+                            <h4>Conditional Events</h4>
+                            <label>
+                                <input type="checkbox" id="enableUpdates"> Enable Real-time Updates
+                            </label>
+                            <div id="updateArea" class="update-area" style="opacity: 0.5;">
+                                Updates disabled - check box to enable
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JavaScript Event Handling Lesson. Open console to see event logs.</p>
+            <p class="footer-tip">💡 Tip: Open your browser's Developer Tools (F12) to see console output!</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

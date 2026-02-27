@@ -1,0 +1,13 @@
+Node.js File System Operations Demo
+====================================
+
+Created on: 2/26/2026, 8:46:40 PM
+Node version: v24.3.0
+
+
+--- Calculation Results ---
+10 + 5 = 15
+10 - 5 = 5
+10 * 5 = 50
+10 / 5 = 2
+10 ^ 2 = 100

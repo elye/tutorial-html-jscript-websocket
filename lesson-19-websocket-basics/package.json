@@ -1,0 +1,22 @@
+{
+  "name": "websocket-fundamentals",
+  "version": "1.0.0",
+  "description": "A beginner-friendly introduction to WebSocket real-time communication",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "websocket",
+    "real-time",
+    "communication",
+    "tutorial"
+  ],
+  "author": "WebSocket Learning Module",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2"
+  }
+}

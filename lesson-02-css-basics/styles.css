@@ -1,0 +1,773 @@
+/*
+ * CSS STYLESHEET FOR LESSON 2: CSS Styling Fundamentals
+ *
+ * This stylesheet demonstrates:
+ * - Element selectors
+ * - Class selectors
+ * - ID selectors
+ * - CSS properties: color, background-color, font-*, margins, padding, borders
+ * - Box model
+ * - Pseudo-classes: :hover, :focus, :visited
+ * - Good CSS organization and commenting
+ */
+
+/* ============================================
+   GENERAL / BASE STYLES
+   ============================================ */
+
+/*
+ * Universal selector - applies to ALL elements
+ * We use it here to reset default margins/padding
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*
+ * Body element styling
+ * This applies to the entire page
+ */
+body {
+    /* Font family - falls back if first isn't available */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Text color (foreground) */
+    color: #333;
+
+    /* Background color (behind text) */
+    background-color: #f9f9f9;
+
+    /* Space inside the body */
+    padding: 0;
+
+    /* Line height for readability */
+    line-height: 1.6;
+}
+
+/* ============================================
+   HEADER STYLES
+   ============================================ */
+
+/*
+ * Header element styling
+ * Note: This is the semantic <header> element
+ */
+.page-header {
+    /* Background color */
+    background-color: #2c3e50;
+
+    /* Text color (white on dark background) */
+    color: white;
+
+    /* Interior spacing (p = padding on all sides) */
+    padding: 40px 20px;
+
+    /* Spacing below (m = margin) */
+    margin-bottom: 20px;
+
+    /* Center the text */
+    text-align: center;
+}
+
+/*
+ * H1 in header - the main title
+ */
+.page-header h1 {
+    /* Font size */
+    font-size: 2.5em;
+
+    /* Space below the h1 */
+    margin-bottom: 10px;
+}
+
+/*
+ * Subtitle paragraph in header
+ * Note: Using .class selector here
+ */
+.subtitle {
+    /* Slightly lighter color */
+    color: #ecf0f1;
+
+    /* Slightly smaller text */
+    font-size: 1.1em;
+}
+
+/* ============================================
+   NAVIGATION STYLES
+   ============================================ */
+
+/*
+ * Navigation element
+ */
+.main-nav {
+    /* Background color for contrast */
+    background-color: #34495e;
+
+    /* Padding inside */
+    padding: 15px;
+
+    /* Margin below */
+    margin-bottom: 30px;
+}
+
+/*
+ * Navigation unordered list
+ * ul is the element selector
+ */
+.main-nav ul {
+    /* Remove default list bullets */
+    list-style: none;
+
+    /* Flexbox layout (introduces horizontal layout) */
+    display: flex;
+
+    /* Space between items */
+    justify-content: center;
+
+    /* Space around items */
+    gap: 20px;
+}
+
+/*
+ * Navigation list items
+ */
+.main-nav li {
+    /* Can add styling to list items */
+}
+
+/*
+ * Navigation links
+ */
+.main-nav a {
+    /* Text color for links */
+    color: white;
+
+    /* Remove underline */
+    text-decoration: none;
+
+    /* Font styling */
+    font-weight: bold;
+
+    /* Padding inside the link */
+    padding: 8px 16px;
+
+    /* Display as block to make full area clickable */
+    display: block;
+
+    /* Rounded corners */
+    border-radius: 4px;
+
+    /* Smooth transition */
+    transition: all 0.3s ease;
+}
+
+/*
+ * Link hover pseudo-class
+ * This applies when you hover your mouse over a link
+ */
+.main-nav a:hover {
+    /* Change background on hover */
+    background-color: #e74c3c;
+
+    /* Transform scale (make slightly bigger) */
+    transform: scale(1.05);
+}
+
+/* ============================================
+   MAIN CONTENT STYLES
+   ============================================ */
+
+/*
+ * Main element - primary content
+ */
+main {
+    /* Max width for readability */
+    max-width: 900px;
+
+    /* Margin auto centers the content */
+    margin: 0 auto 30px auto;
+
+    /* Padding inside main */
+    padding: 0 20px;
+}
+
+/*
+ * Article elements
+ */
+article {
+    /* Margin below each article */
+    margin-bottom: 40px;
+
+    /* Padding inside */
+    padding: 20px;
+
+    /* Background color */
+    background-color: white;
+
+    /* Border around the article */
+    border: 1px solid #ddd;
+
+    /* Rounded corners */
+    border-radius: 8px;
+}
+
+/*
+ * Headings in articles
+ * Using h2, h3, h4 grouped together with comma separator
+ */
+article h2,
+article h3,
+article h4 {
+    /* Blue color for all headings */
+    color: #2c3e50;
+
+    /* Space above */
+    margin-top: 20px;
+
+    /* Space below */
+    margin-bottom: 15px;
+}
+
+/*
+ * Paragraph text
+ */
+p {
+    /* Space below paragraphs */
+    margin-bottom: 15px;
+
+    /* Line height for readability */
+    line-height: 1.7;
+}
+
+/*
+ * Class selector for explanation paragraphs
+ */
+.explanation {
+    /* Lighter text color */
+    color: #666;
+
+    /* Italic font style */
+    font-style: italic;
+
+    /* Slightly smaller text */
+    font-size: 0.95em;
+
+    /* Left border to distinguish */
+    border-left: 4px solid #3498db;
+
+    /* Padding inside to offset from border */
+    padding-left: 15px;
+
+    /* Margin to separate from other text */
+    margin: 15px 0;
+}
+
+/* ============================================
+   BOX MODEL DEMONSTRATION STYLES
+   ============================================ */
+
+/*
+ * Base styles for demonstration boxes
+ */
+.box {
+    /* Padding (inside space) */
+    padding: 15px;
+
+    /* Border (the edge) */
+    border: 2px solid #333;
+
+    /* Margin (outside space) */
+    margin: 15px 0;
+
+    /* Text color */
+    color: #333;
+
+    /* Font weight */
+    font-weight: bold;
+}
+
+/*
+ * Specific styling for margin demo
+ */
+.margin-demo {
+    /* 20px margin on all sides */
+    margin: 20px;
+
+    /* Background to see the box clearly */
+    background-color: #fff3cd;
+
+    /* Border color */
+    border-color: #ff9800;
+}
+
+/*
+ * Specific styling for border demo
+ */
+.border-demo {
+    /* 3px border */
+    border-width: 3px;
+
+    /* Dashed border style */
+    border-style: solid;
+
+    /* Red border color */
+    border-color: #e74c3c;
+
+    /* Background so we see it */
+    background-color: #f8bbd0;
+}
+
+/*
+ * Specific styling for padding demo
+ */
+.padding-demo {
+    /* 20px padding inside */
+    padding: 20px;
+
+    /* Background */
+    background-color: #c8e6c9;
+
+    /* You can see the difference between padding and margin */
+}
+
+/*
+ * Width and height demo
+ */
+.width-demo {
+    /* Fixed width */
+    width: 200px;
+
+    /* Fixed height */
+    height: 100px;
+
+    /* Background */
+    background-color: #bbdefb;
+
+    /* Center the text inside */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   COLOR AND FONT DEMONSTRATIONS
+   ============================================ */
+
+/*
+ * Text color classes
+ */
+.text-navy {
+    /* Named color */
+    color: navy;
+}
+
+.text-golden {
+    /* Hexadecimal color */
+    color: #DAA520;
+}
+
+.text-rgb {
+    /* RGB color format */
+    color: rgb(255, 100, 100);
+}
+
+/*
+ * Background color examples
+ */
+.bg-light {
+    /* Light gray background */
+    background-color: #f0f0f0;
+
+    /* Add some padding to see the background */
+    padding: 15px;
+
+    /* Margin to separate */
+    margin: 10px 0;
+}
+
+.bg-gradient {
+    /* Subtle background color */
+    background-color: #e8f5e9;
+
+    /* Padding to show background */
+    padding: 15px;
+
+    /* Margin to separate */
+    margin: 10px 0;
+}
+
+/*
+ * Font family examples using class selectors
+ */
+.serif {
+    /* Serif font (has little decorative lines) */
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.sans-serif {
+    /* Sans-serif font (clean, modern) */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.monospace {
+    /* Monospace font (each character same width, good for code) */
+    font-family: 'Courier New', monospace;
+}
+
+/*
+ * Font styling classes
+ */
+.font-weight-bold {
+    /* Bold text (heavier weight) */
+    font-weight: bold;
+}
+
+.font-style-italic {
+    /* Italic text (slanted) */
+    font-style: italic;
+}
+
+.font-size-large {
+    /* Larger text (24px) */
+    font-size: 24px;
+}
+
+.font-size-small {
+    /* Smaller text (12px) */
+    font-size: 12px;
+}
+
+/*
+ * Text alignment classes
+ */
+.text-left {
+    /* Left aligned (default for LTR languages) */
+    text-align: left;
+}
+
+.text-center {
+    /* Center aligned */
+    text-align: center;
+}
+
+.text-right {
+    /* Right aligned */
+    text-align: right;
+}
+
+/* ============================================
+   PSEUDO-CLASS DEMONSTRATIONS
+   ============================================ */
+
+/*
+ * Styled button
+ */
+.styled-button {
+    /* Padding inside button */
+    padding: 12px 24px;
+
+    /* Font size */
+    font-size: 16px;
+
+    /* Color of text */
+    color: white;
+
+    /* Background color */
+    background-color: #3498db;
+
+    /* Border styling */
+    border: none;
+
+    /* Rounded corners */
+    border-radius: 4px;
+
+    /* Cursor changes to pointer on hover */
+    cursor: pointer;
+
+    /* Smooth transition for hover effects */
+    transition: all 0.3s ease;
+
+    /* Font weight */
+    font-weight: bold;
+}
+
+/*
+ * Hover pseudo-class for button
+ * This applies when you hover your mouse over the button
+ */
+.styled-button:hover {
+    /* Darker background on hover */
+    background-color: #2980b9;
+
+    /* Scale up slightly */
+    transform: scale(1.05);
+}
+
+/*
+ * Active pseudo-class for button
+ * This applies when the button is being clicked
+ */
+.styled-button:active {
+    /* Even darker when clicked */
+    background-color: #1f618d;
+
+    /* Scale down slightly */
+    transform: scale(0.98);
+}
+
+/*
+ * Links styling
+ */
+.demo-link {
+    /* Blue color for links */
+    color: #3498db;
+
+    /* Underline by default */
+    text-decoration: underline;
+
+    /* Smooth transition */
+    transition: all 0.3s ease;
+}
+
+/*
+ * Unvisited link (uses :link pseudo-class)
+ */
+.demo-link:link {
+    /* Link color */
+    color: #3498db;
+}
+
+/*
+ * Visited link (uses :visited pseudo-class)
+ */
+.demo-link:visited {
+    /* Purple color for visited links */
+    color: #9b59b6;
+}
+
+/*
+ * Link hover state
+ */
+.demo-link:hover {
+    /* Underline appears on hover */
+    text-decoration: none;
+
+    /* Color changes */
+    color: #e74c3c;
+}
+
+/*
+ * Input focus pseudo-class
+ */
+input {
+    /* Base styles for all inputs */
+    padding: 10px;
+
+    /* Box sizing */
+    font-size: 16px;
+
+    /* Border styling */
+    border: 2px solid #ddd;
+
+    /* Rounded corners */
+    border-radius: 4px;
+
+    /* Smooth transition for focus */
+    transition: all 0.3s ease;
+}
+
+/*
+ * Input focus state (when you click in the input)
+ */
+input:focus {
+    /* Blue outline when focused */
+    border-color: #3498db;
+
+    /* Shadow for depth */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+
+    /* Don't show default outline */
+    outline: none;
+
+    /* Optional: change background slightly */
+    background-color: #f0f8ff;
+}
+
+/*
+ * Text input specific styling
+ */
+input[type="text"] {
+    /* Blue border for text inputs */
+    border-color: #3498db;
+}
+
+/*
+ * Email input specific styling
+ */
+input[type="email"] {
+    /* Green border for email */
+    border-color: #27ae60;
+}
+
+/*
+ * Submit button styling
+ */
+input[type="submit"] {
+    /* Green background for submit */
+    background-color: #27ae60;
+
+    /* White text */
+    color: white;
+
+    /* Border styling */
+    border: none;
+
+    /* Cursor changes to pointer */
+    cursor: pointer;
+
+    /* Remove default styling */
+    padding: 10px 20px;
+
+    /* Smooth transition */
+    transition: all 0.3s ease;
+}
+
+/*
+ * Submit button hover state
+ */
+input[type="submit"]:hover {
+    /* Darker green on hover */
+    background-color: #229954;
+
+    /* Scale up */
+    transform: scale(1.05);
+}
+
+/*
+ * Styled list
+ */
+.styled-list {
+    /* Remove default bullets */
+    list-style: none;
+
+    /* Padding inside the list */
+    padding: 20px;
+
+    /* Background */
+    background-color: #f5f5f5;
+
+    /* Rounded corners */
+    border-radius: 4px;
+}
+
+/*
+ * List items in styled list
+ */
+.styled-list li {
+    /* Padding inside each item */
+    padding: 10px 0 10px 30px;
+
+    /* Position for relative positioning of pseudo-element */
+    position: relative;
+
+    /* Border bottom for separation */
+    border-bottom: 1px soli #ddd;
+}
+
+/*
+ * Last list item - no border below
+ */
+.styled-list li:last-child {
+    /* Remove border from last item */
+    border-bottom: none;
+}
+
+/* ============================================
+   SIDEBAR STYLES
+   ============================================ */
+
+/*
+ * Aside element (sidebar)
+ */
+.sidebar {
+    /* Max width */
+    max-width: 900px;
+
+    /* Margin auto to center */
+    margin: 30px auto;
+
+    /* Padding inside */
+    padding: 20px;
+
+    /* Background color */
+    background-color: #ecf0f1;
+
+    /* Border styling */
+    border-left: 5px solid #3498db;
+
+    /* Rounded corners */
+    border-radius: 4px;
+}
+
+/* ============================================
+   FOOTER STYLES
+   ============================================ */
+
+/*
+ * Footer element
+ */
+footer {
+    /* Background color */
+    background-color: #2c3e50;
+
+    /* Text color */
+    color: white;
+
+    /* Padding inside */
+    padding: 20px;
+
+    /* Margin above */
+    margin-top: 50px;
+
+    /* Text alignment */
+    text-align: center;
+}
+
+/*
+ * Footer paragraphs
+ */
+footer p {
+    /* No margin for footer text */
+    margin: 5px 0;
+
+    /* Font size */
+    font-size: 0.95em;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN (Introduction)
+   ============================================ */
+
+/*
+ * Media query - styles that only apply on screens smaller than 768px
+ * We'll learn more about this in Lesson 3
+ */
+@media (max-width: 768px) {
+    /* On mobile, navigation should be vertical */
+    .main-nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    /* Reduce font size on mobile */
+    .page-header h1 {
+        font-size: 1.8em;
+    }
+
+    /* Reduce padding on mobile */
+    body {
+        padding: 10px;
+    }
+}

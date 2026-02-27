@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Metrics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header with title and connection status -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1 class="dashboard-title">Real-Time Metrics Dashboard</h1>
+                <p class="dashboard-subtitle">Live system monitoring with WebSockets</p>
+            </div>
+            <div class="header-right">
+                <!-- Connection status indicator -->
+                <div class="connection-status-container">
+                    <div class="connection-indicator" id="connectionIndicator"></div>
+                    <span class="connection-text" id="connectionText">Connecting...</span>
+                </div>
+                <!-- Last update info -->
+                <div class="last-update-info">
+                    <span>Last update: <span id="lastUpdateTime">--:--:--</span></span>
+                </div>
+                <!-- Reset button -->
+                <button id="resetButton" class="reset-button" title="Reset all metrics data">Reset Data</button>
+            </div>
+        </header>
+
+        <!-- Main metrics grid -->
+        <div class="metrics-grid">
+            <!-- CPU Usage Card -->
+            <div class="metric-card" data-metric="cpu">
+                <div class="metric-header">
+                    <h3 class="metric-name">CPU Usage</h3>
+                    <div class="metric-icon cpu-icon">⚙️</div>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value-display">
+                        <span class="metric-current-value" id="cpuValue">--</span>
+                        <span class="metric-unit">%</span>
+                    </div>
+                    <div class="metric-gauge">
+                        <div class="gauge-background">
+                            <div class="gauge-fill" id="cpuGauge" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="metric-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Min</span>
+                            <span class="stat-value" id="cpuMin">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Max</span>
+                            <span class="stat-value" id="cpuMax">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory Usage Card -->
+            <div class="metric-card" data-metric="memory">
+                <div class="metric-header">
+                    <h3 class="metric-name">Memory Usage</h3>
+                    <div class="metric-icon memory-icon">💾</div>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value-display">
+                        <span class="metric-current-value" id="memoryValue">--</span>
+                        <span class="metric-unit">%</span>
+                    </div>
+                    <div class="metric-gauge">
+                        <div class="gauge-background">
+                            <div class="gauge-fill" id="memoryGauge" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="metric-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Min</span>
+                            <span class="stat-value" id="memoryMin">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Max</span>
+                            <span class="stat-value" id="memoryMax">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Online Card -->
+            <div class="metric-card" data-metric="usersOnline">
+                <div class="metric-header">
+                    <h3 class="metric-name">Users Online</h3>
+                    <div class="metric-icon users-icon">👥</div>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value-display">
+                        <span class="metric-current-value" id="usersOnlineValue">--</span>
+                        <span class="metric-unit">users</span>
+                    </div>
+                    <div class="metric-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Min</span>
+                            <span class="stat-value" id="usersOnlineMin">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Max</span>
+                            <span class="stat-value" id="usersOnlineMax">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requests Per Second Card -->
+            <div class="metric-card" data-metric="requestsPerSec">
+                <div class="metric-header">
+                    <h3 class="metric-name">Requests/Sec</h3>
+                    <div class="metric-icon requests-icon">📊</div>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value-display">
+                        <span class="metric-current-value" id="requestsPerSecValue">--</span>
+                        <span class="metric-unit">req/s</span>
+                    </div>
+                    <div class="metric-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Min</span>
+                            <span class="stat-value" id="requestsPerSecMin">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Max</span>
+                            <span class="stat-value" id="requestsPerSecMax">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temperature Card -->
+            <div class="metric-card" data-metric="temperature">
+                <div class="metric-header">
+                    <h3 class="metric-name">Temperature</h3>
+                    <div class="metric-icon temperature-icon">🌡️</div>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value-display">
+                        <span class="metric-current-value" id="temperatureValue">--</span>
+                        <span class="metric-unit">°F</span>
+                    </div>
+                    <div class="metric-gauge">
+                        <div class="gauge-background">
+                            <div class="gauge-fill temperature-gauge" id="temperatureGauge" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="metric-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Min</span>
+                            <span class="stat-value" id="temperatureMin">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Max</span>
+                            <span class="stat-value" id="temperatureMax">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disk Usage Card -->
+            <div class="metric-card" data-metric="diskUsage">
+                <div class="metric-header">
+                    <h3 class="metric-name">Disk Usage</h3>
+                    <div class="metric-icon disk-icon">💿</div>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value-display">
+                        <span class="metric-current-value" id="diskUsageValue">--</span>
+                        <span class="metric-unit">%</span>
+                    </div>
+                    <div class="metric-gauge">
+                        <div class="gauge-background">
+                            <div class="gauge-fill" id="diskUsageGauge" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="metric-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Min</span>
+                            <span class="stat-value" id="diskUsageMin">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Max</span>
+                            <span class="stat-value" id="diskUsageMax">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer with debug info -->
+        <footer class="dashboard-footer">
+            <div class="footer-info">
+                <p>WebSocket Dashboard • Real-time Metrics Update Interval: 1.5 seconds</p>
+                <p id="debugInfo">Loading...</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Load the dashboard client script -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
